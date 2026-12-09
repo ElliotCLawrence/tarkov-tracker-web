@@ -1,5 +1,6 @@
 import { QuestItemNeed, StoryChapter, TraderQuest, UnlockItem } from "../types/tarkov";
 import { enrichAndOrderQuests } from "../services/questGraph";
+import questsFullJson from "./questsFull.json";
 
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
@@ -222,7 +223,7 @@ function q(
   };
 }
 
-export const SEED_TRADER_QUESTS: TraderQuest[] = enrichAndOrderQuests([
+const CORE_SEED_QUESTS: TraderQuest[] = [
   q("first_in_line", "First in Line", "Therapist", "Ground Zero", 1, [], ["Locate the Emercom station on Ground Zero", "Hand over 3 FiR medical items"], ["1,200 EXP", "Therapist +0.02", "14,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/First_in_Line"),
   q("shooting_cans", "Shooting Cans", "Prapor", "Ground Zero", 1, [], ["Locate Utyos & AGS on Ground Zero", "Eliminate 5 targets on Ground Zero"], ["1,600 EXP", "Prapor +0.02", "18,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/Shooting_Cans"),
   q("burning_rubber", "Burning Rubber", "Skier", "Ground Zero", 1, [], ["Use the paid vehicle extract on Ground Zero"], ["1,900 EXP", "Skier +0.02", "18,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/Burning_Rubber"),
@@ -266,6 +267,16 @@ export const SEED_TRADER_QUESTS: TraderQuest[] = enrichAndOrderQuests([
   q("punisher_1", "The Punisher - Part 1", "Prapor", "Shoreline", 17, ["bp_depot"], ["Eliminate 15 Scavs on Shoreline using AKM series"], ["10,200 EXP", "Prapor +0.04"], [], "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_1"),
   q("punisher_6", "The Punisher - Part 6", "Prapor", "Any", 21, ["punisher_1"], ["Complete Punisher 2-5, kill 15 PMCs with SVD, 14 dogtags"], ["Secure Container Epsilon (2x4)", "Prapor +0.05"], [], "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_6"),
   q("collector", "Collector (KAPPA CONTAINER)", "Fence", "All Maps", 42, ["chemical_3", "sew_it_good_2", "shooter_born_in_heaven", "tarkov_shooter_4", "postman_pat_2", "spa_tour_7"], ["Lv.42, LL4 all 7 main traders, +3.0 Fence Rep, 44 FiR Streamer items"], ["Secure Container Kappa (3x4, 12 slots)"], ["44x Unique FiR Streamer Items"], "https://escapefromtarkov.fandom.com/wiki/Collector", true)
+];
+
+const coreNames = new Set(CORE_SEED_QUESTS.map((x) => x.name.toLowerCase()));
+const extraWikiQuests = (questsFullJson as TraderQuest[]).filter(
+  (x) => !coreNames.has(x.name.toLowerCase()) && !x.name.toLowerCase().includes("collector")
+);
+
+export const SEED_TRADER_QUESTS: TraderQuest[] = enrichAndOrderQuests([
+  ...CORE_SEED_QUESTS,
+  ...extraWikiQuests
 ]);
 
 export const UNLOCK_ITEMS: UnlockItem[] = [

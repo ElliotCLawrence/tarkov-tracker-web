@@ -3,7 +3,6 @@ import { MAP_SEED_DATA } from "./data/mapSeedData";
 import { QUEST_ITEM_NEEDS, SEED_TRADER_QUESTS, STORY_CHAPTERS, UNLOCK_ITEMS } from "./data/wikiSeedData";
 import { buildUnlockQuestChain } from "./services/questGraph";
 import { DEFAULT_SAVE_STATE, loadSaveState, persistSaveState } from "./services/storageService";
-import { loadCachedQuests, syncAllQuestsFromTarkovDev } from "./services/syncService";
 import { SaveState, TraderQuest } from "./types/tarkov";
 
 type TabId = "story" | "quests" | "unlocks" | "items" | "maps";
@@ -44,13 +43,8 @@ const MAP_FILTER_OPTIONS = [
 
 export default function App() {
   const [save, setSave] = useState<SaveState>(() => loadSaveState());
-  const [quests, setQuests] = useState<TraderQuest[]>(() => loadCachedQuests() ?? SEED_TRADER_QUESTS);
+  const quests = SEED_TRADER_QUESTS;
   const [activeTab, setActiveTab] = useState<TabId>("story");
-  const [syncing, setSyncing] = useState(false);
-  const [syncStatus, setSyncStatus] = useState<string>(() => {
-    const cached = loadCachedQuests();
-    return cached ? `Loaded ${cached.length} cached quests` : "";
-  });
 
   // Tab 1: Story
   const [storyFilter, setStoryFilter] = useState<"All" | "Main Story Only" | "Side Story Only">("All");
@@ -193,33 +187,6 @@ export default function App() {
       const nextVal = Math.max(0, curr + delta);
       return { ...prev, itemCounts: { ...prev.itemCounts, [id]: nextVal } };
     });
-  };
-
-  const handleSyncQuests = async () => {
-    if (syncing) return;
-    setSyncing(true);
-    setSyncStatus("Syncing 900+ quests...");
-    try {
-      const prevDoneNames = new Set(
-        quests.filter(isQuestCompleted).map((q) => q.name.toLowerCase())
-      );
-      const synced = await syncAllQuestsFromTarkovDev();
-      setQuests(synced);
-      setSave((prev) => {
-        const merged = new Set(prev.completedQuests);
-        for (const q of synced) {
-          if (prevDoneNames.has(q.name.toLowerCase())) {
-            merged.add(q.id);
-          }
-        }
-        return { ...prev, completedQuests: Array.from(merged) };
-      });
-      setSyncStatus(`Synced ${synced.length} quests (tarkov.dev)`);
-    } catch (err) {
-      setSyncStatus(`Sync failed: ${err instanceof Error ? err.message : "Network error"}`);
-    } finally {
-      setSyncing(false);
-    }
   };
 
   const handleResetWipe = () => {
@@ -460,9 +427,6 @@ export default function App() {
             +
           </button>
 
-          <button className="btn btn-gold" onClick={handleSyncQuests} disabled={syncing}>
-            {syncing ? "Syncing..." : "Sync 900+ Quests"}
-          </button>
           <button className="btn" onClick={handleExportJson} title="Export progress JSON">
             Export
           </button>
@@ -680,14 +644,8 @@ export default function App() {
               placeholder="Search quest, item, reward..."
               value={questSearch}
               onChange={(e) => setQuestSearch(e.target.value)}
-              style={{ width: 170 }}
+              style={{ width: 190 }}
             />
-
-            <button className="btn btn-gold btn-sm" onClick={handleSyncQuests} disabled={syncing}>
-              {syncing ? "Syncing..." : "Sync 900+ Quests"}
-            </button>
-
-            {syncStatus && <span style={{ color: "var(--green)", fontSize: 11 }}>{syncStatus}</span>}
           </div>
 
           <div className="split-pane split-quests">
