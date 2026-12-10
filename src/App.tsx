@@ -63,6 +63,15 @@ export default function App() {
     persistSaveState(save);
   }, [save]);
 
+  useEffect(() => {
+    if (!mobileDetailOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileDetailOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileDetailOpen]);
+
   // Filter full verified database by PvP/PvE and USEC/BEAR toggles
   const activeQuests = useMemo(
     () =>
