@@ -50,6 +50,8 @@ internal sealed class TrayAppContext : ApplicationContext
     };
 
     private static readonly Regex LocationRegex = new(@"""location""\s*:\s*""([a-z0-9_]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex PushSuccessRegex = new(@"""templateId""\s*:\s*""([a-f0-9]{24})\s+successMessageText""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex PushStartRegex = new(@"""templateId""\s*:\s*""([a-f0-9]{24})\s+description""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex QuestFinishedRegex = new(@"QuestFinished|""status""\s*:\s*(?:4|""Success"")", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex QuestAcceptRegex = new(@"QuestAccept|""status""\s*:\s*(?:2|""Started"")", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex QuestIdRegex = new(@"""(?:qid|questId|templateId|_id)""\s*:\s*""([a-f0-9]{24})""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -212,13 +214,18 @@ internal sealed class TrayAppContext : ApplicationContext
     {
         try
         {
-            var files = Directory.EnumerateFiles(logsDir, "*.log", SearchOption.AllDirectories)
-                .Concat(Directory.EnumerateFiles(logsDir, "*.txt", SearchOption.AllDirectories))
+            var pushFiles = Directory.EnumerateFiles(logsDir, "*push-notifications*.log", SearchOption.AllDirectories)
+                .ToList();
+
+            var recentOther = Directory.EnumerateFiles(logsDir, "*.log", SearchOption.AllDirectories)
+                .Where(f => !f.Contains("push-notifications", StringComparison.OrdinalIgnoreCase))
                 .Select(f => new FileInfo(f))
                 .OrderByDescending(fi => fi.LastWriteTimeUtc)
-                .Take(40)
+                .Take(20)
                 .Select(fi => fi.FullName)
                 .ToList();
+
+            var files = pushFiles.Concat(recentOther).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
             lock (_stateLock)
             {
@@ -283,6 +290,28 @@ internal sealed class TrayAppContext : ApplicationContext
             {
                 _detectedMap = mapName;
                 _lastEventAt = DateTime.UtcNow;
+            }
+
+            var pushSuccess = PushSuccessRegex.Match(line);
+            if (pushSuccess.Success)
+            {
+                var qid = pushSuccess.Groups[1].Value.ToLowerInvariant();
+                _completedGameIds.Add(qid);
+                _activeGameIds.Remove(qid);
+                _lastEventAt = DateTime.UtcNow;
+                continue;
+            }
+
+            var pushStart = PushStartRegex.Match(line);
+            if (pushStart.Success)
+            {
+                var qid = pushStart.Groups[1].Value.ToLowerInvariant();
+                if (!_completedGameIds.Contains(qid))
+                {
+                    _activeGameIds.Add(qid);
+                }
+                _lastEventAt = DateTime.UtcNow;
+                continue;
             }
 
             if (QuestFinishedRegex.IsMatch(line))
