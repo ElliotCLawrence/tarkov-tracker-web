@@ -1,13 +1,14 @@
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { ByMapView } from "./components/ByMapView";
 import { ByUnlockView } from "./components/ByUnlockView";
+import { ChangelogView } from "./components/ChangelogView";
 import { GuidedPathsView } from "./components/GuidedPathsView";
 import { QuestDetailSheet } from "./components/QuestDetailSheet";
 import { QUEST_ITEM_NEEDS, SEED_TRADER_QUESTS, STORY_CHAPTERS, UNLOCK_ITEMS } from "./data/wikiSeedData";
 import { createEmptyProfile, loadSaveState, normalizeGameMode, persistSaveState, sanitizeProfile } from "./services/storageService";
 import { GameMode, ModeProfile, SaveState, TraderQuest } from "./types/tarkov";
 
-type NavId = "paths" | "maps" | "unlocks" | "quests" | "items";
+type NavId = "paths" | "maps" | "unlocks" | "quests" | "items" | "changelog";
 
 const QUEST_SORTS = [
   "Ready First",
@@ -223,7 +224,12 @@ export default function App() {
     setResetModalOpen(false);
   };
 
-  const applyEftLogPayload = (payload: { completedGameIds?: string[]; detectedMap?: string | null; logsDirFound?: boolean }) => {
+  const applyEftLogPayload = (payload: {
+    completedGameIds?: string[];
+    detectedMap?: string | null;
+    detectedLevel?: number | null;
+    logsDirFound?: boolean;
+  }) => {
     const completedIds = new Set((payload.completedGameIds ?? []).map((x) => x.toLowerCase()));
     const matchedIds: string[] = [];
     for (const q of activeQuests) {
@@ -231,15 +237,26 @@ export default function App() {
         matchedIds.push(q.id);
       }
     }
-    if (matchedIds.length > 0) {
+    const detectedLevel =
+      typeof payload.detectedLevel === "number" && payload.detectedLevel >= 1 && payload.detectedLevel <= 99
+        ? payload.detectedLevel
+        : null;
+    const bumpedLevel = detectedLevel !== null && detectedLevel > profile.playerLevel;
+
+    if (matchedIds.length > 0 || bumpedLevel) {
       updateProfile((prev) => ({
         ...prev,
-        completedQuests: Array.from(new Set([...prev.completedQuests, ...matchedIds]))
+        playerLevel: detectedLevel !== null ? Math.max(prev.playerLevel, detectedLevel) : prev.playerLevel,
+        completedQuests:
+          matchedIds.length > 0
+            ? Array.from(new Set([...prev.completedQuests, ...matchedIds]))
+            : prev.completedQuests
       }));
     }
+    const levelNote = detectedLevel !== null ? ` • Lv.${detectedLevel}` : "";
     const mapNote = payload.detectedMap ? ` • Map: ${payload.detectedMap}` : "";
     const dirNote = payload.logsDirFound === false ? " (EFT Logs folder not found—set logsDir in eft-log-sync/config.json)" : "";
-    setEftSyncMessage(`Synced ${matchedIds.length} completed quests from EFT logs${mapNote}${dirNote}`);
+    setEftSyncMessage(`Synced ${matchedIds.length} completed quests from EFT logs${levelNote}${mapNote}${dirNote}`);
   };
 
   const handleSyncFromEftLogs = async (silent = false) => {
@@ -247,8 +264,15 @@ export default function App() {
     try {
       const res = await fetch("http://127.0.0.1:41337/progress");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const payload = (await res.json()) as { completedGameIds?: string[]; detectedMap?: string | null; logsDirFound?: boolean };
-      if (!silent || (payload.completedGameIds?.length ?? 0) > 0) {
+      const payload = (await res.json()) as {
+        completedGameIds?: string[];
+        detectedMap?: string | null;
+        detectedLevel?: number | null;
+        logsDirFound?: boolean;
+      };
+      const hasNewLevel =
+        typeof payload.detectedLevel === "number" && payload.detectedLevel > profile.playerLevel;
+      if (!silent || (payload.completedGameIds?.length ?? 0) > 0 || hasNewLevel) {
         applyEftLogPayload(payload);
       }
     } catch {
@@ -512,6 +536,13 @@ export default function App() {
           <button className="btn btn-sm" onClick={() => setResetModalOpen(true)}>
             Reset Wipe
           </button>
+          <button
+            className={`btn btn-sm ${activeNav === "changelog" ? "btn-gold" : ""}`}
+            onClick={() => setActiveNav("changelog")}
+            title="View Changelog & Release Notes"
+          >
+            v1.0.2
+          </button>
           <input
             ref={importInputRef}
             type="file"
@@ -571,6 +602,14 @@ export default function App() {
               </span>
             </div>
             <div className="nav-item-sub">Quest & case barter stash</div>
+          </button>
+
+          <button className={`nav-item ${activeNav === "changelog" ? "active" : ""}`} onClick={() => setActiveNav("changelog")}>
+            <div className="nav-item-top">
+              <span>Changelog</span>
+              <span className="badge badge-muted">v1.0.2</span>
+            </div>
+            <div className="nav-item-sub">Release notes & updates</div>
           </button>
 
           <div className="sidebar-footer">
@@ -910,6 +949,8 @@ export default function App() {
               </div>
             </>
           )}
+
+          {activeNav === "changelog" && <ChangelogView />}
         </main>
       </div>
 

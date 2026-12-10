@@ -55,6 +55,8 @@ internal sealed class TrayAppContext : ApplicationContext
     private static readonly Regex QuestFinishedRegex = new(@"QuestFinished|""status""\s*:\s*(?:4|""Success"")", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex QuestAcceptRegex = new(@"QuestAccept|""status""\s*:\s*(?:2|""Started"")", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex QuestIdRegex = new(@"""(?:qid|questId|templateId|_id)""\s*:\s*""([a-f0-9]{24})""", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex SelectedProfileRegex = new(@"(?:PrepareSelectedProfileLocally|CompleteSelectedProfile)\s+ProfileId:([a-f0-9]{24})", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex ProfileLevelRegex = new(@"""_id""\s*:\s*""([a-f0-9]{24})""[\s\S]{0,400}?""Level""\s*:\s*(\d{1,3})", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     private readonly string _configDir;
     private readonly string _configPath;
@@ -65,6 +67,8 @@ internal sealed class TrayAppContext : ApplicationContext
     private readonly Dictionary<string, long> _fileOffsets = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _completedGameIds = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _activeGameIds = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, int> _levelsByProfileId = new(StringComparer.OrdinalIgnoreCase);
+    private string? _latestProfileId;
     private string? _detectedMap;
     private DateTime? _lastEventAt;
     private string? _logsDir;
@@ -215,6 +219,9 @@ internal sealed class TrayAppContext : ApplicationContext
         try
         {
             var pushFiles = Directory.EnumerateFiles(logsDir, "*push-notifications*.log", SearchOption.AllDirectories)
+                .Select(f => new FileInfo(f))
+                .OrderBy(fi => fi.LastWriteTimeUtc)
+                .Select(fi => fi.FullName)
                 .ToList();
 
             var recentOther = Directory.EnumerateFiles(logsDir, "*.log", SearchOption.AllDirectories)
@@ -222,6 +229,7 @@ internal sealed class TrayAppContext : ApplicationContext
                 .Select(f => new FileInfo(f))
                 .OrderByDescending(fi => fi.LastWriteTimeUtc)
                 .Take(20)
+                .OrderBy(fi => fi.LastWriteTimeUtc)
                 .Select(fi => fi.FullName)
                 .ToList();
 
@@ -279,11 +287,30 @@ internal sealed class TrayAppContext : ApplicationContext
 
     private void ParseChunkLocked(string chunk)
     {
+        foreach (Match pm in ProfileLevelRegex.Matches(chunk))
+        {
+            var pid = pm.Groups[1].Value.ToLowerInvariant();
+            if (int.TryParse(pm.Groups[2].Value, out var lvl) && lvl >= 1 && lvl <= 99)
+            {
+                if (!_levelsByProfileId.TryGetValue(pid, out var prev) || lvl > prev)
+                {
+                    _levelsByProfileId[pid] = lvl;
+                }
+            }
+        }
+
         using var reader = new StringReader(chunk);
         string? line;
         while ((line = reader.ReadLine()) is not null)
         {
             if (line.Length == 0) continue;
+
+            var profileMatch = SelectedProfileRegex.Match(line);
+            if (profileMatch.Success)
+            {
+                _latestProfileId = profileMatch.Groups[1].Value.ToLowerInvariant();
+                _lastEventAt = DateTime.UtcNow;
+            }
 
             var locMatch = LocationRegex.Match(line);
             if (locMatch.Success && MapCodeToName.TryGetValue(locMatch.Groups[1].Value, out var mapName))
@@ -343,12 +370,16 @@ internal sealed class TrayAppContext : ApplicationContext
     {
         lock (_stateLock)
         {
+            int? detectedLevel = (_latestProfileId is not null && _levelsByProfileId.TryGetValue(_latestProfileId, out var lvl))
+                ? lvl
+                : null;
             var payload = new
             {
                 ok = true,
                 logsDirFound = !string.IsNullOrWhiteSpace(_logsDir),
                 logsDir = _logsDir,
                 detectedMap = _detectedMap,
+                detectedLevel,
                 completedGameIds = _completedGameIds.ToArray(),
                 activeGameIds = _activeGameIds.ToArray(),
                 scannedFiles = _scannedFiles,
