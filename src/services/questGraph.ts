@@ -117,7 +117,8 @@ export function enrichAndOrderQuests(rawQuests: TraderQuest[]): TraderQuest[] {
 
 export function buildUnlockQuestChain(
   unlocks: UnlockItem[],
-  pinnedIds: Set<string>,
+  pinnedCaseIds: Set<string>,
+  pinnedVendorQuestIds: Set<string>,
   quests: TraderQuest[]
 ): UnlockChainStep[] {
   const byId = new Map<string, TraderQuest>();
@@ -144,23 +145,34 @@ export function buildUnlockQuestChain(
   const requiredReasons = new Map<string, Set<string>>();
   const finalTargets = new Set<string>();
 
-  const collect = (questId: string, unlockName: string) => {
+  const collect = (questId: string, reasonLabel: string) => {
     const q = byId.get(questId.toLowerCase());
     if (!q) return;
     if (!requiredReasons.has(q.id)) requiredReasons.set(q.id, new Set());
-    if (requiredReasons.get(q.id)!.has(unlockName)) return;
-    requiredReasons.get(q.id)!.add(unlockName);
+    if (requiredReasons.get(q.id)!.has(reasonLabel)) return;
+    requiredReasons.get(q.id)!.add(reasonLabel);
     for (const p of q.prerequisites) {
-      collect(p, unlockName);
+      collect(p, reasonLabel);
     }
   };
 
   for (const u of unlocks) {
-    if (!pinnedIds.has(u.id)) continue;
+    if (!pinnedCaseIds.has(u.id)) continue;
     const target = resolveQuest(u);
     if (!target) continue;
     finalTargets.add(target.id);
     collect(target.id, u.name);
+  }
+
+  for (const qId of pinnedVendorQuestIds) {
+    const target = byId.get(qId.toLowerCase());
+    if (!target) continue;
+    finalTargets.add(target.id);
+    const label =
+      target.vendorUnlocks.length > 0
+        ? target.vendorUnlocks.map((v) => v.shortName).slice(0, 2).join(", ")
+        : target.name;
+    collect(target.id, label);
   }
 
   const ordered = Array.from(requiredReasons.keys())
@@ -173,4 +185,53 @@ export function buildUnlockQuestChain(
     forUnlocksText: Array.from(requiredReasons.get(q.id) ?? []).join(", "),
     isFinalTarget: finalTargets.has(q.id)
   }));
+}
+
+/**
+ * Builds an ordered High-XP Rush path:
+ * Prioritizes highest-XP quests achievable near the player's current level,
+ * including their prerequisite chain in exact dependency order.
+ */
+export function buildHighXpPath(
+  quests: TraderQuest[],
+  completedSet: Set<string>,
+  playerLevel: number
+): TraderQuest[] {
+  const byId = new Map(quests.map((q) => [q.id.toLowerCase(), q]));
+  const remaining = quests.filter((q) => !completedSet.has(q.id) && !completedSet.has(q.name) && q.experience > 0);
+
+  // Pick top high-XP target quests within reach (up to playerLevel + 10, or top overall if maxed)
+  const levelCap = Math.min(79, Math.max(playerLevel + 10, 15));
+  const targets = remaining
+    .filter((q) => q.minLevel <= levelCap)
+    .sort((a, b) => {
+      // Score: high XP + bonus for already-met prerequisites / low chain depth
+      const scoreA = a.experience / (1 + a.chainDepth * 0.25);
+      const scoreB = b.experience / (1 + b.chainDepth * 0.25);
+      return scoreB - scoreA;
+    })
+    .slice(0, 18);
+
+  const included = new Set<string>();
+  const includeWithPrereqs = (id: string) => {
+    const q = byId.get(id.toLowerCase());
+    if (!q || included.has(q.id)) return;
+    if (completedSet.has(q.id) || completedSet.has(q.name)) return;
+    included.add(q.id);
+    for (const p of q.prerequisites) {
+      includeWithPrereqs(p);
+    }
+  };
+
+  for (const t of targets) {
+    includeWithPrereqs(t.id);
+  }
+
+  return Array.from(included)
+    .map((id) => byId.get(id.toLowerCase())!)
+    .sort((a, b) => {
+      if (a.chainDepth !== b.chainDepth) return a.chainDepth - b.chainDepth;
+      if (a.minLevel !== b.minLevel) return a.minLevel - b.minLevel;
+      return b.experience - a.experience;
+    });
 }

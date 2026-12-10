@@ -1,3 +1,6 @@
+export type GameMode = "pvp" | "pve";
+export type Faction = "USEC" | "BEAR";
+
 export interface StoryStage {
   id: string;
   order: number;
@@ -19,24 +22,10 @@ export interface StoryChapter {
   stages: StoryStage[];
 }
 
-export interface TraderQuest {
-  id: string;
-  orderHint: number;
-  chainDepth: number;
-  section: QuestSection;
-  name: string;
+export interface VendorUnlock {
+  itemName: string;
+  shortName: string;
   trader: string;
-  map: string;
-  minLevel: number;
-  isKappaRequired: boolean;
-  prerequisites: string[];
-  prerequisiteNames: string;
-  unlocksNextNames: string;
-  impactCount: number;
-  objectives: string[];
-  rewards: string[];
-  keyItems: string[];
-  wikiUrl: string;
 }
 
 export type QuestSection =
@@ -45,6 +34,31 @@ export type QuestSection =
   | "Mid / Late (Lv.15+)"
   | "Ref / Arena"
   | "Lightkeeper & BTR";
+
+export interface TraderQuest {
+  id: string;
+  orderHint: number;
+  chainDepth: number;
+  section: QuestSection;
+  name: string;
+  trader: string;
+  map: string;
+  maps: string[];
+  minLevel: number;
+  experience: number;
+  isKappaRequired: boolean;
+  faction: "Any" | "BEAR" | "USEC";
+  gameMode: "both" | "pvp" | "pve";
+  prerequisites: string[];
+  prerequisiteNames: string;
+  unlocksNextNames: string;
+  impactCount: number;
+  objectives: string[];
+  rewards: string[];
+  vendorUnlocks: VendorUnlock[];
+  keyItems: string[];
+  wikiUrl: string;
+}
 
 export interface UnlockItem {
   id: string;
@@ -100,9 +114,12 @@ export interface TarkovMapInfo {
 
 export interface SaveState {
   playerLevel: number;
+  gameMode: GameMode;
+  faction: Faction;
   completedStoryStages: string[];
   completedQuests: string[];
   acquiredUnlocks: string[];
   pinnedUnlockGoals: string[];
+  pinnedVendorQuestIds: string[];
   itemCounts: Record<string, number>;
 }

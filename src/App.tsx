@@ -1,32 +1,23 @@
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
-import { MAP_SEED_DATA } from "./data/mapSeedData";
-import { QUEST_ITEM_NEEDS, SEED_TRADER_QUESTS, STORY_CHAPTERS, UNLOCK_ITEMS } from "./data/wikiSeedData";
-import { buildUnlockQuestChain } from "./services/questGraph";
+import { ByMapView } from "./components/ByMapView";
+import { GuidedPathsView } from "./components/GuidedPathsView";
+import { QuestDetailSheet } from "./components/QuestDetailSheet";
+import { QUEST_ITEM_NEEDS, SEED_TRADER_QUESTS, STORY_CHAPTERS } from "./data/wikiSeedData";
 import { DEFAULT_SAVE_STATE, loadSaveState, persistSaveState } from "./services/storageService";
 import { SaveState, TraderQuest } from "./types/tarkov";
 
-type TabId = "story" | "quests" | "unlocks" | "items" | "maps";
-
-const QUEST_SECTIONS = [
-  "All",
-  "Early (Lv.1-14)",
-  "Kappa Path",
-  "Mid / Late (Lv.15+)",
-  "Ref / Arena",
-  "Lightkeeper & BTR"
-];
+type NavId = "paths" | "maps" | "quests" | "items";
 
 const QUEST_SORTS = [
   "Ready First",
+  "Highest XP",
   "Impact (Most Unlocks)",
-  "Recommended Order",
-  "Chain Depth",
   "Level (Low → High)",
-  "Trader",
-  "Map"
+  "Chain Depth",
+  "Trader"
 ];
 
-const MAP_FILTER_OPTIONS = [
+const MAP_OPTIONS = [
   "All",
   "Ground Zero",
   "Customs",
@@ -36,43 +27,33 @@ const MAP_FILTER_OPTIONS = [
   "Shoreline",
   "Lighthouse",
   "Reserve",
-  "Streets",
-  "Labs",
+  "Streets of Tarkov",
+  "The Lab",
   "Any"
 ];
 
 export default function App() {
   const [save, setSave] = useState<SaveState>(() => loadSaveState());
-  const quests = SEED_TRADER_QUESTS;
-  const [activeTab, setActiveTab] = useState<TabId>("story");
+  const [activeNav, setActiveNav] = useState<NavId>("paths");
 
-  // Tab 1: Story
-  const [storyFilter, setStoryFilter] = useState<"All" | "Main Story Only" | "Side Story Only">("All");
-  const [selectedChapterId, setSelectedChapterId] = useState<string>(STORY_CHAPTERS[0].id);
-
-  // Tab 2: Quests
-  const [questSection, setQuestSection] = useState("All");
+  // All Quests view filters
   const [questSort, setQuestSort] = useState("Ready First");
   const [questTrader, setQuestTrader] = useState("All");
   const [questMap, setQuestMap] = useState("All");
-  const [questStatus, setQuestStatus] = useState("All");
+  const [questStatus, setQuestStatus] = useState<"All" | "Ready Now" | "Locked" | "Completed">("All");
+  const [vendorUnlocksOnly, setVendorUnlocksOnly] = useState(false);
   const [kappaOnly, setKappaOnly] = useState(false);
   const [questSearch, setQuestSearch] = useState("");
-  const [selectedQuestId, setSelectedQuestId] = useState<string>(quests[0]?.id ?? "");
 
-  // Tab 3: Unlocks
-  const [unlockSort, setUnlockSort] = useState("Recommended");
-  const [unlockCategory, setUnlockCategory] = useState("All");
-  const [hideAcquiredUnlocks, setHideAcquiredUnlocks] = useState(false);
+  // Quest inspector selection (works across all tabs; on mobile opens slide-up sheet)
+  const [selectedQuestId, setSelectedQuestId] = useState<string>("");
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
 
-  // Tab 4: Items
+  // Items view filters
   const [itemSort, setItemSort] = useState("Most Remaining");
   const [itemCategory, setItemCategory] = useState("All");
   const [hideCompletedItems, setHideCompletedItems] = useState(false);
   const [itemSearch, setItemSearch] = useState("");
-
-  // Tab 5: Maps
-  const [selectedMapId, setSelectedMapId] = useState<string>(MAP_SEED_DATA[0].id);
 
   const importInputRef = useRef<HTMLInputElement>(null);
 
@@ -80,20 +61,32 @@ export default function App() {
     persistSaveState(save);
   }, [save]);
 
+  // Filter full verified database by PvP/PvE and USEC/BEAR toggles
+  const activeQuests = useMemo(
+    () =>
+      SEED_TRADER_QUESTS.filter((q) => {
+        if (q.gameMode !== "both" && q.gameMode !== save.gameMode) return false;
+        if (q.faction !== "Any" && q.faction !== save.faction) return false;
+        return true;
+      }),
+    [save.gameMode, save.faction]
+  );
+
   const completedStageSet = useMemo(() => new Set(save.completedStoryStages), [save.completedStoryStages]);
   const completedQuestSet = useMemo(() => new Set(save.completedQuests), [save.completedQuests]);
   const acquiredUnlockSet = useMemo(() => new Set(save.acquiredUnlocks), [save.acquiredUnlocks]);
   const pinnedUnlockSet = useMemo(() => new Set(save.pinnedUnlockGoals), [save.pinnedUnlockGoals]);
+  const pinnedVendorQuestSet = useMemo(() => new Set(save.pinnedVendorQuestIds), [save.pinnedVendorQuestIds]);
 
   const completedQuestNameSet = useMemo(() => {
     const names = new Set<string>();
-    for (const q of quests) {
+    for (const q of activeQuests) {
       if (completedQuestSet.has(q.id) || completedQuestSet.has(q.name)) {
         names.add(q.name.toLowerCase());
       }
     }
     return names;
-  }, [quests, completedQuestSet]);
+  }, [activeQuests, completedQuestSet]);
 
   const isQuestCompleted = (q: TraderQuest) =>
     completedQuestSet.has(q.id) || completedQuestSet.has(q.name);
@@ -104,21 +97,7 @@ export default function App() {
     return q.prerequisites.every((pid) => completedQuestSet.has(pid));
   };
 
-  const questStatusLabel = (q: TraderQuest) =>
-    isQuestCompleted(q) ? "COMPLETED" : isQuestAvailable(q) ? "READY NOW" : "LOCKED";
-
-  // Header summaries
-  const totalStoryStages = STORY_CHAPTERS.reduce((acc, c) => acc + c.stages.length, 0);
-  const doneStoryStages = STORY_CHAPTERS.reduce(
-    (acc, c) => acc + c.stages.filter((s) => completedStageSet.has(s.id)).length,
-    0
-  );
-  const doneQuestsCount = quests.filter(isQuestCompleted).length;
-  const readyQuestsCount = quests.filter(isQuestAvailable).length;
-  const doneUnlocksCount = UNLOCK_ITEMS.filter((u) => acquiredUnlockSet.has(u.id)).length;
-  const doneItemsCount = QUEST_ITEM_NEEDS.filter((i) => (save.itemCounts[i.id] ?? 0) >= i.totalNeeded).length;
-
-  // Toggle helpers
+  // Actions
   const toggleStage = (stageId: string) => {
     setSave((prev) => {
       const next = new Set(prev.completedStoryStages);
@@ -142,7 +121,7 @@ export default function App() {
   };
 
   const completeAllPrereqs = (target: TraderQuest) => {
-    const byId = new Map(quests.map((q) => [q.id.toLowerCase(), q]));
+    const byId = new Map(activeQuests.map((q) => [q.id.toLowerCase(), q]));
     const toMark = new Set<string>();
     const visit = (id: string) => {
       const q = byId.get(id.toLowerCase());
@@ -181,12 +160,25 @@ export default function App() {
     });
   };
 
+  const toggleVendorQuestPinned = (questId: string) => {
+    setSave((prev) => {
+      const next = new Set(prev.pinnedVendorQuestIds);
+      if (next.has(questId)) next.delete(questId);
+      else next.add(questId);
+      return { ...prev, pinnedVendorQuestIds: Array.from(next) };
+    });
+  };
+
   const adjustItemCount = (id: string, delta: number) => {
     setSave((prev) => {
       const curr = prev.itemCounts[id] ?? 0;
-      const nextVal = Math.max(0, curr + delta);
-      return { ...prev, itemCounts: { ...prev.itemCounts, [id]: nextVal } };
+      return { ...prev, itemCounts: { ...prev.itemCounts, [id]: Math.max(0, curr + delta) } };
     });
+  };
+
+  const handleSelectQuest = (q: TraderQuest) => {
+    setSelectedQuestId(q.id);
+    setMobileDetailOpen(true);
   };
 
   const handleResetWipe = () => {
@@ -200,7 +192,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `tarkov-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `tarkov-progress-${save.gameMode}-${save.faction.toLowerCase()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -214,10 +206,13 @@ export default function App() {
         const parsed = JSON.parse(String(reader.result)) as Partial<SaveState>;
         setSave({
           playerLevel: typeof parsed.playerLevel === "number" ? Math.min(79, Math.max(1, parsed.playerLevel)) : 1,
+          gameMode: parsed.gameMode === "pve" ? "pve" : "pvp",
+          faction: parsed.faction === "BEAR" ? "BEAR" : "USEC",
           completedStoryStages: Array.isArray(parsed.completedStoryStages) ? parsed.completedStoryStages : [],
           completedQuests: Array.isArray(parsed.completedQuests) ? parsed.completedQuests : [],
           acquiredUnlocks: Array.isArray(parsed.acquiredUnlocks) ? parsed.acquiredUnlocks : [],
           pinnedUnlockGoals: Array.isArray(parsed.pinnedUnlockGoals) ? parsed.pinnedUnlockGoals : [],
+          pinnedVendorQuestIds: Array.isArray(parsed.pinnedVendorQuestIds) ? parsed.pinnedVendorQuestIds : [],
           itemCounts: parsed.itemCounts && typeof parsed.itemCounts === "object" ? parsed.itemCounts : {}
         });
       } catch {
@@ -228,44 +223,41 @@ export default function App() {
     e.target.value = "";
   };
 
-  // Filtered collections
-  const filteredChapters = useMemo(
-    () =>
-      STORY_CHAPTERS.filter((c) => {
-        if (storyFilter === "Main Story Only") return c.isMainStory;
-        if (storyFilter === "Side Story Only") return !c.isMainStory;
-        return true;
-      }),
-    [storyFilter]
+  // Summary counts for sidebar/nav
+  const totalStoryStages = STORY_CHAPTERS.reduce((a, c) => a + c.stages.length, 0);
+  const doneStoryStages = STORY_CHAPTERS.reduce(
+    (a, c) => a + c.stages.filter((s) => completedStageSet.has(s.id)).length,
+    0
+  );
+  const doneQuestsCount = activeQuests.filter(isQuestCompleted).length;
+  const readyQuestsCount = activeQuests.filter(isQuestAvailable).length;
+  const doneItemsCount = QUEST_ITEM_NEEDS.filter((i) => (save.itemCounts[i.id] ?? 0) >= i.totalNeeded).length;
+
+  // All Quests filtered list
+  const traderOptions = useMemo(
+    () => ["All", ...Array.from(new Set(activeQuests.map((q) => q.trader))).sort()],
+    [activeQuests]
   );
 
-  const selectedChapter =
-    filteredChapters.find((c) => c.id === selectedChapterId) ?? filteredChapters[0];
-
-  const traderOptions = useMemo(() => {
-    const unique = Array.from(new Set(quests.map((q) => q.trader))).sort();
-    return ["All", ...unique];
-  }, [quests]);
-
   const filteredQuests = useMemo(() => {
-    const search = questSearch.trim().toLowerCase();
-    const list = quests.filter((q) => {
-      if (questSection !== "All" && q.section !== questSection) return false;
+    const s = questSearch.trim().toLowerCase();
+    const list = activeQuests.filter((q) => {
       if (questTrader !== "All" && q.trader !== questTrader) return false;
-      if (questMap !== "All" && !q.map.toLowerCase().includes(questMap.toLowerCase())) return false;
+      if (questMap !== "All" && !q.maps.some((m) => m.toLowerCase() === questMap.toLowerCase())) return false;
+      if (vendorUnlocksOnly && q.vendorUnlocks.length === 0) return false;
       if (kappaOnly && !q.isKappaRequired) return false;
       const done = isQuestCompleted(q);
       const ready = isQuestAvailable(q);
       if (questStatus === "Ready Now" && !ready) return false;
       if (questStatus === "Completed" && !done) return false;
       if (questStatus === "Locked" && (done || ready)) return false;
-      if (search) {
+      if (s) {
         const hit =
-          q.name.toLowerCase().includes(search) ||
-          q.trader.toLowerCase().includes(search) ||
-          q.map.toLowerCase().includes(search) ||
-          q.keyItems.some((k) => k.toLowerCase().includes(search)) ||
-          q.rewards.some((r) => r.toLowerCase().includes(search));
+          q.name.toLowerCase().includes(s) ||
+          q.trader.toLowerCase().includes(s) ||
+          q.map.toLowerCase().includes(s) ||
+          q.vendorUnlocks.some((v) => v.itemName.toLowerCase().includes(s)) ||
+          q.keyItems.some((k) => k.toLowerCase().includes(s));
         if (!hit) return false;
       }
       return true;
@@ -276,162 +268,139 @@ export default function App() {
         const ra = isQuestCompleted(a) ? 2 : isQuestAvailable(a) ? 0 : 1;
         const rb = isQuestCompleted(b) ? 2 : isQuestAvailable(b) ? 0 : 1;
         if (ra !== rb) return ra - rb;
-        return a.orderHint - b.orderHint;
+        return a.minLevel - b.minLevel || a.orderHint - b.orderHint;
+      }
+      if (questSort === "Highest XP") {
+        const da = isQuestCompleted(a) ? 1 : 0;
+        const db = isQuestCompleted(b) ? 1 : 0;
+        if (da !== db) return da - db;
+        return b.experience - a.experience || a.minLevel - b.minLevel;
       }
       if (questSort === "Impact (Most Unlocks)") {
         const da = isQuestCompleted(a) ? 1 : 0;
         const db = isQuestCompleted(b) ? 1 : 0;
         if (da !== db) return da - db;
-        if (b.impactCount !== a.impactCount) return b.impactCount - a.impactCount;
-        return a.minLevel - b.minLevel;
-      }
-      if (questSort === "Chain Depth") {
-        if (a.chainDepth !== b.chainDepth) return a.chainDepth - b.chainDepth;
-        return a.minLevel - b.minLevel;
+        return b.impactCount - a.impactCount || a.minLevel - b.minLevel;
       }
       if (questSort === "Level (Low → High)") {
-        if (a.minLevel !== b.minLevel) return a.minLevel - b.minLevel;
-        return a.orderHint - b.orderHint;
+        return a.minLevel - b.minLevel || a.orderHint - b.orderHint;
+      }
+      if (questSort === "Chain Depth") {
+        return a.chainDepth - b.chainDepth || a.minLevel - b.minLevel;
       }
       if (questSort === "Trader") {
-        const cmp = a.trader.localeCompare(b.trader);
-        return cmp !== 0 ? cmp : a.orderHint - b.orderHint;
-      }
-      if (questSort === "Map") {
-        const cmp = a.map.localeCompare(b.map);
-        return cmp !== 0 ? cmp : a.orderHint - b.orderHint;
+        return a.trader.localeCompare(b.trader) || a.minLevel - b.minLevel;
       }
       return a.orderHint - b.orderHint;
     });
 
     return list;
-  }, [quests, questSection, questTrader, questMap, kappaOnly, questStatus, questSearch, questSort, save]);
+  }, [activeQuests, questTrader, questMap, vendorUnlocksOnly, kappaOnly, questStatus, questSearch, questSort, save]);
 
   const selectedQuest =
-    filteredQuests.find((q) => q.id === selectedQuestId) ?? filteredQuests[0];
+    activeQuests.find((q) => q.id === selectedQuestId) ?? filteredQuests[0] ?? activeQuests[0] ?? null;
 
-  const isUnlockPrereqMet = (u: (typeof UNLOCK_ITEMS)[number]) => {
-    if (!u.requiredQuestId && !u.requiredQuestName) return true;
-    if (u.requiredQuestId && completedQuestSet.has(u.requiredQuestId)) return true;
-    if (u.requiredQuestName) {
-      const clean = u.requiredQuestName.split(" (")[0].trim().toLowerCase();
-      return completedQuestNameSet.has(clean);
-    }
-    return false;
-  };
-
-  const filteredUnlocks = useMemo(() => {
-    const list = UNLOCK_ITEMS.filter((u) => {
-      if (unlockCategory !== "All" && u.category !== unlockCategory) return false;
-      if (hideAcquiredUnlocks && acquiredUnlockSet.has(u.id)) return false;
-      return true;
-    });
-    if (unlockSort === "Ready to Unlock") {
-      list.sort((a, b) => {
-        const ra = acquiredUnlockSet.has(a.id) ? 2 : isUnlockPrereqMet(a) ? 0 : 1;
-        const rb = acquiredUnlockSet.has(b.id) ? 2 : isUnlockPrereqMet(b) ? 0 : 1;
-        return ra !== rb ? ra - rb : a.name.localeCompare(b.name);
-      });
-    } else if (unlockSort === "Name") {
-      list.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (unlockSort === "Trader") {
-      list.sort((a, b) => a.trader.localeCompare(b.trader) || a.name.localeCompare(b.name));
-    }
-    return list;
-  }, [unlockCategory, hideAcquiredUnlocks, unlockSort, acquiredUnlockSet, completedQuestSet, completedQuestNameSet]);
-
-  const targetUnlockChain = useMemo(
-    () => buildUnlockQuestChain(UNLOCK_ITEMS, pinnedUnlockSet, quests),
-    [pinnedUnlockSet, quests]
-  );
-
+  // Items filtered
   const itemCategories = useMemo(
     () => ["All", ...Array.from(new Set(QUEST_ITEM_NEEDS.map((i) => i.category)))],
     []
   );
 
   const filteredItems = useMemo(() => {
-    const search = itemSearch.trim().toLowerCase();
+    const s = itemSearch.trim().toLowerCase();
     const list = QUEST_ITEM_NEEDS.filter((i) => {
       if (itemCategory !== "All" && i.category !== itemCategory) return false;
       const owned = save.itemCounts[i.id] ?? 0;
       if (hideCompletedItems && owned >= i.totalNeeded) return false;
-      if (search) {
-        const hit =
-          i.name.toLowerCase().includes(search) ||
-          i.usedFor.some((u) => u.toLowerCase().includes(search));
-        if (!hit) return false;
+      if (s && !i.name.toLowerCase().includes(s) && !i.usedFor.some((u) => u.toLowerCase().includes(s))) {
+        return false;
       }
       return true;
     });
-
     list.sort((a, b) => {
       if (itemSort === "Most Remaining") {
         const ra = Math.max(0, a.totalNeeded - (save.itemCounts[a.id] ?? 0));
         const rb = Math.max(0, b.totalNeeded - (save.itemCounts[b.id] ?? 0));
-        return rb !== ra ? rb - ra : a.name.localeCompare(b.name);
+        return rb - ra || a.name.localeCompare(b.name);
       }
       if (itemSort === "Name") return a.name.localeCompare(b.name);
       if (itemSort === "Category") return a.category.localeCompare(b.category) || a.name.localeCompare(b.name);
       if (itemSort === "FiR First") return Number(b.mustBeFir) - Number(a.mustBeFir) || a.name.localeCompare(b.name);
       return 0;
     });
-
     return list;
   }, [itemCategory, hideCompletedItems, itemSearch, itemSort, save.itemCounts]);
 
-  const selectedMap = MAP_SEED_DATA.find((m) => m.id === selectedMapId) ?? MAP_SEED_DATA[0];
-  const selectedMapQuests = useMemo(() => {
-    const key = selectedMap.name === "Streets of Tarkov" ? "streets" : selectedMap.name.toLowerCase();
-    return quests.filter(
-      (q) =>
-        q.map.toLowerCase().includes(key) ||
-        (selectedMap.name === "The Lab" && q.map.toLowerCase().includes("labs"))
-    );
-  }, [quests, selectedMap]);
-
   return (
-    <div className="app-shell">
-      {/* HEADER */}
-      <header className="top-bar">
-        <div className="brand-group">
-          <span className="brand-title">ESCAPE FROM TARKOV</span>
-          <span className="brand-sub">// TRACKER</span>
-          <span className="pill" style={{ color: "var(--gold)" }}>
-            {doneStoryStages} / {totalStoryStages} Story
-          </span>
-          <span className="pill" style={{ color: "var(--green)" }}>
-            {doneQuestsCount} / {quests.length} Quests ({readyQuestsCount} Ready)
-          </span>
-          <span className="pill" style={{ color: "var(--blue)" }}>
-            {doneUnlocksCount} / {UNLOCK_ITEMS.length} Unlocks
-          </span>
-          <span className="pill">
-            {doneItemsCount} / {QUEST_ITEM_NEEDS.length} Items
-          </span>
+    <div className="app-layout">
+      {/* TOP BAR */}
+      <header className="topbar">
+        <div className="brand">
+          <img className="brand-mark" src="/favicon.svg" alt="" />
+          <div className="brand-title">
+            TARKOV <span>TRACKER</span>
+          </div>
         </div>
 
-        <div className="controls-group">
-          <span style={{ color: "var(--muted)", fontWeight: 600, fontSize: 12 }}>PMC Lv.</span>
-          <button
-            className="btn btn-sm"
-            onClick={() => setSave((p) => ({ ...p, playerLevel: Math.max(1, p.playerLevel - 1) }))}
-          >
-            -
-          </button>
-          <span className="level-box">{save.playerLevel}</span>
-          <button
-            className="btn btn-sm"
-            onClick={() => setSave((p) => ({ ...p, playerLevel: Math.min(79, p.playerLevel + 1) }))}
-          >
-            +
-          </button>
+        <div className="topbar-controls">
+          {/* PMC Level */}
+          <div className="level-stepper" title="Your current PMC Level">
+            <span className="level-stepper-label">LV</span>
+            <button
+              className="icon-btn"
+              onClick={() => setSave((p) => ({ ...p, playerLevel: Math.max(1, p.playerLevel - 1) }))}
+            >
+              -
+            </button>
+            <span className="level-stepper-val">{save.playerLevel}</span>
+            <button
+              className="icon-btn"
+              onClick={() => setSave((p) => ({ ...p, playerLevel: Math.min(79, p.playerLevel + 1) }))}
+            >
+              +
+            </button>
+          </div>
 
-          <button className="btn" onClick={handleExportJson} title="Export progress JSON">
+          {/* PvP / PvE Toggle */}
+          <div className="segmented" title="Toggle PvP vs PvE task set">
+            <button
+              className={`seg-btn ${save.gameMode === "pvp" ? "active" : ""}`}
+              onClick={() => setSave((p) => ({ ...p, gameMode: "pvp" }))}
+            >
+              PvP
+            </button>
+            <button
+              className={`seg-btn ${save.gameMode === "pve" ? "active" : ""}`}
+              onClick={() => setSave((p) => ({ ...p, gameMode: "pve" }))}
+            >
+              PvE
+            </button>
+          </div>
+
+          {/* USEC / BEAR Toggle */}
+          <div className="segmented" title="Toggle USEC vs BEAR faction-specific quests">
+            <button
+              className={`seg-btn ${save.faction === "USEC" ? "active-blue" : ""}`}
+              onClick={() => setSave((p) => ({ ...p, faction: "USEC" }))}
+            >
+              USEC
+            </button>
+            <button
+              className={`seg-btn ${save.faction === "BEAR" ? "active-red" : ""}`}
+              onClick={() => setSave((p) => ({ ...p, faction: "BEAR" }))}
+            >
+              BEAR
+            </button>
+          </div>
+
+          <button className="btn btn-sm desktop-only" onClick={handleExportJson}>
             Export
           </button>
-          <button className="btn" onClick={() => importInputRef.current?.click()} title="Import progress JSON">
+          <button className="btn btn-sm desktop-only" onClick={() => importInputRef.current?.click()}>
             Import
+          </button>
+          <button className="btn btn-sm desktop-only" onClick={handleResetWipe}>
+            Reset Wipe
           </button>
           <input
             ref={importInputRef}
@@ -440,716 +409,358 @@ export default function App() {
             style={{ display: "none" }}
             onChange={handleImportJson}
           />
-          <a
-            className="btn"
-            href="https://escapefromtarkov.fandom.com/wiki/Escape_from_Tarkov_Wiki"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Wiki
-          </a>
-          <button className="btn" onClick={handleResetWipe}>
-            Reset
-          </button>
         </div>
       </header>
 
-      {/* TABS */}
-      <nav className="tab-strip">
-        <button className={`tab-btn ${activeTab === "story" ? "active" : ""}`} onClick={() => setActiveTab("story")}>
-          1. Story Order
+      {/* BODY: DESKTOP SIDEBAR + WORKSPACE */}
+      <div className="body-shell">
+        <aside className="sidebar">
+          <button className={`nav-item ${activeNav === "paths" ? "active" : ""}`} onClick={() => setActiveNav("paths")}>
+            <div className="nav-item-top">
+              <span>Guided Paths</span>
+              <span className="badge badge-gold">
+                {doneStoryStages}/{totalStoryStages}
+              </span>
+            </div>
+            <div className="nav-item-sub">Maps, High-XP, Unlocks, Kappa</div>
+          </button>
+
+          <button className={`nav-item ${activeNav === "maps" ? "active" : ""}`} onClick={() => setActiveNav("maps")}>
+            <div className="nav-item-top">
+              <span>By Map</span>
+              <span className="badge badge-green">{readyQuestsCount} Ready</span>
+            </div>
+            <div className="nav-item-sub">Stack raids per location</div>
+          </button>
+
+          <button className={`nav-item ${activeNav === "quests" ? "active" : ""}`} onClick={() => setActiveNav("quests")}>
+            <div className="nav-item-top">
+              <span>All Quests</span>
+              <span className="badge badge-blue">
+                {doneQuestsCount}/{activeQuests.length}
+              </span>
+            </div>
+            <div className="nav-item-sub">Levels, XP & vendor unlocks</div>
+          </button>
+
+          <button className={`nav-item ${activeNav === "items" ? "active" : ""}`} onClick={() => setActiveNav("items")}>
+            <div className="nav-item-top">
+              <span>FiR Items</span>
+              <span className="badge badge-muted">
+                {doneItemsCount}/{QUEST_ITEM_NEEDS.length}
+              </span>
+            </div>
+            <div className="nav-item-sub">Quest & case barter stash</div>
+          </button>
+
+          <div className="sidebar-footer">
+            <div style={{ fontSize: 11, color: "var(--text-muted)", padding: "0 4px" }}>
+              Mode: <strong style={{ color: "var(--text)" }}>{save.gameMode.toUpperCase()}</strong> •{" "}
+              <strong style={{ color: save.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
+                {save.faction}
+              </strong>
+            </div>
+            <a
+              className="btn btn-sm"
+              href="https://escapefromtarkov.fandom.com/wiki/Escape_from_Tarkov_Wiki"
+              target="_blank"
+              rel="noreferrer"
+            >
+              EFT Wiki Home ↗
+            </a>
+          </div>
+        </aside>
+
+        <main className="main-workspace">
+          {activeNav === "paths" && (
+            <GuidedPathsView
+              quests={activeQuests}
+              playerLevel={save.playerLevel}
+              completedStageSet={completedStageSet}
+              completedQuestSet={completedQuestSet}
+              completedQuestNameSet={completedQuestNameSet}
+              acquiredUnlockSet={acquiredUnlockSet}
+              pinnedUnlockSet={pinnedUnlockSet}
+              pinnedVendorQuestSet={pinnedVendorQuestSet}
+              isQuestCompleted={isQuestCompleted}
+              isQuestAvailable={isQuestAvailable}
+              onToggleStage={toggleStage}
+              onToggleQuest={toggleQuest}
+              onToggleUnlockOwned={toggleUnlockOwned}
+              onToggleUnlockPinned={toggleUnlockPinned}
+              onToggleVendorQuestPinned={toggleVendorQuestPinned}
+              onSelectQuest={handleSelectQuest}
+            />
+          )}
+
+          {activeNav === "maps" && (
+            <ByMapView
+              quests={activeQuests}
+              playerLevel={save.playerLevel}
+              isQuestCompleted={isQuestCompleted}
+              isQuestAvailable={isQuestAvailable}
+              onToggleQuest={toggleQuest}
+              onSelectQuest={handleSelectQuest}
+              selectedQuestId={selectedQuest?.id ?? ""}
+            />
+          )}
+
+          {activeNav === "quests" && (
+            <>
+              <div className="toolbar">
+                <div className="segmented">
+                  {(["All", "Ready Now", "Locked", "Completed"] as const).map((st) => (
+                    <button
+                      key={st}
+                      className={`seg-btn ${questStatus === st ? "active" : ""}`}
+                      onClick={() => setQuestStatus(st)}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+
+                <select value={questSort} onChange={(e) => setQuestSort(e.target.value)} aria-label="Sort quests">
+                  {QUEST_SORTS.map((s) => (
+                    <option key={s} value={s}>Sort: {s}</option>
+                  ))}
+                </select>
+
+                <select value={questTrader} onChange={(e) => setQuestTrader(e.target.value)} aria-label="Trader">
+                  {traderOptions.map((t) => (
+                    <option key={t} value={t}>Trader: {t}</option>
+                  ))}
+                </select>
+
+                <select value={questMap} onChange={(e) => setQuestMap(e.target.value)} aria-label="Map">
+                  {MAP_OPTIONS.map((m) => (
+                    <option key={m} value={m}>Map: {m}</option>
+                  ))}
+                </select>
+
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={vendorUnlocksOnly}
+                    onChange={(e) => setVendorUnlocksOnly(e.target.checked)}
+                  />
+                  Vendor Unlocks
+                </label>
+
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, cursor: "pointer" }}>
+                  <input type="checkbox" checked={kappaOnly} onChange={(e) => setKappaOnly(e.target.checked)} />
+                  Kappa
+                </label>
+
+                <input
+                  className="input-field"
+                  type="text"
+                  placeholder="Search quest, unlock, item..."
+                  value={questSearch}
+                  onChange={(e) => setQuestSearch(e.target.value)}
+                  style={{ flex: "1 1 170px", minWidth: 150 }}
+                />
+              </div>
+
+              <div className="split-view split-balanced">
+                <section className="panel">
+                  <div className="panel-header">
+                    <span className="panel-title">Tasks ({filteredQuests.length})</span>
+                    <span style={{ fontSize: 11.5, color: "var(--text-dim)" }}>
+                      Showing exact required levels & XP
+                    </span>
+                  </div>
+                  <div className="scroll-stack">
+                    {filteredQuests.map((q) => {
+                      const done = isQuestCompleted(q);
+                      const ready = isQuestAvailable(q);
+                      const levelShort = !done && save.playerLevel < q.minLevel;
+                      return (
+                        <div
+                          key={q.id}
+                          className={`row-card clickable ${selectedQuest?.id === q.id ? "selected" : ""} ${done ? "completed" : ""}`}
+                          onClick={() => handleSelectQuest(q)}
+                          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
+                        >
+                          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+                            <input
+                              type="checkbox"
+                              checked={done}
+                              onChange={(e) => {
+                                e.stopPropagation();
+                                toggleQuest(q);
+                              }}
+                              onClick={(e) => e.stopPropagation()}
+                            />
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                                <strong style={{ fontSize: 13 }}>{q.name}</strong>
+                                <span className={`badge ${levelShort ? "badge-amber" : "badge-blue"}`}>
+                                  Lv.{q.minLevel}
+                                </span>
+                                {q.experience > 0 && (
+                                  <span className="badge badge-green">+{q.experience.toLocaleString()} XP</span>
+                                )}
+                                {q.vendorUnlocks.length > 0 && (
+                                  <span className="badge badge-gold">Unlock</span>
+                                )}
+                                {q.impactCount > 0 && (
+                                  <span className="badge badge-muted">+{q.impactCount} next</span>
+                                )}
+                              </div>
+                              <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 2 }}>
+                                {q.trader} • {q.map}
+                                {q.faction !== "Any" ? ` • ${q.faction} ONLY` : ""}
+                              </div>
+                            </div>
+                          </div>
+
+                          <span className={`badge ${done ? "badge-green" : ready ? "badge-gold" : "badge-muted"}`}>
+                            {done ? "DONE" : ready ? "READY" : "LOCKED"}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section className="panel panel-accent desktop-only">
+                  <QuestDetailSheet
+                    quest={selectedQuest}
+                    playerLevel={save.playerLevel}
+                    isCompleted={selectedQuest ? isQuestCompleted(selectedQuest) : false}
+                    isAvailable={selectedQuest ? isQuestAvailable(selectedQuest) : false}
+                    onToggleComplete={toggleQuest}
+                    onJumpAhead={completeAllPrereqs}
+                  />
+                </section>
+              </div>
+            </>
+          )}
+
+          {activeNav === "items" && (
+            <>
+              <div className="toolbar">
+                <select value={itemSort} onChange={(e) => setItemSort(e.target.value)} aria-label="Sort items">
+                  <option value="Most Remaining">Sort: Most Remaining</option>
+                  <option value="Name">Sort: Name</option>
+                  <option value="Category">Sort: Category</option>
+                  <option value="FiR First">Sort: FiR First</option>
+                </select>
+                <select value={itemCategory} onChange={(e) => setItemCategory(e.target.value)} aria-label="Category">
+                  {itemCategories.map((c) => (
+                    <option key={c} value={c}>Category: {c}</option>
+                  ))}
+                </select>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={hideCompletedItems}
+                    onChange={(e) => setHideCompletedItems(e.target.checked)}
+                  />
+                  Hide Completed
+                </label>
+                <input
+                  className="input-field"
+                  type="text"
+                  placeholder="Search FiR item or quest..."
+                  value={itemSearch}
+                  onChange={(e) => setItemSearch(e.target.value)}
+                  style={{ flex: "1 1 180px", minWidth: 150 }}
+                />
+              </div>
+
+              <div className="items-grid">
+                {filteredItems.map((item) => {
+                  const owned = save.itemCounts[item.id] ?? 0;
+                  const complete = owned >= item.totalNeeded;
+                  return (
+                    <div
+                      key={item.id}
+                      className={`row-card ${complete ? "completed" : ""}`}
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
+                    >
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                          <strong>{item.name}</strong>
+                          <span className={`badge ${item.mustBeFir ? "badge-red" : "badge-blue"}`}>
+                            {item.mustBeFir ? "FiR Required" : "Non-FiR OK"}
+                          </span>
+                        </div>
+                        <div style={{ fontSize: 11.5, color: "var(--gold)", marginTop: 2 }}>
+                          {item.usedFor.join("  •  ")}
+                        </div>
+                      </div>
+
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                        <button className="icon-btn" onClick={() => adjustItemCount(item.id, -1)}>-</button>
+                        <span
+                          style={{
+                            minWidth: 52,
+                            textAlign: "center",
+                            fontWeight: 700,
+                            color: complete ? "var(--green)" : "var(--text)"
+                          }}
+                        >
+                          {owned}/{item.totalNeeded}
+                        </span>
+                        <button className="icon-btn" onClick={() => adjustItemCount(item.id, 1)}>+</button>
+                        <a className="btn btn-sm" href={item.wikiUrl} target="_blank" rel="noreferrer">
+                          Wiki
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </main>
+      </div>
+
+      {/* MOBILE BOTTOM NAVIGATION */}
+      <nav className="mobile-nav">
+        <button className={`mobile-nav-btn ${activeNav === "paths" ? "active" : ""}`} onClick={() => setActiveNav("paths")}>
+          <span>Paths</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{doneStoryStages}/{totalStoryStages}</span>
         </button>
-        <button className={`tab-btn ${activeTab === "quests" ? "active" : ""}`} onClick={() => setActiveTab("quests")}>
-          2. Trader Quests & Kappa
+        <button className={`mobile-nav-btn ${activeNav === "maps" ? "active" : ""}`} onClick={() => setActiveNav("maps")}>
+          <span>By Map</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{readyQuestsCount} Ready</span>
         </button>
-        <button className={`tab-btn ${activeTab === "unlocks" ? "active" : ""}`} onClick={() => setActiveTab("unlocks")}>
-          3. Case & Gear Unlocks
+        <button className={`mobile-nav-btn ${activeNav === "quests" ? "active" : ""}`} onClick={() => setActiveNav("quests")}>
+          <span>Quests</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{doneQuestsCount}/{activeQuests.length}</span>
         </button>
-        <button className={`tab-btn ${activeTab === "items" ? "active" : ""}`} onClick={() => setActiveTab("items")}>
-          4. Quest & Barter Items
-        </button>
-        <button className={`tab-btn ${activeTab === "maps" ? "active" : ""}`} onClick={() => setActiveTab("maps")}>
-          5. Tarkov Maps
+        <button className={`mobile-nav-btn ${activeNav === "items" ? "active" : ""}`} onClick={() => setActiveNav("items")}>
+          <span>Items</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{doneItemsCount}/{QUEST_ITEM_NEEDS.length}</span>
         </button>
       </nav>
 
-      {/* TAB 1: STORY ORDER */}
-      {activeTab === "story" && (
-        <main className="tab-content">
-          <div className="split-pane split-story">
-            <section className="panel">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <span className="section-heading" style={{ color: "var(--gold)", marginBottom: 0 }}>
-                  CHAPTERS
-                </span>
-                <select
-                  value={storyFilter}
-                  onChange={(e) => setStoryFilter(e.target.value as typeof storyFilter)}
-                >
-                  <option value="All">All</option>
-                  <option value="Main Story Only">Main Story Only</option>
-                  <option value="Side Story Only">Side Story Only</option>
-                </select>
-              </div>
-              <div className="scroll-list">
-                {filteredChapters.map((c) => {
-                  const done = c.stages.filter((s) => completedStageSet.has(s.id)).length;
-                  const selected = selectedChapter?.id === c.id;
-                  return (
-                    <div
-                      key={c.id}
-                      className={`card card-clickable ${selected ? "card-selected" : ""}`}
-                      onClick={() => setSelectedChapterId(c.id)}
-                    >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: 10, fontWeight: 700, color: "var(--gold)" }}>
-                            {c.isMainStory ? "MAIN STORY" : "SIDE STORY"}
-                          </div>
-                          <div style={{ fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                            {c.title}
-                          </div>
-                        </div>
-                        <span className="pill" style={{ color: "var(--green)", flexShrink: 0 }}>
-                          {done} / {c.stages.length}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="panel">
-              {selectedChapter && (
-                <>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span className="badge badge-gold">
-                        {selectedChapter.isMainStory ? "MAIN STORY" : "SIDE STORY"}
-                      </span>
-                      <strong style={{ fontSize: 16 }}>{selectedChapter.title}</strong>
-                    </div>
-                    <a className="btn btn-gold btn-sm" href={selectedChapter.wikiUrl} target="_blank" rel="noreferrer">
-                      Open Wiki
-                    </a>
-                  </div>
-
-                  <p style={{ margin: "0 0 4px", fontSize: 12.5 }}>{selectedChapter.summary}</p>
-                  <div style={{ color: "var(--muted)", fontSize: 11.5, marginBottom: 8 }}>
-                    Trigger: {selectedChapter.triggerCondition}
-                  </div>
-
-                  {selectedChapter.keyDecisionNote && (
-                    <div className="alert-danger" style={{ marginBottom: 6 }}>
-                      {selectedChapter.keyDecisionNote}
-                    </div>
-                  )}
-
-                  {selectedChapter.requiredItems.length > 0 && (
-                    <div className="alert-info" style={{ marginBottom: 8 }}>
-                      Key Items / Hideout: {selectedChapter.requiredItems.join("  •  ")}
-                    </div>
-                  )}
-
-                  <div className="scroll-list">
-                    {selectedChapter.stages.map((s) => (
-                      <label
-                        key={s.id}
-                        className="card"
-                        style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, cursor: "pointer" }}
-                      >
-                        <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                          <input
-                            type="checkbox"
-                            checked={completedStageSet.has(s.id)}
-                            onChange={() => toggleStage(s.id)}
-                            style={{ marginTop: 2 }}
-                          />
-                          <div>
-                            <div style={{ fontWeight: 600 }}>{s.title}</div>
-                            <div style={{ color: "var(--muted)", fontSize: 11.5 }}>{s.description}</div>
-                          </div>
-                        </div>
-                        <span className="badge badge-gold" style={{ flexShrink: 0 }}>
-                          {s.map}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </>
-              )}
-            </section>
-          </div>
-        </main>
-      )}
-
-      {/* TAB 2: TRADER QUESTS & KAPPA */}
-      {activeTab === "quests" && (
-        <main className="tab-content">
-          <div className="toolbar">
-            <label className="field-label">
-              <strong style={{ color: "var(--gold)" }}>Section:</strong>
-              <select value={questSection} onChange={(e) => setQuestSection(e.target.value)}>
-                {QUEST_SECTIONS.map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field-label">
-              <strong style={{ color: "var(--gold)" }}>Sort:</strong>
-              <select value={questSort} onChange={(e) => setQuestSort(e.target.value)}>
-                {QUEST_SORTS.map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field-label">
-              Trader:
-              <select value={questTrader} onChange={(e) => setQuestTrader(e.target.value)}>
-                {traderOptions.map((t) => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field-label">
-              Map:
-              <select value={questMap} onChange={(e) => setQuestMap(e.target.value)}>
-                {MAP_FILTER_OPTIONS.map((m) => (
-                  <option key={m} value={m}>{m}</option>
-                ))}
-              </select>
-            </label>
-
-            <label className="field-label">
-              Status:
-              <select value={questStatus} onChange={(e) => setQuestStatus(e.target.value)}>
-                <option value="All">All</option>
-                <option value="Ready Now">Ready Now</option>
-                <option value="Locked">Locked</option>
-                <option value="Completed">Completed</option>
-              </select>
-            </label>
-
-            <label className="field-label" style={{ cursor: "pointer", color: "var(--text)", fontWeight: 600 }}>
-              <input type="checkbox" checked={kappaOnly} onChange={(e) => setKappaOnly(e.target.checked)} />
-              Kappa
-            </label>
-
-            <input
-              type="text"
-              placeholder="Search quest, item, reward..."
-              value={questSearch}
-              onChange={(e) => setQuestSearch(e.target.value)}
-              style={{ width: 190 }}
+      {/* MOBILE / OVERLAY QUEST DETAIL SHEET (when clicking a quest on Paths, By Map, or Mobile) */}
+      {mobileDetailOpen && selectedQuest && (activeNav !== "quests" || window.innerWidth <= 960) && (
+        <div
+          className="mobile-sheet-backdrop"
+          style={{ display: "flex" }}
+          onClick={() => setMobileDetailOpen(false)}
+        >
+          <div
+            className="mobile-sheet"
+            style={{ maxWidth: 640, margin: "0 auto" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <QuestDetailSheet
+              quest={selectedQuest}
+              playerLevel={save.playerLevel}
+              isCompleted={isQuestCompleted(selectedQuest)}
+              isAvailable={isQuestAvailable(selectedQuest)}
+              onToggleComplete={toggleQuest}
+              onJumpAhead={completeAllPrereqs}
+              onCloseMobile={() => setMobileDetailOpen(false)}
             />
           </div>
-
-          <div className="split-pane split-quests">
-            <section className="panel">
-              <div className="scroll-list">
-                {filteredQuests.map((q) => {
-                  const done = isQuestCompleted(q);
-                  const ready = isQuestAvailable(q);
-                  const selected = selectedQuest?.id === q.id;
-                  return (
-                    <div
-                      key={q.id}
-                      className={`card card-clickable ${selected ? "card-selected" : ""}`}
-                      onClick={() => setSelectedQuestId(q.id)}
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-                        <input
-                          type="checkbox"
-                          checked={done}
-                          onChange={(e) => {
-                            e.stopPropagation();
-                            toggleQuest(q);
-                          }}
-                          onClick={(e) => e.stopPropagation()}
-                        />
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                            <strong style={{ fontSize: 13 }}>{q.name}</strong>
-                            {q.isKappaRequired && <span className="badge badge-kappa">KAPPA</span>}
-                            {q.impactCount > 0 && (
-                              <span className="badge badge-green">+{q.impactCount} unlocks</span>
-                            )}
-                          </div>
-                          <div style={{ color: "var(--muted)", fontSize: 11 }}>
-                            <span style={{ color: "var(--blue)" }}>{q.section}</span> • {q.trader} • {q.map} • Lv.{q.minLevel}
-                          </div>
-                        </div>
-                      </div>
-
-                      <span
-                        className="pill"
-                        style={{
-                          flexShrink: 0,
-                          color: done ? "var(--green)" : ready ? "var(--gold)" : "var(--muted)"
-                        }}
-                      >
-                        {questStatusLabel(q)}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="panel panel-gold">
-              {selectedQuest ? (
-                <div className="scroll-list" style={{ gap: 10 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
-                    <div>
-                      <div style={{ fontSize: 17, fontWeight: 700, color: "var(--gold)" }}>{selectedQuest.name}</div>
-                      <div style={{ color: "var(--muted)", fontSize: 12 }}>
-                        <span style={{ color: "var(--blue)" }}>{selectedQuest.section}</span> • {selectedQuest.trader} •{" "}
-                        {selectedQuest.map} • Min Lv.{selectedQuest.minLevel}
-                      </div>
-                    </div>
-                    <a className="btn btn-gold btn-sm" href={selectedQuest.wikiUrl} target="_blank" rel="noreferrer">
-                      Open Wiki
-                    </a>
-                  </div>
-
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                    <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 600, cursor: "pointer" }}>
-                      <input
-                        type="checkbox"
-                        checked={isQuestCompleted(selectedQuest)}
-                        onChange={() => toggleQuest(selectedQuest)}
-                      />
-                      Mark Quest Completed
-                    </label>
-                    {!isQuestCompleted(selectedQuest) && !isQuestAvailable(selectedQuest) && (
-                      <button className="btn btn-sm" onClick={() => completeAllPrereqs(selectedQuest)}>
-                        Jump Ahead (Complete Prereqs)
-                      </button>
-                    )}
-                  </div>
-
-                  <div>
-                    <div className="section-heading" style={{ color: "var(--gold)" }}>OBJECTIVES</div>
-                    <div className="card">
-                      {selectedQuest.objectives.map((o, idx) => (
-                        <div key={idx} style={{ marginBottom: 3 }}>• {o}</div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {selectedQuest.prerequisiteNames && (
-                    <div>
-                      <div className="section-heading" style={{ color: "var(--muted)" }}>PREREQUISITE QUESTS</div>
-                      <div className="card">{selectedQuest.prerequisiteNames}</div>
-                    </div>
-                  )}
-
-                  {selectedQuest.unlocksNextNames && (
-                    <div>
-                      <div className="section-heading" style={{ color: "var(--blue)" }}>UNLOCKS NEXT</div>
-                      <div className="card" style={{ color: "var(--blue)" }}>{selectedQuest.unlocksNextNames}</div>
-                    </div>
-                  )}
-
-                  {selectedQuest.keyItems.length > 0 && (
-                    <div>
-                      <div className="section-heading" style={{ color: "#e5c07b" }}>ITEMS NEEDED</div>
-                      <div className="card" style={{ color: "#e5c07b" }}>{selectedQuest.keyItems.join(", ")}</div>
-                    </div>
-                  )}
-
-                  <div>
-                    <div className="section-heading" style={{ color: "var(--green)" }}>REWARDS</div>
-                    <div className="card" style={{ color: "var(--green)" }}>{selectedQuest.rewards.join("  |  ")}</div>
-                  </div>
-                </div>
-              ) : (
-                <div style={{ color: "var(--muted)" }}>No quests match your current filters.</div>
-              )}
-            </section>
-          </div>
-        </main>
-      )}
-
-      {/* TAB 3: CASE & GEAR UNLOCKS */}
-      {activeTab === "unlocks" && (
-        <main className="tab-content">
-          <div className="toolbar">
-            <label className="field-label">
-              <strong style={{ color: "var(--gold)" }}>Sort:</strong>
-              <select value={unlockSort} onChange={(e) => setUnlockSort(e.target.value)}>
-                <option value="Recommended">Recommended</option>
-                <option value="Ready to Unlock">Ready to Unlock</option>
-                <option value="Name">Name</option>
-                <option value="Trader">Trader</option>
-              </select>
-            </label>
-            <label className="field-label">
-              Category:
-              <select value={unlockCategory} onChange={(e) => setUnlockCategory(e.target.value)}>
-                <option value="All">All</option>
-                <option value="Storage Cases">Storage Cases</option>
-                <option value="Secure & Key Cases">Secure & Key Cases</option>
-              </select>
-            </label>
-            <label className="field-label" style={{ cursor: "pointer", color: "var(--text)" }}>
-              <input
-                type="checkbox"
-                checked={hideAcquiredUnlocks}
-                onChange={(e) => setHideAcquiredUnlocks(e.target.checked)}
-              />
-              Hide Acquired
-            </label>
-          </div>
-
-          <div className="split-pane split-unlocks">
-            <section className="panel">
-              <div className="scroll-list">
-                {filteredUnlocks.map((u) => {
-                  const prereqMet = isUnlockPrereqMet(u);
-                  return (
-                    <div
-                      key={u.id}
-                      className="card"
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}
-                    >
-                      <div style={{ display: "flex", flexDirection: "column", gap: 4, flexShrink: 0 }}>
-                        <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, cursor: "pointer" }}>
-                          <input
-                            type="checkbox"
-                            checked={acquiredUnlockSet.has(u.id)}
-                            onChange={() => toggleUnlockOwned(u.id)}
-                          />
-                          Owned
-                        </label>
-                        {u.requiredQuestName && (
-                          <label
-                            style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              gap: 5,
-                              fontSize: 11,
-                              color: "var(--gold)",
-                              cursor: "pointer"
-                            }}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={pinnedUnlockSet.has(u.id)}
-                              onChange={() => toggleUnlockPinned(u.id)}
-                            />
-                            Track Chain
-                          </label>
-                        )}
-                      </div>
-
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 2 }}>
-                          <strong style={{ fontSize: 13.5 }}>{u.name}</strong>
-                          <span className="badge badge-gold">{u.trader}</span>
-                          <span className="badge badge-blue">{u.loyaltyLevel}</span>
-                        </div>
-                        <div style={{ color: "#e5c07b", fontSize: 11.5, marginBottom: 2 }}>{u.barterOrCost}</div>
-                        <div style={{ fontSize: 11, fontWeight: 600, color: prereqMet ? "var(--green)" : "var(--muted)" }}>
-                          {!u.requiredQuestName
-                            ? "No quest prereq (Trader LL / Craft)"
-                            : prereqMet
-                              ? `Quest Ready: ${u.requiredQuestName} ✓`
-                              : `Needs Quest: ${u.requiredQuestName}`}
-                        </div>
-                      </div>
-
-                      <a className="btn btn-sm" href={u.wikiUrl} target="_blank" rel="noreferrer">
-                        Wiki
-                      </a>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="panel panel-gold">
-              <div className="section-heading" style={{ color: "var(--gold)", fontSize: 13 }}>
-                TARGET UNLOCK QUEST CHAIN
-              </div>
-              <div style={{ color: "var(--muted)", fontSize: 11.5, marginBottom: 10 }}>
-                {pinnedUnlockSet.size === 0
-                  ? "Check 'Track Chain' on any Case or Unlock on the left to build its required quest order."
-                  : `Tracking ${pinnedUnlockSet.size} goal(s) — ${targetUnlockChain.length} quest(s) in chain`}
-              </div>
-              <div className="scroll-list">
-                {targetUnlockChain.map((step) => {
-                  const done = isQuestCompleted(step.quest);
-                  const ready = isQuestAvailable(step.quest);
-                  return (
-                    <div
-                      key={step.quest.id}
-                      className="card"
-                      style={{ display: "flex", alignItems: "center", gap: 8 }}
-                    >
-                      <span
-                        style={{
-                          width: 22,
-                          height: 22,
-                          borderRadius: 11,
-                          background: "#2a2419",
-                          border: "1px solid var(--gold)",
-                          color: "var(--gold)",
-                          fontWeight: 700,
-                          fontSize: 11,
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0
-                        }}
-                      >
-                        {step.stepNumber}
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={done}
-                        onChange={() => toggleQuest(step.quest)}
-                      />
-                      <div style={{ minWidth: 0 }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                          <strong style={{ fontSize: 12.5 }}>{step.quest.name}</strong>
-                          <span
-                            className="badge"
-                            style={{
-                              background: "#1b232e",
-                              color: done ? "var(--green)" : ready ? "var(--gold)" : "var(--muted)"
-                            }}
-                          >
-                            {questStatusLabel(step.quest)}
-                          </span>
-                        </div>
-                        <div style={{ color: "var(--muted)", fontSize: 11 }}>
-                          {step.quest.trader} • {step.quest.map} • Lv.{step.quest.minLevel}
-                        </div>
-                        <div style={{ color: "var(--blue)", fontSize: 10.5 }}>
-                          Unlocks: {step.forUnlocksText}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          </div>
-        </main>
-      )}
-
-      {/* TAB 4: GOOD QUEST & BARTER ITEMS */}
-      {activeTab === "items" && (
-        <main className="tab-content">
-          <div className="toolbar">
-            <label className="field-label">
-              <strong style={{ color: "var(--gold)" }}>Sort:</strong>
-              <select value={itemSort} onChange={(e) => setItemSort(e.target.value)}>
-                <option value="Most Remaining">Most Remaining</option>
-                <option value="Name">Name</option>
-                <option value="Category">Category</option>
-                <option value="FiR First">FiR First</option>
-              </select>
-            </label>
-            <label className="field-label">
-              Category:
-              <select value={itemCategory} onChange={(e) => setItemCategory(e.target.value)}>
-                {itemCategories.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-            <label className="field-label" style={{ cursor: "pointer", color: "var(--text)" }}>
-              <input
-                type="checkbox"
-                checked={hideCompletedItems}
-                onChange={(e) => setHideCompletedItems(e.target.checked)}
-              />
-              Hide Completed
-            </label>
-            <input
-              type="text"
-              placeholder="Search item or quest..."
-              value={itemSearch}
-              onChange={(e) => setItemSearch(e.target.value)}
-              style={{ width: 200 }}
-            />
-          </div>
-
-          <div className="grid-2col">
-            {filteredItems.map((item) => {
-              const owned = save.itemCounts[item.id] ?? 0;
-              const complete = owned >= item.totalNeeded;
-              return (
-                <div
-                  key={item.id}
-                  className="card"
-                  style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
-                >
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 2 }}>
-                      <strong style={{ fontSize: 13 }}>{item.name}</strong>
-                      <span className={`badge ${item.mustBeFir ? "badge-red" : "badge-blue"}`}>
-                        {item.mustBeFir ? "FiR Required" : "Non-FiR OK"}
-                      </span>
-                    </div>
-                    <div style={{ color: "var(--gold)", fontSize: 11, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {item.usedFor.join("  •  ")}
-                    </div>
-                  </div>
-
-                  <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
-                    <button className="btn btn-sm" onClick={() => adjustItemCount(item.id, -1)}>
-                      -
-                    </button>
-                    <span
-                      style={{
-                        background: "#111317",
-                        border: "1px solid var(--border-dark)",
-                        borderRadius: 4,
-                        padding: "3px 8px",
-                        minWidth: 54,
-                        textAlign: "center",
-                        fontWeight: 700,
-                        color: complete ? "var(--green)" : "var(--text)"
-                      }}
-                    >
-                      {owned} / {item.totalNeeded}
-                    </span>
-                    <button className="btn btn-sm" onClick={() => adjustItemCount(item.id, 1)}>
-                      +
-                    </button>
-                    <a className="btn btn-sm" href={item.wikiUrl} target="_blank" rel="noreferrer">
-                      Wiki
-                    </a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </main>
-      )}
-
-      {/* TAB 5: TARKOV MAPS */}
-      {activeTab === "maps" && (
-        <main className="tab-content">
-          <div className="split-pane split-maps">
-            <div className="grid-2col">
-              {MAP_SEED_DATA.map((m) => (
-                <div
-                  key={m.id}
-                  className={`card ${selectedMap.id === m.id ? "card-selected" : ""}`}
-                  style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 8 }}
-                >
-                  <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                      <span
-                        style={{
-                          width: 38,
-                          height: 38,
-                          borderRadius: 6,
-                          background: "#12151a",
-                          border: `2px solid ${m.accentHex}`,
-                          color: m.accentHex,
-                          fontWeight: 700,
-                          fontSize: 14,
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "center"
-                        }}
-                      >
-                        {m.shortCode}
-                      </span>
-                      <div>
-                        <div style={{ fontSize: 15, fontWeight: 700 }}>{m.name}</div>
-                        <div style={{ color: "var(--muted)", fontSize: 11 }}>
-                          {m.players} • {m.duration}
-                        </div>
-                      </div>
-                    </div>
-                    <div style={{ fontSize: 11.5, marginBottom: 6 }}>{m.description}</div>
-                    <div style={{ fontSize: 11, color: "var(--green)", marginBottom: 2 }}>
-                      Extracts: {m.extractsSummary}
-                    </div>
-                    <div style={{ fontSize: 11, color: "#e06c75" }}>Bosses: {m.bossSummary}</div>
-                  </div>
-
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                    <a className="btn btn-gold btn-sm" href={m.wikiMapUrl} target="_blank" rel="noreferrer">
-                      Wiki Map
-                    </a>
-                    <a className="btn btn-sm" href={m.tarkovDevMapUrl} target="_blank" rel="noreferrer">
-                      Tarkov.dev
-                    </a>
-                    <button className="btn btn-sm" onClick={() => setSelectedMapId(m.id)}>
-                      Inspect Quests →
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <section className="panel panel-gold">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <strong style={{ fontSize: 16, color: "var(--gold)" }}>{selectedMap.name}</strong>
-                <a className="btn btn-gold btn-sm" href={selectedMap.wikiMapUrl} target="_blank" rel="noreferrer">
-                  Wiki Map
-                </a>
-              </div>
-
-              <div className="section-heading" style={{ color: "var(--gold)" }}>KEY EXTRACTS, BOSSES & QUEST SPOTS</div>
-              <div className="scroll-list" style={{ marginBottom: 10 }}>
-                {selectedMap.markers.map((mk, idx) => (
-                  <div key={idx} className="card">
-                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <span
-                        className="badge"
-                        style={{
-                          background:
-                            mk.kind === "Extract" ? "var(--green)" : mk.kind === "Quest" ? "var(--gold)" : "var(--red)",
-                          color: "#0e1013"
-                        }}
-                      >
-                        {mk.kind}
-                      </span>
-                      <strong style={{ fontSize: 12 }}>{mk.title}</strong>
-                    </div>
-                    <div style={{ color: "var(--muted)", fontSize: 11, marginTop: 2 }}>{mk.details}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="section-heading" style={{ color: "var(--green)" }}>TRACKED QUESTS ON THIS MAP</div>
-              <div className="scroll-list">
-                {selectedMapQuests.map((q) => (
-                  <label
-                    key={q.id}
-                    className="card"
-                    style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isQuestCompleted(q)}
-                      onChange={() => toggleQuest(q)}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: 12 }}>{q.name}</div>
-                      <div style={{ color: "var(--muted)", fontSize: 11 }}>
-                        {q.trader} • {questStatusLabel(q)}
-                      </div>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </section>
-          </div>
-        </main>
+        </div>
       )}
     </div>
   );

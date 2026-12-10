@@ -1,6 +1,6 @@
 import { QuestItemNeed, StoryChapter, TraderQuest, UnlockItem } from "../types/tarkov";
 import { enrichAndOrderQuests } from "../services/questGraph";
-import questsFullJson from "./questsFull.json";
+import questsVerifiedJson from "./questsVerified.json";
 
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
@@ -189,95 +189,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   }
 ];
 
-function q(
-  id: string,
-  name: string,
-  trader: string,
-  map: string,
-  minLevel: number,
-  prerequisites: string[],
-  objectives: string[],
-  rewards: string[],
-  keyItems: string[],
-  wikiUrl: string,
-  isKappaRequired = false
-): TraderQuest {
-  return {
-    id,
-    orderHint: 0,
-    chainDepth: 0,
-    section: "Early (Lv.1-14)",
-    name,
-    trader,
-    map,
-    minLevel,
-    isKappaRequired,
-    prerequisites,
-    prerequisiteNames: "",
-    unlocksNextNames: "",
-    impactCount: 0,
-    objectives,
-    rewards,
-    keyItems,
-    wikiUrl
-  };
-}
-
-const CORE_SEED_QUESTS: TraderQuest[] = [
-  q("first_in_line", "First in Line", "Therapist", "Ground Zero", 1, [], ["Locate the Emercom station on Ground Zero", "Hand over 3 FiR medical items"], ["1,200 EXP", "Therapist +0.02", "14,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/First_in_Line"),
-  q("shooting_cans", "Shooting Cans", "Prapor", "Ground Zero", 1, [], ["Locate Utyos & AGS on Ground Zero", "Eliminate 5 targets on Ground Zero"], ["1,600 EXP", "Prapor +0.02", "18,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/Shooting_Cans"),
-  q("burning_rubber", "Burning Rubber", "Skier", "Ground Zero", 1, [], ["Use the paid vehicle extract on Ground Zero"], ["1,900 EXP", "Skier +0.02", "18,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/Burning_Rubber"),
-  q("saving_the_mole", "Saving the Mole", "Mechanic", "Ground Zero", 1, [], ["Locate TerraGroup parking & scientist office", "Hand over scientist's hard drive"], ["2,400 EXP", "Mechanic +0.02", "20,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/Saving_the_Mole"),
-  q("debut", "Debut", "Prapor", "Customs / Woods / Interchange", 1, ["shooting_cans"], ["Eliminate 5 Scavs", "Hand over 2 MP-133 shotguns (Non-FiR OK)"], ["1,700 EXP", "Prapor +0.03", "Unlocks AKS-74U"], ["2x MP-133 Shotgun (Jaeger LL1)"], "https://escapefromtarkov.fandom.com/wiki/Debut"),
-  q("shortage", "Shortage", "Therapist", "Any", 1, ["first_in_line"], ["Hand over 3 FiR Salewa first aid kits"], ["2,000 EXP", "Therapist +0.03", "18,000 Roubles"], ["3x Salewa (FiR)"], "https://escapefromtarkov.fandom.com/wiki/Shortage"),
-  q("gunsmith_1", "Gunsmith - Part 1", "Mechanic", "Hideout / Stash", 2, ["saving_the_mole"], ["Modify an MP-133 shotgun per Mechanic specs"], ["2,000 EXP", "Mechanic +0.02", "25,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_1"),
-  q("checking", "Checking", "Prapor", "Customs", 2, ["debut"], ["Obtain bronze pocket watch from Customs tanker truck (Machinery Key)"], ["2,100 EXP", "Prapor +0.03", "15,000 Roubles"], ["Machinery Key"], "https://escapefromtarkov.fandom.com/wiki/Checking"),
-  q("introduction", "Introduction (Unlock Jaeger)", "Mechanic", "Woods", 2, ["gunsmith_1"], ["Locate Jaeger's camp on Woods & hand over encrypted message"], ["2,000 EXP", "UNLOCKS TRADER: JAEGER"], [], "https://escapefromtarkov.fandom.com/wiki/Introduction"),
-  q("supplier", "Supplier", "Skier", "Any", 5, ["burning_rubber"], ["Hand over 1 FiR Module-3M armor & 1 FiR TOZ-106"], ["3,300 EXP", "Skier +0.04", "65,000 Roubles"], ["1x Module-3M (FiR)", "1x TOZ-106 (FiR)"], "https://escapefromtarkov.fandom.com/wiki/Supplier"),
-  q("sanitary_standards_1", "Sanitary Standards - Part 1", "Therapist", "Interchange / Customs", 4, ["shortage"], ["Hand over 1 FiR Gas Analyzer to Therapist"], ["2,200 EXP", "Therapist +0.03", "14,000 Roubles"], ["1x Gas Analyzer (FiR)"], "https://escapefromtarkov.fandom.com/wiki/Sanitary_Standards_-_Part_1"),
-  q("acquaintance", "Acquaintance", "Jaeger", "Woods / Interchange", 2, ["introduction"], ["Hand over 2 FiR Iskra, 2 FiR Large Beef Stew, 2 FiR Emelya"], ["2,300 EXP", "Jaeger +0.03", "35,000 Roubles"], ["2x Iskra (FiR)", "2x Large Beef Stew (FiR)", "2x Emelya (FiR)"], "https://escapefromtarkov.fandom.com/wiki/Acquaintance"),
-  q("stirrup", "Stirrup", "Skier", "Factory / Any", 8, ["supplier"], ["Eliminate 3 PMCs while using pistols"], ["5,200 EXP", "Skier +0.04", "65,000 Roubles"], [], "https://escapefromtarkov.fandom.com/wiki/Stirrup"),
-  q("whats_on_flash_drive", "What's on the Flash Drive?", "Skier", "Any", 8, ["supplier"], ["Hand over 2 FiR Secure Flash Drives to Skier"], ["4,500 EXP", "Skier +0.04", "30,000 Roubles"], ["2x Secure Flash Drive (FiR)"], "https://escapefromtarkov.fandom.com/wiki/What%27s_on_the_Flash_Drive%3F"),
-  q("search_mission", "Search Mission", "Prapor", "Woods", 5, ["debut"], ["Find Prapor's missing convoy & USEC camp on Woods"], ["2,800 EXP", "Prapor +0.03", "Compass"], [], "https://escapefromtarkov.fandom.com/wiki/Search_Mission"),
-  q("delivery_from_the_past", "Delivery From the Past", "Prapor", "Customs / Factory", 5, ["checking"], ["Grab Tarcone Director's case on Customs & stash in Factory"], ["4,000 EXP", "Prapor +0.03", "20,000 Roubles"], ["Tarcone Director's Office Key"], "https://escapefromtarkov.fandom.com/wiki/Delivery_From_the_Past"),
-  q("bp_depot", "BP Depot", "Prapor", "Customs", 5, ["delivery_from_the_past"], ["Mark 4 fuel tankers on Customs with MS2000 Markers"], ["2,900 EXP", "Prapor +0.03", "22,000 Roubles"], ["4x MS2000 Marker"], "https://escapefromtarkov.fandom.com/wiki/BP_Depot"),
-  q("postman_pat_1", "Postman Pat - Part 1", "Prapor", "Factory", 10, ["checking"], ["Obtain messenger letter in Factory & hand over to Therapist"], ["5,900 EXP", "Prapor +0.03"], [], "https://escapefromtarkov.fandom.com/wiki/Postman_Pat_-_Part_1"),
-  q("postman_pat_2", "Postman Pat - Part 2", "Therapist", "Factory", 10, ["postman_pat_1"], ["Hand over letter to Therapist (Kappa Prereq)"], ["4,200 EXP", "Therapist +0.03"], [], "https://escapefromtarkov.fandom.com/wiki/Postman_Pat_-_Part_2", true),
-  q("friend_from_west_1", "Friend from the West - Part 1", "Skier", "Any", 9, ["whats_on_flash_drive"], ["Eliminate 7 USEC PMCs & hand over 2 USEC dogtags"], ["10,100 EXP", "Skier +0.05"], [], "https://escapefromtarkov.fandom.com/wiki/Friend_from_the_West_-_Part_1"),
-  q("friend_from_west_2", "Friend from the West - Part 2", "Skier", "Stash", 9, ["friend_from_west_1"], ["Hand over $6,000 USD to Skier"], ["11,400 EXP", "UNLOCKS PEACEKEEPER QUESTLINE"], ["$6,000 USD"], "https://escapefromtarkov.fandom.com/wiki/Friend_from_the_West_-_Part_2"),
-  q("gunsmith_5", "Gunsmith - Part 5", "Mechanic", "Stash", 13, ["gunsmith_1"], ["Complete Gunsmith 2-4 and modify DVL-10 Saboteur"], ["7,000 EXP", "Mechanic +0.03", "Ammo Case Progression"], [], "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_5"),
-  q("higher_they_fly", "The Higher They Fly", "Ref", "Arena / Main", 12, [], ["Complete Ref progression task objectives"], ["1x Ammunition Case (Direct Reward)", "GP Coins"], [], "https://escapefromtarkov.fandom.com/wiki/The_Higher_They_Fly"),
-  q("chemical_1", "Chemical - Part 1", "Skier", "Customs", 10, ["supplier"], ["Obtain Deputy Chief info on Customs & hand over Dorm 220 key"], ["4,800 EXP", "Skier +0.03"], ["Dorm Room 220 Key"], "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_1"),
-  q("chemical_3", "Chemical - Part 3", "Skier", "Factory", 11, ["chemical_1"], ["Find syringe in Factory breach room (Kappa Prereq)"], ["5,800 EXP", "Skier +0.04"], [], "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_3", true),
-  q("key_component", "Key Component", "Therapist", "Streets / Lighthouse", 20, ["sanitary_standards_1"], ["Complete Therapist medical/key component objectives"], ["1x Injector Case (Direct Reward)", "Therapist Rep"], [], "https://escapefromtarkov.fandom.com/wiki/Key_Component"),
-  q("sew_it_good_1", "Sew it Good - Part 1", "Ragman", "Stash / Any", 20, ["big_sale"], ["Hand over 1 FiR Ski hat with holes & 1 FiR Pilgrim backpack"], ["11,600 EXP", "Ragman +0.03"], ["1x Pilgrim (FiR)", "1x Ski Hat w/ holes (FiR)"], "https://escapefromtarkov.fandom.com/wiki/Sew_it_Good_-_Part_1"),
-  q("sew_it_good_2", "Sew it Good - Part 2", "Ragman", "Stash / Any", 25, ["sew_it_good_1"], ["Hand over 2 Gzhel-K armors (<50% & 50-100% durability) (Kappa Prereq)"], ["15,800 EXP", "Ragman +0.03"], ["2x Gzhel-K Armor"], "https://escapefromtarkov.fandom.com/wiki/Sew_it_Good_-_Part_2", true),
-  q("tarkov_shooter_4", "The Tarkov Shooter - Part 4", "Jaeger", "Any", 15, ["acquaintance"], ["Eliminate 5 PMCs >80m with bolt-action rifles (Kappa Prereq)"], ["14,000 EXP", "Jaeger +0.03"], [], "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_Shooter_-_Part_4", true),
-  q("farming_4", "Farming - Part 4", "Mechanic", "Interchange / Labs", 14, ["gunsmith_1"], ["Hand over 3 FiR Graphics Cards & 8 FiR CPU Fans"], ["8,900 EXP", "1x Bitcoin", "200,000 Roubles"], ["3x Graphics Card (FiR)", "8x CPU Fan (FiR)"], "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_4"),
-  q("shooter_born_in_heaven", "A Shooter Born in Heaven", "Mechanic", "Multiple Maps", 20, ["farming_4"], ["5 PMC bolt-action headshots on each required map (Kappa Prereq)"], ["1x Weapon Case (Direct Reward)", "Mechanic +0.04"], [], "https://escapefromtarkov.fandom.com/wiki/A_Shooter_Born_in_Heaven", true),
-  q("private_clinic", "Private Clinic", "Therapist", "Shoreline / Labs", 35, ["sanitary_standards_1"], ["Hand over 1 FiR LEDX & 1 FiR Ophthalmoscope"], ["1x T H I C C Items Case (Direct Reward!)", "Therapist +0.05"], ["1x LEDX (FiR)", "1x Ophthalmoscope (FiR)"], "https://escapefromtarkov.fandom.com/wiki/Private_Clinic"),
-  q("only_business", "Only Business", "Ragman", "Traders", 15, [], ["Reach Ragman Loyalty Level 2"], ["8,000 EXP", "Unlocks Make ULTRA Great Again & Big Sale"], [], "https://escapefromtarkov.fandom.com/wiki/Only_Business"),
-  q("make_ultra_great_again", "Make ULTRA Great Again", "Ragman", "Interchange", 15, ["only_business"], ["Eliminate 25 Scavs on Interchange"], ["8,900 EXP", "Ragman +0.03"], [], "https://escapefromtarkov.fandom.com/wiki/Make_ULTRA_Great_Again"),
-  q("big_sale", "Big Sale", "Ragman", "Interchange", 15, ["only_business"], ["Check AVOKADO, KOSTIN, tRend, DINO CLOTHES, TOP BRAND"], ["8,500 EXP", "Ragman +0.03"], [], "https://escapefromtarkov.fandom.com/wiki/Big_Sale"),
-  q("fishing_gear", "Fishing Gear", "Peacekeeper", "Shoreline", 10, ["friend_from_west_2"], ["Stash SV-98 & Leatherman Multitool at Shoreline boat"], ["5,700 EXP", "Peacekeeper +0.03", "$700 USD"], ["1x SV-98", "1x Leatherman Multitool"], "https://escapefromtarkov.fandom.com/wiki/Fishing_Gear"),
-  q("tigr_safari", "Tigr Safari", "Peacekeeper", "Customs", 10, ["fishing_gear"], ["Mark 3 Tigr vehicles on Customs"], ["6,200 EXP", "Peacekeeper +0.03", "$800 USD"], ["3x MS2000 Marker"], "https://escapefromtarkov.fandom.com/wiki/Tigr_Safari"),
-  q("humanitarian_supplies", "Humanitarian Supplies", "Peacekeeper", "Shoreline", 11, ["tigr_safari"], ["Mark 2 UN trucks, hand over 5 MREs, kill 10 Scavs in UNTAR gear"], ["7,800 EXP", "Peacekeeper +0.04", "$1,000 USD"], ["5x MRE", "UNTAR Armor & Helmet"], "https://escapefromtarkov.fandom.com/wiki/Humanitarian_Supplies"),
-  q("spa_tour_1", "Spa Tour - Part 1", "Peacekeeper", "Shoreline", 12, ["humanitarian_supplies"], ["Eliminate 7 Scavs on Shoreline with 12ga shotgun headshots"], ["6,900 EXP", "Peacekeeper +0.03", "$900 USD"], [], "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_1"),
-  q("spa_tour_7", "Spa Tour - Part 7", "Peacekeeper", "Any", 14, ["spa_tour_1"], ["Complete Spa Tour 2-6 & hand over FiR meds/tools (Kappa Prereq)"], ["11,500 EXP", "Peacekeeper +0.04"], [], "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_7", true),
-  q("punisher_1", "The Punisher - Part 1", "Prapor", "Shoreline", 17, ["bp_depot"], ["Eliminate 15 Scavs on Shoreline using AKM series"], ["10,200 EXP", "Prapor +0.04"], [], "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_1"),
-  q("punisher_6", "The Punisher - Part 6", "Prapor", "Any", 21, ["punisher_1"], ["Complete Punisher 2-5, kill 15 PMCs with SVD, 14 dogtags"], ["Secure Container Epsilon (2x4)", "Prapor +0.05"], [], "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_6"),
-  q("collector", "Collector (KAPPA CONTAINER)", "Fence", "All Maps", 42, ["chemical_3", "sew_it_good_2", "shooter_born_in_heaven", "tarkov_shooter_4", "postman_pat_2", "spa_tour_7"], ["Lv.42, LL4 all 7 main traders, +3.0 Fence Rep, 44 FiR Streamer items"], ["Secure Container Kappa (3x4, 12 slots)"], ["44x Unique FiR Streamer Items"], "https://escapefromtarkov.fandom.com/wiki/Collector", true)
-];
-
-const coreNames = new Set(CORE_SEED_QUESTS.map((x) => x.name.toLowerCase()));
-const extraWikiQuests = (questsFullJson as TraderQuest[]).filter(
-  (x) => !coreNames.has(x.name.toLowerCase()) && !x.name.toLowerCase().includes("collector")
+export const SEED_TRADER_QUESTS: TraderQuest[] = enrichAndOrderQuests(
+  questsVerifiedJson as TraderQuest[]
 );
-
-export const SEED_TRADER_QUESTS: TraderQuest[] = enrichAndOrderQuests([
-  ...CORE_SEED_QUESTS,
-  ...extraWikiQuests
-]);
 
 export const UNLOCK_ITEMS: UnlockItem[] = [
   {
