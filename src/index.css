@@ -660,13 +660,33 @@ input[type="checkbox"] {
   flex-shrink: 0;
 }
 
-/* Mobile Bottom Nav & Slide-Up Sheet */
+/* Quest Detail Modal (Desktop) & Slide-Up Sheet (Mobile) */
 .mobile-nav {
   display: none;
 }
 
 .mobile-sheet-backdrop {
-  display: none;
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 10, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.mobile-sheet {
+  width: 100%;
+  max-width: 660px;
+  max-height: 85vh;
+  background: var(--bg-surface);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
 .desktop-only {
@@ -819,22 +839,17 @@ input[type="checkbox"] {
   }
 
   .mobile-sheet-backdrop {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.65);
-    z-index: 50;
+    padding: 0;
     align-items: flex-end;
-    justify-content: center;
   }
 
   .mobile-sheet {
-    width: 100%;
+    max-width: 100%;
     max-height: 84dvh;
-    background: var(--bg-surface);
-    border-top: 1px solid var(--gold-border);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
     border-radius: 16px 16px 0 0;
-    padding: 16px;
-    overflow-y: auto;
+    padding: 16px 16px 24px;
   }
 }
