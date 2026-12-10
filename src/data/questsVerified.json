@@ -9951,7 +9951,8 @@
     "map": "Ground Zero",
     "prerequisiteNames": "",
     "unlocksNextNames": "",
-    "impactCount": 0
+    "impactCount": 0,
+    "gameId": "657315ddab5a49b71f098853"
   },
   {
     "id": "gz_shooting_cans",
@@ -9985,7 +9986,8 @@
     "map": "Ground Zero",
     "prerequisiteNames": "",
     "unlocksNextNames": "",
-    "impactCount": 0
+    "impactCount": 0,
+    "gameId": "657315df034d76585f032e01"
   },
   {
     "id": "gz_burning_rubber",
@@ -10019,7 +10021,8 @@
     "map": "Ground Zero",
     "prerequisiteNames": "",
     "unlocksNextNames": "",
-    "impactCount": 0
+    "impactCount": 0,
+    "gameId": "657315e270bb0b8dba00cc48"
   },
   {
     "id": "gz_saving_the_mole",
@@ -10055,7 +10058,8 @@
     "map": "Ground Zero",
     "prerequisiteNames": "",
     "unlocksNextNames": "",
-    "impactCount": 0
+    "impactCount": 0,
+    "gameId": "657315e4a6af4ab4b50f3459"
   },
   {
     "id": "gz_luxurious_life",
@@ -10090,7 +10094,8 @@
     "map": "Ground Zero",
     "prerequisiteNames": "",
     "unlocksNextNames": "",
-    "impactCount": 0
+    "impactCount": 0,
+    "gameId": "657315e1dccd301f1301416a"
   },
   {
     "id": "ref_higher_they_fly",
@@ -10128,7 +10133,8 @@
     "map": "Any",
     "prerequisiteNames": "",
     "unlocksNextNames": "",
-    "impactCount": 0
+    "impactCount": 0,
+    "gameId": "6745fae369a58fceba10343d"
   },
   {
     "id": "therapist_key_component",
@@ -10210,6 +10216,7 @@
     "map": "Lighthouse",
     "prerequisiteNames": "",
     "unlocksNextNames": "",
-    "impactCount": 0
+    "impactCount": 0,
+    "gameId": "625d6ff5ddc94657c21a1625"
   }
 ]

@@ -7,6 +7,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>EftLogSync</AssemblyName>
+    <Version>1.0.1</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Authors>Elliot Lawrence</Authors>
+    <Company>Elliot Lawrence</Company>
+    <Product>Tarkov Tracker — EFT Log Sync</Product>
+    <Description>Lightweight Windows tray companion that syncs Escape from Tarkov quest progress to Tarkov Tracker.</Description>
+    <Copyright>Copyright © 2026 Elliot Lawrence</Copyright>
   </PropertyGroup>
 
 </Project>

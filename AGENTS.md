@@ -13,7 +13,7 @@ This file gives any AI agent or developer full context to continue working clean
 ## 2. Tech Stack & Commands
 
 - **Web Stack:** React 19, TypeScript 5.7 (strict mode, `noUnusedLocals`, `noUnusedParameters`), Vite 6, plain CSS (`src/index.css`).
-- **Desktop Companion (`EftLogSync.exe`):** `.NET 10` WinForms (`net10.0-windows`, `UseWindowsForms=true`), published as a single-file self-contained `win-x64` `.exe` to GitHub Releases (`v1.0.0`).
+- **Desktop Companion (`EftLogSync.exe`):** `.NET 10` WinForms (`net10.0-windows`, `UseWindowsForms=true`), published as a single-file self-contained `win-x64` `.exe` to GitHub Releases (`releases/latest`).
 - **Build check:** `npm run build` runs `tsc -b && vite build`. Always ensure `0` TS errors before committing.
 - **Windows note:** PowerShell script execution policy blocks `npm.ps1`; use `npm.cmd` (`npm.cmd run build`, `npm.cmd run dev`).
 
