@@ -37,6 +37,7 @@ export type QuestSection =
 
 export interface TraderQuest {
   id: string;
+  gameId?: string;
   orderHint: number;
   chainDepth: number;
   section: QuestSection;

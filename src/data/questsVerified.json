@@ -40,7 +40,8 @@
     "keyItems": [
       "2x MP-133 12ga pump-action shotgun"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Debut"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Debut",
+    "gameId": "5936d90786f7742b1420ba5b"
   },
   {
     "id": "td_1",
@@ -76,7 +77,8 @@
     "keyItems": [
       "Machinery key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Checking"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Checking",
+    "gameId": "5936da9e86f7742d65037edf"
   },
   {
     "id": "td_2",
@@ -109,7 +111,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shootout_picnic"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shootout_picnic",
+    "gameId": "59674cd986f7744ab26e32f2"
   },
   {
     "id": "td_3",
@@ -154,7 +157,8 @@
     "keyItems": [
       "Tarcone Director's office key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Delivery_from_the_past"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Delivery_from_the_past",
+    "gameId": "59674eb386f774539f14813a"
   },
   {
     "id": "td_4",
@@ -191,7 +195,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/BP_depot"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/BP_depot",
+    "gameId": "59c124d686f774189b3c843f"
   },
   {
     "id": "td_5",
@@ -234,7 +239,8 @@
     "keyItems": [
       "Portable bunkhouse key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Bad_rep_evidence"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Bad_rep_evidence",
+    "gameId": "5967530a86f77462ba22226b"
   },
   {
     "id": "td_6",
@@ -276,7 +282,8 @@
     "keyItems": [
       "3x AK-74 5.45x39 6L31 60-round magazine (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Ice_cream_cones"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Ice_cream_cones",
+    "gameId": "59675d6c86f7740a842fc482"
   },
   {
     "id": "td_7",
@@ -309,7 +316,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Postman_Pat_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Postman_Pat_-_Part_1",
+    "gameId": "59675ea386f77414b32bded2"
   },
   {
     "id": "td_8",
@@ -359,7 +367,8 @@
     "keyItems": [
       "Dorm room 203 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shaking_up_the_Teller"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shaking_up_the_Teller",
+    "gameId": "5967725e86f774601a446662"
   },
   {
     "id": "td_9",
@@ -397,7 +406,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Perfect_mediator"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Perfect_mediator",
+    "gameId": "5c12452c86f7744b83469073"
   },
   {
     "id": "td_10",
@@ -442,7 +452,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Grenadier"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Grenadier",
+    "gameId": "5c0d190cd09282029f5390d8"
   },
   {
     "id": "td_11",
@@ -475,7 +486,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Insomnia"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Insomnia",
+    "gameId": "5c0bd01e86f7747cdd799e56"
   },
   {
     "id": "td_12",
@@ -515,7 +527,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Test_drive_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Test_drive_-_Part_1",
+    "gameId": "5c0bd94186f7747a727f09b2"
   },
   {
     "id": "td_13",
@@ -555,7 +568,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_1",
+    "gameId": "59c50a9e86f7745fef66f4ff"
   },
   {
     "id": "td_14",
@@ -591,7 +605,8 @@
     "keyItems": [
       "7x Lower half-mask (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_2",
+    "gameId": "59c50c8886f7745fed3193bf"
   },
   {
     "id": "td_15",
@@ -632,7 +647,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_3",
+    "gameId": "59c512ad86f7741f0d09de9b"
   },
   {
     "id": "td_16",
@@ -678,7 +694,8 @@
     "keyItems": [
       "5x Bars A-2607 95Kh18 knife (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_4",
+    "gameId": "59ca264786f77445a80ed044"
   },
   {
     "id": "td_17",
@@ -725,7 +742,8 @@
       "Colt M4A1 5.56x45 assault rifle (FiR)",
       "2x Makarov PM 9x18PM pistol (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_5"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_5",
+    "gameId": "59ca29fb86f77445ab465c87"
   },
   {
     "id": "td_18",
@@ -765,7 +783,8 @@
       "7x Dogtag USEC",
       "7x Dogtag BEAR"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_6"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Punisher_-_Part_6",
+    "gameId": "59ca2eb686f77445a80ed049"
   },
   {
     "id": "td_19",
@@ -800,7 +819,8 @@
     "keyItems": [
       "3x Salewa first aid kit (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shortage"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shortage",
+    "gameId": "5967733e86f774602332fc84"
   },
   {
     "id": "td_20",
@@ -842,7 +862,8 @@
     "keyItems": [
       "Gas analyzer (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sanitary_Standards_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sanitary_Standards_-_Part_1",
+    "gameId": "59689ee586f7740d1570bbd5"
   },
   {
     "id": "td_21",
@@ -877,7 +898,8 @@
     "keyItems": [
       "2x Gas analyzer (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sanitary_Standards_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sanitary_Standards_-_Part_2",
+    "gameId": "596a204686f774576d4c95de"
   },
   {
     "id": "td_22",
@@ -912,7 +934,8 @@
     "keyItems": [
       "4x Morphine injector (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Painkiller"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Painkiller",
+    "gameId": "5969f90786f77420d2328015"
   },
   {
     "id": "td_23",
@@ -955,7 +978,8 @@
     "keyItems": [
       "Dorm room 114 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Pharmacist"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Pharmacist",
+    "gameId": "5969f9e986f7741dde183a50"
   },
   {
     "id": "td_24",
@@ -988,7 +1012,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Supply_plans"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Supply_plans",
+    "gameId": "596a0e1686f7741ddf17dbee"
   },
   {
     "id": "td_25",
@@ -1021,7 +1046,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Kind_of_sabotage"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Kind_of_sabotage",
+    "gameId": "596a101f86f7741ddb481582"
   },
   {
     "id": "td_26",
@@ -1056,7 +1082,8 @@
     "keyItems": [
       "15x Can of beef stew (Small) (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/General_wares"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/General_wares",
+    "gameId": "596a1e6c86f7741ddc2d3206"
   },
   {
     "id": "td_27",
@@ -1093,7 +1120,8 @@
       "4x Car battery (FiR)",
       "8x Spark plug (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Car_repair"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Car_repair",
+    "gameId": "596a218586f77420d232807c"
   },
   {
     "id": "td_28",
@@ -1135,7 +1163,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_1",
+    "gameId": "5a68661a86f774500f48afb0"
   },
   {
     "id": "td_29",
@@ -1171,7 +1200,8 @@
     "keyItems": [
       "Health Resort west wing room 306 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_2",
+    "gameId": "5a68663e86f774501078f78a"
   },
   {
     "id": "td_30",
@@ -1211,7 +1241,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_3",
+    "gameId": "5a68665c86f774255929b4c7"
   },
   {
     "id": "td_31",
@@ -1244,7 +1275,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_4",
+    "gameId": "5a68667486f7742607157d28"
   },
   {
     "id": "td_32",
@@ -1277,7 +1309,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_5"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Health_Care_Privacy_-_Part_5",
+    "gameId": "5a68669a86f774255929b4d4"
   },
   {
     "id": "td_33",
@@ -1311,7 +1344,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Decontamination_service"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Decontamination_service",
+    "gameId": "5c0d1c4cd0928202a02a6f5c"
   },
   {
     "id": "td_34",
@@ -1355,7 +1389,8 @@
       "Ophthalmoscope (FiR)",
       "LEDX Skin Transilluminator (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Private_clinic"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Private_clinic",
+    "gameId": "5c0be5fc86f774467a116593"
   },
   {
     "id": "td_35",
@@ -1395,7 +1430,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Athlete"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Athlete",
+    "gameId": "5c0d0d5086f774363760aef2"
   },
   {
     "id": "td_36",
@@ -1439,7 +1475,8 @@
       "BNTI Module-3M body armor (FiR)",
       "TOZ-106 20ga bolt-action shotgun (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Supplier"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Supplier",
+    "gameId": "596b36c586f77450d6045ad2"
   },
   {
     "id": "td_37",
@@ -1475,7 +1512,8 @@
     "keyItems": [
       "Unknown key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Extortionist"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Extortionist",
+    "gameId": "596b43fb86f77457ca186186"
   },
   {
     "id": "td_38",
@@ -1511,7 +1549,8 @@
     "keyItems": [
       "2x Secure Flash drive (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/What%27s_on_the_flash_drive%3F"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/What%27s_on_the_flash_drive%3F",
+    "gameId": "5979ed3886f77431307dc512"
   },
   {
     "id": "td_39",
@@ -1557,7 +1596,8 @@
       "Dorm room 303 key",
       "Trailer park portable cabin key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Golden_Swag"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Golden_Swag",
+    "gameId": "5979eee086f774311955e614"
   },
   {
     "id": "td_40",
@@ -1593,7 +1633,8 @@
     "keyItems": [
       "Dorm room 220 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_1",
+    "gameId": "5979f9ba86f7740f6c3fe9f2"
   },
   {
     "id": "td_41",
@@ -1637,7 +1678,8 @@
     "keyItems": [
       "Dorm room 220 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_2",
+    "gameId": "597a0b2986f77426d66c0633"
   },
   {
     "id": "td_42",
@@ -1671,7 +1713,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_3",
+    "gameId": "597a0e5786f77426d66c0636"
   },
   {
     "id": "td_43",
@@ -1712,7 +1755,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_4",
+    "gameId": "597a0f5686f774273b74f676"
   },
   {
     "id": "td_44",
@@ -1754,7 +1798,8 @@
       "Health Resort west wing office room 112 key",
       "EMERCOM medical unit key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Vitamins_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Vitamins_-_Part_1",
+    "gameId": "5b478eca86f7744642012254"
   },
   {
     "id": "td_45",
@@ -1798,7 +1843,8 @@
       "4x Respirator (FiR)",
       "3x Medical bloodset (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Vitamins_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Vitamins_-_Part_2",
+    "gameId": "5b478ff486f7744d184ecbbf"
   },
   {
     "id": "td_46",
@@ -1834,7 +1880,8 @@
     "keyItems": [
       "7x Dogtag USEC (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Friend_from_the_West_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Friend_from_the_West_-_Part_1",
+    "gameId": "5a27c99a86f7747d2c6bdd8e"
   },
   {
     "id": "td_47",
@@ -1869,7 +1916,8 @@
     "keyItems": [
       "6000x Dollars"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Friend_from_the_West_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Friend_from_the_West_-_Part_2",
+    "gameId": "5a27d2af86f7744e1115b323"
   },
   {
     "id": "td_48",
@@ -1920,7 +1968,8 @@
       "Health Resort east wing room 306 key",
       "Health Resort east wing room 308 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Lend_lease_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Lend_lease_-_Part_1",
+    "gameId": "5b4794cb86f774598100d5d4"
   },
   {
     "id": "td_49",
@@ -1964,7 +2013,8 @@
       "2x Virtex programmable processor (FiR)",
       "Military COFDM Wireless Signal Transmitter (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Lend_lease_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Lend_lease_-_Part_2",
+    "gameId": "5c0d0f1886f77457b8210226"
   },
   {
     "id": "td_50",
@@ -2010,7 +2060,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Peacekeeping_mission"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Peacekeeping_mission",
+    "gameId": "5c0d4c12d09282029f539173"
   },
   {
     "id": "td_51",
@@ -2054,7 +2105,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Informed_means_armed"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Informed_means_armed",
+    "gameId": "5b47926a86f7747ccc057c15"
   },
   {
     "id": "td_52",
@@ -2092,7 +2144,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chumming"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chumming",
+    "gameId": "5b4795fb86f7745876267770"
   },
   {
     "id": "td_53",
@@ -2126,7 +2179,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Silent_caliber"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Silent_caliber",
+    "gameId": "5c0bc91486f7746ab41857a2"
   },
   {
     "id": "td_54",
@@ -2166,7 +2220,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Flint"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Flint",
+    "gameId": "5c0bdb5286f774166e38eed4"
   },
   {
     "id": "td_55",
@@ -2210,7 +2265,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Bullshit"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Bullshit",
+    "gameId": "5c0bbaa886f7746941031d82"
   },
   {
     "id": "td_56",
@@ -2250,7 +2306,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Setup"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Setup",
+    "gameId": "5c1234c286f77406fa13baeb"
   },
   {
     "id": "td_57",
@@ -2291,7 +2348,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fishing_Gear"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fishing_Gear",
+    "gameId": "5a27b75b86f7742e97191958"
   },
   {
     "id": "td_58",
@@ -2327,7 +2385,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Tigr_Safari"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Tigr_Safari",
+    "gameId": "5a27b7a786f774579c3eb376"
   },
   {
     "id": "td_59",
@@ -2370,7 +2429,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Scrap_Metal"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Scrap_Metal",
+    "gameId": "5a27b7d686f77460d847e6a6"
   },
   {
     "id": "td_60",
@@ -2404,7 +2464,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Eagle_Eye"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Eagle_Eye",
+    "gameId": "5a27b80086f774429a5d7e20"
   },
   {
     "id": "td_61",
@@ -2449,7 +2510,8 @@
     "keyItems": [
       "5x MRE ration pack"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Humanitarian_Supplies"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Humanitarian_Supplies",
+    "gameId": "5a27b87686f77460de0252a8"
   },
   {
     "id": "td_62",
@@ -2489,7 +2551,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Cult_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Cult_-_Part_1",
+    "gameId": "5a27b9de86f77464e5044585"
   },
   {
     "id": "td_63",
@@ -2530,7 +2593,8 @@
     "keyItems": [
       "Dorm room 314 marked key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Cult_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Cult_-_Part_2",
+    "gameId": "5a27ba1c86f77461ea5a3c56"
   },
   {
     "id": "td_64",
@@ -2563,7 +2627,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_1",
+    "gameId": "5a03153686f77442d90e2171"
   },
   {
     "id": "td_65",
@@ -2604,7 +2669,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_2",
+    "gameId": "5a03173786f77451cb427172"
   },
   {
     "id": "td_66",
@@ -2645,7 +2711,8 @@
       "2x Corrugated hose (FiR)",
       "2x Ox bleach (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_3",
+    "gameId": "5a0327ba86f77456b9154236"
   },
   {
     "id": "td_67",
@@ -2683,7 +2750,8 @@
       "Health Resort west wing room 219 key",
       "Health Resort west wing room 220 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_4",
+    "gameId": "5a03296886f774569778596a"
   },
   {
     "id": "td_68",
@@ -2716,7 +2784,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_5"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_5",
+    "gameId": "5a0449d586f77474e66227b7"
   },
   {
     "id": "td_69",
@@ -2758,7 +2827,8 @@
     "keyItems": [
       "8000x Dollars"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_6"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_6",
+    "gameId": "5a27ba9586f7741b543d8e85"
   },
   {
     "id": "td_70",
@@ -2800,7 +2870,8 @@
       "2x Corrugated hose (FiR)",
       "2x Propane tank (5L) (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_7"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Spa_Tour_-_Part_7",
+    "gameId": "5a27bafb86f7741c73584017"
   },
   {
     "id": "td_71",
@@ -2837,7 +2908,8 @@
       "Health Resort east wing room 306 key",
       "Health Resort east wing room 308 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_1",
+    "gameId": "5a27bb1e86f7741f27621b7e"
   },
   {
     "id": "td_72",
@@ -2877,7 +2949,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_2",
+    "gameId": "5a27bb3d86f77411ea361a21"
   },
   {
     "id": "td_73",
@@ -2910,7 +2983,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_3",
+    "gameId": "5a27bb5986f7741dfb660900"
   },
   {
     "id": "td_74",
@@ -2944,7 +3018,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_1",
+    "gameId": "5a27bb8386f7741c770d2d0a"
   },
   {
     "id": "td_75",
@@ -2984,7 +3059,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_2",
+    "gameId": "5a27bbf886f774333a418eeb"
   },
   {
     "id": "td_76",
@@ -3024,7 +3100,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_3",
+    "gameId": "5a27bc1586f7741f6d40fa2f"
   },
   {
     "id": "td_77",
@@ -3064,7 +3141,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_4",
+    "gameId": "5a27bc3686f7741c73584026"
   },
   {
     "id": "td_78",
@@ -3114,7 +3192,8 @@
       "Health Resort east wing room 328 key",
       "Health Resort universal utility room key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_5"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_5",
+    "gameId": "5a27bc6986f7741c7358402b"
   },
   {
     "id": "td_79",
@@ -3161,7 +3240,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_6"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wet_Job_-_Part_6",
+    "gameId": "5a27bc8586f7741b543d8ea4"
   },
   {
     "id": "td_80",
@@ -3193,7 +3273,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Psycho_Sniper"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Psycho_Sniper",
+    "gameId": "5c0be13186f7746f016734aa"
   },
   {
     "id": "td_81",
@@ -3245,7 +3326,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_guide"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_guide",
+    "gameId": "5c0d4e61d09282029f53920e"
   },
   {
     "id": "td_82",
@@ -3278,7 +3360,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_1",
+    "gameId": "5ac23c6186f7741247042bad"
   },
   {
     "id": "td_83",
@@ -3311,7 +3394,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_2",
+    "gameId": "5ac2426c86f774138762edfe"
   },
   {
     "id": "td_84",
@@ -3344,7 +3428,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_3",
+    "gameId": "5ac2428686f77412450b42bf"
   },
   {
     "id": "td_85",
@@ -3377,7 +3462,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_4",
+    "gameId": "5ac244eb86f7741356335af1"
   },
   {
     "id": "td_86",
@@ -3410,7 +3496,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_5"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_5",
+    "gameId": "5ac242ab86f77412464f68b4"
   },
   {
     "id": "td_87",
@@ -3443,7 +3530,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_6"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_6",
+    "gameId": "5ac244c486f77413e12cf945"
   },
   {
     "id": "td_88",
@@ -3476,7 +3564,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_7"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_7",
+    "gameId": "5ae3267986f7742a413592fe"
   },
   {
     "id": "td_89",
@@ -3509,7 +3598,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_8"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_8",
+    "gameId": "5ae3270f86f77445ba41d4dd"
   },
   {
     "id": "td_90",
@@ -3542,7 +3632,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_9"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_9",
+    "gameId": "5ae3277186f7745973054106"
   },
   {
     "id": "td_91",
@@ -3588,7 +3679,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_10"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_10",
+    "gameId": "5ae327c886f7745c7b3f2f3f"
   },
   {
     "id": "td_92",
@@ -3621,7 +3713,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_11"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_11",
+    "gameId": "5ae3280386f7742a41359364"
   },
   {
     "id": "td_93",
@@ -3667,7 +3760,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_12"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_12",
+    "gameId": "5b47749f86f7746c5d6a5fd4"
   },
   {
     "id": "td_94",
@@ -3707,7 +3801,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_13"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_13",
+    "gameId": "5b47799d86f7746c5d6a5fd8"
   },
   {
     "id": "td_95",
@@ -3747,7 +3842,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_14"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_14",
+    "gameId": "5b477b6f86f7747290681823"
   },
   {
     "id": "td_96",
@@ -3780,7 +3876,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_15"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_15",
+    "gameId": "5b477f7686f7744d1b23c4d2"
   },
   {
     "id": "td_97",
@@ -3820,7 +3917,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_16"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_-_Part_16",
+    "gameId": "5b47825886f77468074618d3"
   },
   {
     "id": "td_98",
@@ -3854,7 +3952,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_1",
+    "gameId": "5ac3467986f7741d6224abc2"
   },
   {
     "id": "td_99",
@@ -3895,7 +3994,8 @@
       "3x Printed circuit board (FiR)",
       "3x Broken GPhone smartphone (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_2",
+    "gameId": "5ac346a886f7744e1b083d67"
   },
   {
     "id": "td_100",
@@ -3937,7 +4037,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_3",
+    "gameId": "5ac346cf86f7741d63233a02"
   },
   {
     "id": "td_101",
@@ -3970,7 +4071,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Signal_-_Part_4",
+    "gameId": "5ac346e886f7741d6118b99b"
   },
   {
     "id": "td_102",
@@ -4005,7 +4107,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Scout"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Scout",
+    "gameId": "5ac3477486f7741d651d6885"
   },
   {
     "id": "td_103",
@@ -4039,7 +4142,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Insider"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Insider",
+    "gameId": "5ac3479086f7742880308199"
   },
   {
     "id": "td_104",
@@ -4073,7 +4177,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_1",
+    "gameId": "5ac345dc86f774288030817f"
   },
   {
     "id": "td_105",
@@ -4112,7 +4217,8 @@
       "4x T-Shaped plug (FiR)",
       "2x Printed circuit board (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_2",
+    "gameId": "5ac3460c86f7742880308185"
   },
   {
     "id": "td_106",
@@ -4148,7 +4254,8 @@
     "keyItems": [
       "Tarcone Director's office key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_3",
+    "gameId": "5ac3462b86f7741d6118b983"
   },
   {
     "id": "td_107",
@@ -4185,7 +4292,8 @@
       "3x Graphics card (FiR)",
       "8x CPU fan (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Farming_-_Part_4",
+    "gameId": "5ac3464c86f7741d651d6877"
   },
   {
     "id": "td_108",
@@ -4230,7 +4338,8 @@
       "UHF RFID Reader (FiR)",
       "VPX Flash Storage Module (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Import"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Import",
+    "gameId": "5c139eb686f7747878361a6f"
   },
   {
     "id": "td_109",
@@ -4267,7 +4376,8 @@
       "5x Bundle of wires (FiR)",
       "5x Capacitors (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fertilizers"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fertilizers",
+    "gameId": "5c1128e386f7746565181106"
   },
   {
     "id": "td_110",
@@ -4320,7 +4430,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/A_Shooter_Born_in_Heaven"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/A_Shooter_Born_in_Heaven",
+    "gameId": "5c0bde0986f77479cf22c2f8"
   },
   {
     "id": "td_111",
@@ -4351,7 +4462,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Only_business"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Only_business",
+    "gameId": "5ae448a386f7744d3730fff0"
   },
   {
     "id": "td_112",
@@ -4388,7 +4500,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Big_sale"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Big_sale",
+    "gameId": "5ae448e586f7744dcf0c2a67"
   },
   {
     "id": "td_113",
@@ -4423,7 +4536,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Blood_of_War_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Blood_of_War_-_Part_1",
+    "gameId": "5ae448f286f77448d73c0131"
   },
   {
     "id": "td_114",
@@ -4460,7 +4574,8 @@
       "2x Ushanka ear flap hat (FiR)",
       "2x Kinda cowboy hat (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Dressed_to_kill"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Dressed_to_kill",
+    "gameId": "5ae4490786f7744ca822adcc"
   },
   {
     "id": "td_115",
@@ -4495,7 +4610,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Database_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Database_-_Part_1",
+    "gameId": "5ae4493486f7744efa289417"
   },
   {
     "id": "td_116",
@@ -4531,7 +4647,8 @@
     "keyItems": [
       "OLI logistics department office key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Database_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Database_-_Part_2",
+    "gameId": "5ae4493d86f7744b8e15aa8f"
   },
   {
     "id": "td_117",
@@ -4568,7 +4685,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gratitude"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Gratitude",
+    "gameId": "5ae449b386f77446d8741719"
   },
   {
     "id": "td_118",
@@ -4608,7 +4726,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sales_Night"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sales_Night",
+    "gameId": "5ae449c386f7744bde357697"
   },
   {
     "id": "td_119",
@@ -4650,7 +4769,8 @@
     "keyItems": [
       "Goshan cash register key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Supervisor"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Supervisor",
+    "gameId": "5ae449d986f774453a54a7e1"
   },
   {
     "id": "td_120",
@@ -4692,7 +4812,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hot_delivery"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hot_delivery",
+    "gameId": "5b478b1886f7744d1b23c57d"
   },
   {
     "id": "td_121",
@@ -4732,7 +4853,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Scavenger"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Scavenger",
+    "gameId": "5c112d7e86f7740d6f647486"
   },
   {
     "id": "td_122",
@@ -4765,7 +4887,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Make_ULTRA_Great_Again"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Make_ULTRA_Great_Again",
+    "gameId": "5ae448bf86f7744d733e55ee"
   },
   {
     "id": "td_123",
@@ -4800,7 +4923,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Minibus"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Minibus",
+    "gameId": "5b478d0f86f7744d190d91b5"
   },
   {
     "id": "td_124",
@@ -4837,7 +4961,8 @@
       "Ski hat with holes for eyes (FiR)",
       "Pilgrim tourist backpack (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_1",
+    "gameId": "5ae4495086f77443c122bc40"
   },
   {
     "id": "td_125",
@@ -4873,7 +4998,8 @@
     "keyItems": [
       "BNTI Gzhel-K body armor"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_2",
+    "gameId": "5ae4495c86f7744e87761355"
   },
   {
     "id": "td_126",
@@ -4909,7 +5035,8 @@
     "keyItems": [
       "6B43 Zabralo-Sh body armor (Digital Flora)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_3",
+    "gameId": "5ae4496986f774459e77beb6"
   },
   {
     "id": "td_127",
@@ -4946,7 +5073,8 @@
       "2x WARTECH TV-109 + TV-106 chest rig (A-TACS FG) (FiR)",
       "2x BlackRock chest rig (Gray) (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sew_it_good_-_Part_4",
+    "gameId": "5ae4497b86f7744cf402ed00"
   },
   {
     "id": "td_128",
@@ -4979,7 +5107,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Charisma_brings_success"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Charisma_brings_success",
+    "gameId": "5ae4499a86f77449783815db"
   },
   {
     "id": "td_129",
@@ -5019,7 +5148,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/No_fuss_needed"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/No_fuss_needed",
+    "gameId": "5ae449a586f7744bde357696"
   },
   {
     "id": "td_130",
@@ -5054,7 +5184,8 @@
     "keyItems": [
       "4x Fuel conditioner (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Blood_of_War_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Blood_of_War_-_Part_2",
+    "gameId": "5b47876e86f7744d1c353205"
   },
   {
     "id": "td_131",
@@ -5096,7 +5227,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Blood_of_War_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Blood_of_War_-_Part_3",
+    "gameId": "5c10f94386f774227172c572"
   },
   {
     "id": "td_132",
@@ -5139,7 +5271,8 @@
       "Roler Submariner gold wrist watch (FiR)",
       "Golden egg (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Living_High_is_Not_a_Crime_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Living_High_is_Not_a_Crime_-_Part_1",
+    "gameId": "5b47891f86f7744d1b23c571"
   },
   {
     "id": "td_133",
@@ -5188,7 +5321,8 @@
       "Axel parrot figurine (FiR)",
       "2x Raven figurine (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Living_High_is_Not_a_Crime_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Living_High_is_Not_a_Crime_-_Part_2",
+    "gameId": "5c1141f386f77430ff393792"
   },
   {
     "id": "td_134",
@@ -5219,7 +5353,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Introduction"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Introduction",
+    "gameId": "5d2495a886f77425cd51e403"
   },
   {
     "id": "td_135",
@@ -5258,7 +5393,8 @@
       "2x Pack of instant noodles (FiR)",
       "2x Can of beef stew (Large) (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Acquaintance"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Acquaintance",
+    "gameId": "5d24b81486f77439c92d6ba8"
   },
   {
     "id": "td_136",
@@ -5291,7 +5427,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Survivalist_Path_-_Unprotected_but_Dangerous"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Survivalist_Path_-_Unprotected_but_Dangerous",
+    "gameId": "5d25aed386f77442734d25d2"
   },
   {
     "id": "td_137",
@@ -5327,7 +5464,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Thrifty"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Thrifty",
+    "gameId": "5d25b6be86f77444001e1b89"
   },
   {
     "id": "td_138",
@@ -5360,7 +5498,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Zhivchik"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Zhivchik",
+    "gameId": "5d25bfd086f77442734d3007"
   },
   {
     "id": "td_139",
@@ -5393,7 +5532,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Wounded_beast"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Wounded_beast",
+    "gameId": "5d25c81b86f77443e625dd71"
   },
   {
     "id": "td_140",
@@ -5426,7 +5566,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Tough_guy"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Tough_guy",
+    "gameId": "5d25cf2686f77443e75488d4"
   },
   {
     "id": "td_141",
@@ -5461,7 +5602,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Courtesy_visit"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Courtesy_visit",
+    "gameId": "5d25e48186f77443e625e386"
   },
   {
     "id": "td_142",
@@ -5494,7 +5636,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Nostalgia"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Nostalgia",
+    "gameId": "5d25e4ad86f77443e625e387"
   },
   {
     "id": "td_143",
@@ -5527,7 +5670,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_1",
+    "gameId": "5bc4776586f774512d07cf05"
   },
   {
     "id": "td_144",
@@ -5568,7 +5712,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_2",
+    "gameId": "5bc479e586f7747f376c7da3"
   },
   {
     "id": "td_145",
@@ -5614,7 +5759,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_3",
+    "gameId": "5bc47dbf86f7741ee74e93b9"
   },
   {
     "id": "td_146",
@@ -5660,7 +5806,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_4",
+    "gameId": "5bc480a686f7741af0342e29"
   },
   {
     "id": "td_147",
@@ -5700,7 +5847,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_5"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_5",
+    "gameId": "5bc4826c86f774106d22d88b"
   },
   {
     "id": "td_148",
@@ -5740,7 +5888,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_6"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_6",
+    "gameId": "5bc4836986f7740c0152911c"
   },
   {
     "id": "td_149",
@@ -5780,7 +5929,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_7"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_7",
+    "gameId": "5bc4856986f77454c317bea7"
   },
   {
     "id": "td_150",
@@ -5826,7 +5976,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_8"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Tarkov_shooter_-_Part_8",
+    "gameId": "5bc4893c86f774626f5ebf3e"
   },
   {
     "id": "td_151",
@@ -5859,7 +6010,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Cold_blooded"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Cold_blooded",
+    "gameId": "5d25d2c186f77443e35162e5"
   },
   {
     "id": "td_152",
@@ -5896,7 +6048,8 @@
     "keyItems": [
       "Cottage back door key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Colleagues_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Colleagues_-_Part_2",
+    "gameId": "5edaba7c0c502106f869bc02"
   },
   {
     "id": "td_153",
@@ -5941,7 +6094,8 @@
       "TerraGroup Labs keycard (Blue)",
       "TerraGroup Labs keycard (Green)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Colleagues_-_Part_3"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Colleagues_-_Part_3",
+    "gameId": "5edac34d0bb72a50635c2bfa"
   },
   {
     "id": "td_154",
@@ -5974,7 +6128,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Combat_medic"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Combat_medic",
+    "gameId": "5d25e2a986f77409dd5cdf2a"
   },
   {
     "id": "td_155",
@@ -6018,7 +6173,8 @@
       "2x CMS surgical kit (FiR)",
       "Portable defibrillator (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Ambulance"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Ambulance",
+    "gameId": "5d25e46e86f77409453bce7c"
   },
   {
     "id": "td_156",
@@ -6051,7 +6207,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Secured_Perimeter"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Secured_Perimeter",
+    "gameId": "5d25e2b486f77409de05bba0"
   },
   {
     "id": "td_157",
@@ -6084,7 +6241,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Reserve_(quest)"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Reserve_(quest)",
+    "gameId": "5d25e4d586f77443e625e388"
   },
   {
     "id": "td_158",
@@ -6117,7 +6275,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Forest_Cleaning"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Forest_Cleaning",
+    "gameId": "5d25e2cc86f77443e47ae019"
   },
   {
     "id": "td_159",
@@ -6150,7 +6309,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Controller"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Controller",
+    "gameId": "5d25e2d886f77442734d335e"
   },
   {
     "id": "td_160",
@@ -6183,7 +6343,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Evil_Watchman"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Evil_Watchman",
+    "gameId": "5d25e44386f77409453bce7b"
   },
   {
     "id": "td_161",
@@ -6218,7 +6379,8 @@
     "keyItems": [
       "2x TerraGroup Labs access keycard (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fishing_place"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fishing_place",
+    "gameId": "5d25e4b786f77408251c4bfc"
   },
   {
     "id": "td_162",
@@ -6254,7 +6416,8 @@
     "keyItems": [
       "TT-33 7.62x25 TT pistol (Golden) (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Trophy"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Trophy",
+    "gameId": "5d25e2c386f77443e7549029"
   },
   {
     "id": "td_163",
@@ -6287,7 +6450,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Justice"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Justice",
+    "gameId": "5d25e43786f7740a212217fa"
   },
   {
     "id": "td_164",
@@ -6324,7 +6488,8 @@
     "keyItems": [
       "Maska-1SCh bulletproof helmet (Killa Edition) (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Sellout"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Sellout",
+    "gameId": "5d25e2e286f77444001e2e48"
   },
   {
     "id": "td_165",
@@ -6360,7 +6525,8 @@
     "keyItems": [
       "Shturman's stash key (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Woods_Keeper"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Woods_Keeper",
+    "gameId": "5d25e2ee86f77443e35162ea"
   },
   {
     "id": "td_166",
@@ -6394,7 +6560,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Eraser_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Eraser_-_Part_1",
+    "gameId": "5d25e44f86f77443e625e385"
   },
   {
     "id": "td_167",
@@ -6427,7 +6594,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Eraser_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Eraser_-_Part_2",
+    "gameId": "5d25e45e86f77408251c4bfa"
   },
   {
     "id": "td_168",
@@ -6485,7 +6653,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hunting_trip"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hunting_trip",
+    "gameId": "5d25e4ca86f77409dd5cdf2c"
   },
   {
     "id": "td_169",
@@ -6522,7 +6691,8 @@
     "keyItems": [
       "Dorm room 206 key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Operation_Aquarius_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Operation_Aquarius_-_Part_1",
+    "gameId": "59689fbd86f7740d137ebfc4"
   },
   {
     "id": "td_170",
@@ -6563,7 +6733,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Operation_Aquarius_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Operation_Aquarius_-_Part_2",
+    "gameId": "5968eb3186f7741dde183a4d"
   },
   {
     "id": "td_171",
@@ -6596,7 +6767,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Polikhim_hobo"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Polikhim_hobo",
+    "gameId": "5979f8bb86f7743ec214c7a6"
   },
   {
     "id": "td_172",
@@ -6640,7 +6812,8 @@
       "6-STEN-140-M military battery (FiR)",
       "5x OFZ 30x160mm shell (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Regulated_materials"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Regulated_materials",
+    "gameId": "5d4bec3486f7743cac246665"
   },
   {
     "id": "td_173",
@@ -6682,7 +6855,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Stirrup"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Stirrup",
+    "gameId": "596b455186f77457cb50eccb"
   },
   {
     "id": "td_174",
@@ -6716,7 +6890,8 @@
     "keyItems": [
       "50000x Euros"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Mentor"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Mentor",
+    "gameId": "5d6fbc2886f77449d825f9d3"
   },
   {
     "id": "td_175",
@@ -6755,7 +6930,8 @@
       "5x Strike Cigarettes (FiR)",
       "5x Wilston cigarettes (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Bad_habit"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Bad_habit",
+    "gameId": "5ac3475486f7741d6224abd3"
   },
   {
     "id": "td_176",
@@ -6796,7 +6972,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_key_to_success"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_key_to_success",
+    "gameId": "5ae4498786f7744bde357695"
   },
   {
     "id": "td_177",
@@ -6831,7 +7008,8 @@
     "keyItems": [
       "3x Secure Flash drive (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shady_business"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Shady_business",
+    "gameId": "5d25e48d86f77408251c4bfb"
   },
   {
     "id": "td_178",
@@ -6871,7 +7049,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Postman_Pat_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Postman_Pat_-_Part_2",
+    "gameId": "596760e186f7741e11214d58"
   },
   {
     "id": "td_179",
@@ -6904,7 +7083,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Out_of_curiosity"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Out_of_curiosity",
+    "gameId": "597a160786f77477531d39d2"
   },
   {
     "id": "td_180",
@@ -6938,7 +7118,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Big_customer"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Big_customer",
+    "gameId": "597a171586f77405ba6887d3"
   },
   {
     "id": "td_181",
@@ -6971,7 +7152,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Junkie"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Junkie",
+    "gameId": "5eaaaa7c93afa0558f3b5a1c"
   },
   {
     "id": "td_182",
@@ -7009,7 +7191,8 @@
       "10x Ripstop fabric (FiR)",
       "3x Paracord (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Textile_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Textile_-_Part_1",
+    "gameId": "5e381b0286f77420e3417a74"
   },
   {
     "id": "td_183",
@@ -7047,7 +7230,8 @@
       "10x Cordura polyamide fabric (FiR)",
       "5x KEKTAPE duct tape (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Textile_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Textile_-_Part_2",
+    "gameId": "5e4d4ac186f774264f758336"
   },
   {
     "id": "td_184",
@@ -7082,7 +7266,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Anesthesia"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Anesthesia",
+    "gameId": "5eda19f0edce541157209cee"
   },
   {
     "id": "td_185",
@@ -7117,7 +7302,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Colleagues_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Colleagues_-_Part_1",
+    "gameId": "5edab736cc183c769d778bc2"
   },
   {
     "id": "td_186",
@@ -7152,7 +7338,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Rigged_game"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Rigged_game",
+    "gameId": "5edabd13218d181e29451442"
   },
   {
     "id": "td_187",
@@ -7196,7 +7383,8 @@
     "keyItems": [
       "Health Resort office key with a blue tape"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemistry_closet"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Chemistry_closet",
+    "gameId": "5f04886a3937dc337a6b8238"
   },
   {
     "id": "td_188",
@@ -7256,7 +7444,8 @@
       "L1 (Norepinephrine) injector (FiR)",
       "3-(b-TG) stimulant injector (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Samples"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Samples",
+    "gameId": "5edac020218d181e29451446"
   },
   {
     "id": "td_189",
@@ -7307,7 +7496,8 @@
     "keyItems": [
       "Keycard with a blue marking"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/TerraGroup_employee"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/TerraGroup_employee",
+    "gameId": "5edac63b930f5454f51e128b"
   },
   {
     "id": "td_190",
@@ -7343,7 +7533,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Sadist"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Sadist",
+    "gameId": "5edab4b1218d181e29451435"
   },
   {
     "id": "td_191",
@@ -7377,7 +7568,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_bunker_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_bunker_-_Part_1",
+    "gameId": "5ede55112c95834b583f052a"
   },
   {
     "id": "td_192",
@@ -7414,7 +7606,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_bunker_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_bunker_-_Part_2",
+    "gameId": "5ede567cfa6dc072ce15d6e3"
   },
   {
     "id": "td_193",
@@ -7448,7 +7641,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Search_mission"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Search_mission",
+    "gameId": "5fd9fad9c1ce6b1a3b486d00"
   },
   {
     "id": "td_194",
@@ -7480,7 +7674,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_stylish_one"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_stylish_one",
+    "gameId": "5dc53acb86f77469c740c893"
   },
   {
     "id": "td_196",
@@ -7513,7 +7708,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Eagle-owl"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_survivalist_path_-_Eagle-owl",
+    "gameId": "5d25e29d86f7740a22516326"
   },
   {
     "id": "td_195",
@@ -7699,7 +7895,8 @@
       "Axel parrot figurine (FiR)",
       "BEAR Buddy plush toy (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Collector"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Collector",
+    "gameId": "5c51aac186f77432ea65c552"
   },
   {
     "id": "td_197",
@@ -7733,7 +7930,8 @@
     "keyItems": [
       "400000x Roubles"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/An_Apple_a_Day_Keeps_the_Doctor_Away"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/An_Apple_a_Day_Keeps_the_Doctor_Away",
+    "gameId": "5d6fb2c086f77449da599c24"
   },
   {
     "id": "td_198",
@@ -7771,7 +7969,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hunter"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hunter",
+    "gameId": "600302d73b897b11364cd161"
   },
   {
     "id": "td_199",
@@ -7805,7 +8004,8 @@
     "keyItems": [
       "10x M67 hand grenade"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/No_offence"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/No_offence",
+    "gameId": "59ca1a6286f774509a270942"
   },
   {
     "id": "td_200",
@@ -7845,7 +8045,8 @@
       "Military checkpoint key",
       "Gas station storage room key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Trust_regain"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Trust_regain",
+    "gameId": "59c9392986f7742f6923add2"
   },
   {
     "id": "td_201",
@@ -7879,7 +8080,8 @@
     "keyItems": [
       "1000000x Roubles"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Loyalty_buyout"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Loyalty_buyout",
+    "gameId": "59c93e8e86f7742a406989c4"
   },
   {
     "id": "td_202",
@@ -7915,7 +8117,8 @@
     "keyItems": [
       "500x Dollars"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hippocratic_Oath"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hippocratic_Oath",
+    "gameId": "5a5642ce86f77445c63c3419"
   },
   {
     "id": "td_203",
@@ -7954,7 +8157,8 @@
       "RB-KSM key",
       "RB-SMP key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Disease_history"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Disease_history",
+    "gameId": "60896e28e4a85c72ef3fa301"
   },
   {
     "id": "td_204",
@@ -7988,7 +8192,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/A_Fuel_Matter"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/A_Fuel_Matter",
+    "gameId": "608974d01a66564e74191fc0"
   },
   {
     "id": "td_205",
@@ -8024,7 +8229,8 @@
     "keyItems": [
       "RB-ST key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Surplus_goods"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Surplus_goods",
+    "gameId": "6089732b59b92115597ad789"
   },
   {
     "id": "td_206",
@@ -8057,7 +8263,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Back_door"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Back_door",
+    "gameId": "6089736efa70fc097863b8f6"
   },
   {
     "id": "td_207",
@@ -8099,7 +8306,8 @@
     "keyItems": [
       "RB-ST key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Revision_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Revision_-_Part_1",
+    "gameId": "6086c852c945025d41566124"
   },
   {
     "id": "td_208",
@@ -8132,7 +8340,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Classified_Technologies"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Classified_Technologies",
+    "gameId": "60896888e4a85c72ef3fa300"
   },
   {
     "id": "td_209",
@@ -8178,7 +8387,8 @@
       "RB-ORB3 key",
       "RB-OB key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Inventory_check"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Inventory_check",
+    "gameId": "608974af4b05530f55550c21"
   },
   {
     "id": "td_210",
@@ -8212,7 +8422,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/No_Place_for_Renegades"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/No_Place_for_Renegades",
+    "gameId": "60896bca6ee58f38c417d4f2"
   },
   {
     "id": "td_211",
@@ -8247,7 +8458,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Documents"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Documents",
+    "gameId": "60896b7bfa70fc097863b8f5"
   },
   {
     "id": "td_212",
@@ -8280,7 +8492,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Safe_corridor"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Safe_corridor",
+    "gameId": "6089743983426423753cd58a"
   },
   {
     "id": "td_213",
@@ -8317,7 +8530,8 @@
     "keyItems": [
       "BOSS cap (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Factory_Chief"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Factory_Chief",
+    "gameId": "60c0c018f7afb4354815096a"
   },
   {
     "id": "td_214",
@@ -8350,7 +8564,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Pest_control"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Pest_control",
+    "gameId": "608a768d82e40b3c727fd17d"
   },
   {
     "id": "td_215",
@@ -8386,7 +8601,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Capturing_Outposts"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Capturing_Outposts",
+    "gameId": "60e71b9bbd90872cb85440f3"
   },
   {
     "id": "td_216",
@@ -8418,7 +8634,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Intimidator"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Intimidator",
+    "gameId": "60e71bb4e456d449cd47ca75"
   },
   {
     "id": "td_217",
@@ -8448,7 +8665,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Calibration"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Calibration",
+    "gameId": "60e71d23c1bfa3050473b8e6"
   },
   {
     "id": "td_218",
@@ -8480,7 +8698,8 @@
     "keyItems": [
       "12x Cultist knife (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Night_Sweep"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Night_Sweep",
+    "gameId": "60e71c11d54b755a3b53eb65"
   },
   {
     "id": "td_219",
@@ -8512,7 +8731,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Swift_One"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Swift_One",
+    "gameId": "60e729cf5698ee7b05057439"
   },
   {
     "id": "td_220",
@@ -8552,7 +8772,8 @@
       "20x Pile of meds (FiR)",
       "10x Bottle of OLOLO Multivitamins (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Crisis"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Crisis",
+    "gameId": "60e71c48c1bfa3050473b8e5"
   },
   {
     "id": "td_221",
@@ -8597,7 +8818,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Escort"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Escort",
+    "gameId": "60e71b62a0beca400d69efc4"
   },
   {
     "id": "td_222",
@@ -8632,7 +8854,8 @@
     "keyItems": [
       "Secure container Epsilon"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Choice"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Choice",
+    "gameId": "60effd818b669d08a35bfad5"
   },
   {
     "id": "td_223",
@@ -8664,7 +8887,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Cleaner"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Cleaner",
+    "gameId": "60e71c9ad54b755a3b53eb66"
   },
   {
     "id": "td_224",
@@ -8696,7 +8920,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Long_Line"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Long_Line",
+    "gameId": "60e71dc0a94be721b065bbfc"
   },
   {
     "id": "td_225",
@@ -8737,7 +8962,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Relentless"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Relentless",
+    "gameId": "60e71e8ed54b755a3b53eb67"
   },
   {
     "id": "td_226",
@@ -8777,7 +9003,8 @@
       "3x Canister with purified water (FiR)",
       "20x Bottle of Pevko Light beer (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Booze"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Booze",
+    "gameId": "60e71dc67fcf9c556f325056"
   },
   {
     "id": "td_227",
@@ -8810,7 +9037,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Courier"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Courier",
+    "gameId": "60e71d6d7fcf9c556f325055"
   },
   {
     "id": "td_228",
@@ -8850,7 +9078,8 @@
       "5x Virtex programmable processor (FiR)",
       "5x Military COFDM Wireless Signal Transmitter (FiR)"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Special_Equipment"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Special_Equipment",
+    "gameId": "60e71ce009d7c801eb0c0ec6"
   },
   {
     "id": "td_229",
@@ -8890,7 +9119,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Long_Road"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Long_Road",
+    "gameId": "6193850f60b34236ee0483de"
   },
   {
     "id": "td_230",
@@ -8924,7 +9154,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Corporate_Secrets"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Corporate_Secrets",
+    "gameId": "6179b3bdc7560e13d23eeb8d"
   },
   {
     "id": "td_231",
@@ -8964,7 +9195,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Seaside_Vacation"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Seaside_Vacation",
+    "gameId": "6179ad56c760af5ad2053587"
   },
   {
     "id": "td_232",
@@ -8997,7 +9229,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Easy_Job_-_Part_1"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Easy_Job_-_Part_1",
+    "gameId": "6179ac7511973d018217d0b9"
   },
   {
     "id": "td_233",
@@ -9037,7 +9270,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Easy_Job_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Easy_Job_-_Part_2",
+    "gameId": "6179acbdc760af5ad2053585"
   },
   {
     "id": "td_234",
@@ -9077,7 +9311,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_4"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Cargo_X_-_Part_4",
+    "gameId": "61958c366726521dd96828ec"
   },
   {
     "id": "td_235",
@@ -9118,7 +9353,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Hermit"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Hermit",
+    "gameId": "61904daa7d0d857927447b9c"
   },
   {
     "id": "td_236",
@@ -9158,7 +9394,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Communication_Difficulties"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Communication_Difficulties",
+    "gameId": "6179ad74bca27a099552e03a"
   },
   {
     "id": "td_237",
@@ -9205,7 +9442,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Missing_Cargo"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Missing_Cargo",
+    "gameId": "6179b4f16e9dd54ac275e407"
   },
   {
     "id": "td_238",
@@ -9245,7 +9483,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Outcasts"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Outcasts",
+    "gameId": "6179ad0a6e9dd54ac275e3f2"
   },
   {
     "id": "td_239",
@@ -9288,7 +9527,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Revision_-_Part_2"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Revision_-_Part_2",
+    "gameId": "6179b4d1bca27a099552e04e"
   },
   {
     "id": "td_240",
@@ -9331,7 +9571,8 @@
     "keyItems": [
       "20x Dogtag USEC"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Our_Own_Land"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Our_Own_Land",
+    "gameId": "6179b5b06e9dd54ac275e409"
   },
   {
     "id": "td_241",
@@ -9371,7 +9612,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Lost_Contact"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Lost_Contact",
+    "gameId": "6179b5b06e9dd54ac275e409"
   },
   {
     "id": "td_242",
@@ -9412,7 +9654,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Energy_Crisis"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Energy_Crisis",
+    "gameId": "6179b3a12153c15e937d52bc"
   },
   {
     "id": "td_243",
@@ -9452,7 +9695,8 @@
       }
     ],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Overpopulation"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Overpopulation",
+    "gameId": "6179aff8f57fb279792c60a1"
   },
   {
     "id": "td_244",
@@ -9488,7 +9732,8 @@
     "keyItems": [
       "20x Dogtag BEAR"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Counteraction"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Counteraction",
+    "gameId": "6179b5eabca27a099552e052"
   },
   {
     "id": "td_245",
@@ -9525,7 +9770,8 @@
     "keyItems": [
       "Operating room key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Broadcast"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Broadcast",
+    "gameId": "626bd75e47ea7f506e5493c5"
   },
   {
     "id": "td_246",
@@ -9562,7 +9808,8 @@
     "keyItems": [
       "Radar station commandant room key"
     ],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Top_Secret"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Top_Secret",
+    "gameId": "626bd75d5bef5d7d590bd415"
   },
   {
     "id": "td_247",
@@ -9597,7 +9844,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Stray_Dogs"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Stray_Dogs",
+    "gameId": "626bd75d5bef5d7d590bd415"
   },
   {
     "id": "td_248",
@@ -9631,7 +9879,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Drug_Trafficking"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Drug_Trafficking",
+    "gameId": "626bd75b05f287031503c7f6"
   },
   {
     "id": "td_249",
@@ -9666,7 +9915,8 @@
     ],
     "vendorUnlocks": [],
     "keyItems": [],
-    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Reconnaissance"
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Reconnaissance",
+    "gameId": "626bd75c71bd851e971b82a5"
   },
   {
     "id": "gz_first_in_line",

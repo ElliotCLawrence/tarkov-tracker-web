@@ -36,6 +36,8 @@ body,
   margin: 0;
   padding: 0;
   height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg-base);
   color: var(--text);
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -697,7 +699,9 @@ input[type="checkbox"] {
   .app-layout {
     height: auto;
     min-height: 100dvh;
-    overflow: visible;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
 
   .topbar {
@@ -707,11 +711,13 @@ input[type="checkbox"] {
     padding: 8px 12px;
     flex-wrap: wrap;
     gap: 8px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .topbar-controls {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 6px;
   }
 
@@ -722,28 +728,39 @@ input[type="checkbox"] {
   .body-shell {
     overflow: visible;
     flex: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .main-workspace {
     padding: 10px 12px 78px;
     overflow: visible;
     flex: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 10px;
   }
 
   .main-workspace > div {
     flex: none !important;
     min-height: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 
   .path-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+    width: 100%;
   }
 
   .map-selector-grid {
     display: flex;
     overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
     gap: 8px;
     padding-bottom: 4px;
     -webkit-overflow-scrolling: touch;
@@ -757,11 +774,15 @@ input[type="checkbox"] {
   .toolbar {
     padding: 8px 10px;
     gap: 6px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .toolbar select,
   .toolbar .input-field {
+    width: 100%;
     max-width: 100%;
+    min-width: 0 !important;
     flex: 1 1 130px;
   }
 
@@ -774,15 +795,25 @@ input[type="checkbox"] {
   .split-left-narrow,
   .split-balanced,
   .split-wide-left {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     overflow: visible;
     flex: none;
+    width: 100%;
     gap: 10px;
   }
 
   .panel {
     overflow: visible;
     padding: 11px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .row-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .panel-header {
@@ -792,6 +823,7 @@ input[type="checkbox"] {
   .scroll-stack {
     overflow-y: visible;
     padding-right: 0;
+    min-width: 0;
   }
 
   .desktop-only {
@@ -799,9 +831,10 @@ input[type="checkbox"] {
   }
 
   .items-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     overflow-y: visible;
     padding-right: 0;
+    width: 100%;
   }
 
   .mobile-nav {

@@ -3,3 +3,7 @@ dist
 .env
 .env.local
 .DS_Store
+eft-log-sync/EftLogSyncTray/bin
+eft-log-sync/EftLogSyncTray/obj
+eft-log-sync/publish
+eft-log-sync/eft_progress.json

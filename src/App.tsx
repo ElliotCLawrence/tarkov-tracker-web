@@ -51,6 +51,8 @@ export default function App() {
   const [selectedQuestId, setSelectedQuestId] = useState<string>("");
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+  const [eftSyncMessage, setEftSyncMessage] = useState<string>("");
+  const [autoEftSync, setAutoEftSync] = useState(false);
 
   // Items view filters
   const [itemSort, setItemSort] = useState("Category");
@@ -221,6 +223,52 @@ export default function App() {
     setResetModalOpen(false);
   };
 
+  const applyEftLogPayload = (payload: { completedGameIds?: string[]; detectedMap?: string | null; logsDirFound?: boolean }) => {
+    const completedIds = new Set((payload.completedGameIds ?? []).map((x) => x.toLowerCase()));
+    const matchedIds: string[] = [];
+    for (const q of activeQuests) {
+      if (q.gameId && completedIds.has(q.gameId.toLowerCase())) {
+        matchedIds.push(q.id);
+      }
+    }
+    if (matchedIds.length > 0) {
+      updateProfile((prev) => ({
+        ...prev,
+        completedQuests: Array.from(new Set([...prev.completedQuests, ...matchedIds]))
+      }));
+    }
+    const mapNote = payload.detectedMap ? ` • Map: ${payload.detectedMap}` : "";
+    const dirNote = payload.logsDirFound === false ? " (EFT Logs folder not found—set logsDir in eft-log-sync/config.json)" : "";
+    setEftSyncMessage(`Synced ${matchedIds.length} completed quests from EFT logs${mapNote}${dirNote}`);
+  };
+
+  const handleSyncFromEftLogs = async (silent = false) => {
+    if (!silent) setEftSyncMessage("Connecting to local EFT Log Sync (localhost:41337)...");
+    try {
+      const res = await fetch("http://127.0.0.1:41337/progress");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = (await res.json()) as { completedGameIds?: string[]; detectedMap?: string | null; logsDirFound?: boolean };
+      if (!silent || (payload.completedGameIds?.length ?? 0) > 0) {
+        applyEftLogPayload(payload);
+      }
+    } catch {
+      if (!silent) {
+        setEftSyncMessage(
+          "Local watcher not running. Download & run EftLogSync.exe (no install needed), then click Sync EFT again."
+        );
+      } else {
+        setAutoEftSync(false);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!autoEftSync) return;
+    handleSyncFromEftLogs(true);
+    const id = window.setInterval(() => handleSyncFromEftLogs(true), 5000);
+    return () => window.clearInterval(id);
+  }, [autoEftSync]);
+
   const handleExportJson = () => {
     const blob = new Blob([JSON.stringify(save, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -237,8 +285,11 @@ export default function App() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result)) as Partial<SaveState> & Partial<ModeProfile> & { gameMode?: unknown };
-        if (parsed.profiles) {
+        const parsed = JSON.parse(String(reader.result)) as Partial<SaveState> &
+          Partial<ModeProfile> & { gameMode?: unknown; completedGameIds?: string[]; detectedMap?: string | null };
+        if (Array.isArray(parsed.completedGameIds)) {
+          applyEftLogPayload(parsed);
+        } else if (parsed.profiles) {
           setSave({
             activeMode: normalizeGameMode(parsed.activeMode),
             profiles: {
@@ -441,6 +492,17 @@ export default function App() {
             </button>
           </div>
 
+          <button className="btn btn-gold btn-sm desktop-only" onClick={() => handleSyncFromEftLogs(false)} title="Pull quest completions from local EftLogSync.exe (localhost:41337)">
+            Sync EFT
+          </button>
+          <label
+            className="desktop-only"
+            style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: autoEftSync ? "var(--green)" : "var(--text-dim)", cursor: "pointer" }}
+            title="Auto-sync from EftLogSync.exe every 5s"
+          >
+            <input type="checkbox" checked={autoEftSync} onChange={(e) => setAutoEftSync(e.target.checked)} />
+            Auto
+          </label>
           <button className="btn btn-sm desktop-only" onClick={handleExportJson}>
             Export
           </button>
@@ -527,6 +589,14 @@ export default function App() {
               </div>
             </div>
             <a
+              className="btn btn-sm"
+              href="https://github.com/ElliotCLawrence/tarkov-tracker-web/releases/latest"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Get EFT Log Sync (.exe) ↗
+            </a>
+            <a
               className="btn btn-gold btn-sm"
               href="https://tarkov-market.com/"
               target="_blank"
@@ -546,6 +616,27 @@ export default function App() {
         </aside>
 
         <main className="main-workspace">
+          {eftSyncMessage && (
+            <div
+              className="callout callout-gold"
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}
+            >
+              <span>{eftSyncMessage}</span>
+              <div style={{ display: "flex", gap: 6 }}>
+                <a
+                  className="btn btn-gold btn-sm"
+                  href="https://github.com/ElliotCLawrence/tarkov-tracker-web/releases/latest"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Download EftLogSync.exe ↗
+                </a>
+                <button className="btn btn-sm" onClick={() => setEftSyncMessage("")}>
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
           {activeNav === "paths" && (
             <GuidedPathsView
               quests={activeQuests}
