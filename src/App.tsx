@@ -481,6 +481,14 @@ export default function App() {
               </div>
             </div>
             <a
+              className="btn btn-gold btn-sm"
+              href="https://tarkov-market.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Flea Market (Tarkov-Market) ↗
+            </a>
+            <a
               className="btn btn-sm"
               href="https://escapefromtarkov.fandom.com/wiki/Escape_from_Tarkov_Wiki"
               target="_blank"
@@ -710,6 +718,14 @@ export default function App() {
                   onChange={(e) => setItemSearch(e.target.value)}
                   style={{ flex: "1 1 180px", minWidth: 150 }}
                 />
+                <a
+                  className="btn btn-gold btn-sm"
+                  href="https://tarkov-market.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Flea Market ↗
+                </a>
               </div>
 
               <div className="items-grid">
