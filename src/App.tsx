@@ -43,6 +43,7 @@ export default function App() {
   const [questStatus, setQuestStatus] = useState<"All" | "Ready Now" | "Locked" | "Completed">("All");
   const [vendorUnlocksOnly, setVendorUnlocksOnly] = useState(false);
   const [kappaOnly, setKappaOnly] = useState(false);
+  const [factionExclusiveOnly, setFactionExclusiveOnly] = useState(false);
   const [questSearch, setQuestSearch] = useState("");
 
   // Quest inspector selection (works across all tabs; on mobile opens slide-up sheet)
@@ -246,6 +247,7 @@ export default function App() {
       if (questMap !== "All" && !q.maps.some((m) => m.toLowerCase() === questMap.toLowerCase())) return false;
       if (vendorUnlocksOnly && q.vendorUnlocks.length === 0) return false;
       if (kappaOnly && !q.isKappaRequired) return false;
+      if (factionExclusiveOnly && q.faction !== save.faction) return false;
       const done = isQuestCompleted(q);
       const ready = isQuestAvailable(q);
       if (questStatus === "Ready Now" && !ready) return false;
@@ -295,7 +297,7 @@ export default function App() {
     });
 
     return list;
-  }, [activeQuests, questTrader, questMap, vendorUnlocksOnly, kappaOnly, questStatus, questSearch, questSort, save]);
+  }, [activeQuests, questTrader, questMap, vendorUnlocksOnly, kappaOnly, factionExclusiveOnly, questStatus, questSearch, questSort, save]);
 
   const selectedQuest =
     activeQuests.find((q) => q.id === selectedQuestId) ?? filteredQuests[0] ?? activeQuests[0] ?? null;
@@ -454,11 +456,19 @@ export default function App() {
           </button>
 
           <div className="sidebar-footer">
-            <div style={{ fontSize: 11, color: "var(--text-muted)", padding: "0 4px" }}>
-              Mode: <strong style={{ color: "var(--text)" }}>{save.gameMode.toUpperCase()}</strong> •{" "}
-              <strong style={{ color: save.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
-                {save.faction}
-              </strong>
+            <div className="row-card" style={{ padding: "8px 10px", fontSize: 11 }}>
+              <div style={{ color: "var(--text-muted)" }}>
+                Mode: <strong style={{ color: "var(--text)" }}>{save.gameMode.toUpperCase()}</strong> •{" "}
+                <strong style={{ color: save.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
+                  {save.faction}
+                </strong>
+              </div>
+              <div style={{ color: "var(--text-dim)", marginTop: 3 }}>
+                Exclusive:{" "}
+                <strong style={{ color: "var(--gold)" }}>
+                  {save.faction === "BEAR" ? "Our Own Land (Lv.30)" : "Counteraction (Lv.30)"}
+                </strong>
+              </div>
             </div>
             <a
               className="btn btn-sm"
@@ -497,6 +507,7 @@ export default function App() {
             <ByMapView
               quests={activeQuests}
               playerLevel={save.playerLevel}
+              faction={save.faction}
               isQuestCompleted={isQuestCompleted}
               isQuestAvailable={isQuestAvailable}
               onToggleQuest={toggleQuest}
@@ -550,6 +561,15 @@ export default function App() {
                 <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, cursor: "pointer" }}>
                   <input type="checkbox" checked={kappaOnly} onChange={(e) => setKappaOnly(e.target.checked)} />
                   Kappa
+                </label>
+
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, cursor: "pointer", color: save.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
+                  <input
+                    type="checkbox"
+                    checked={factionExclusiveOnly}
+                    onChange={(e) => setFactionExclusiveOnly(e.target.checked)}
+                  />
+                  {save.faction} Only
                 </label>
 
                 <input

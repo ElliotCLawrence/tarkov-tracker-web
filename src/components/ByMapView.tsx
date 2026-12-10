@@ -5,6 +5,7 @@ import { TraderQuest } from "../types/tarkov";
 interface Props {
   quests: TraderQuest[];
   playerLevel: number;
+  faction: "USEC" | "BEAR";
   isQuestCompleted: (q: TraderQuest) => boolean;
   isQuestAvailable: (q: TraderQuest) => boolean;
   onToggleQuest: (q: TraderQuest) => void;
@@ -17,6 +18,7 @@ const ANY_MAP_ID = "any_map";
 export function ByMapView({
   quests,
   playerLevel,
+  faction,
   isQuestCompleted,
   isQuestAvailable,
   onToggleQuest,
@@ -255,6 +257,15 @@ export function ByMapView({
               <div className="callout callout-danger">
                 <strong>Bosses:</strong> {activeMapObj.bossSummary}
               </div>
+
+              {activeMapObj.id === "lighthouse" && (
+                <div className={`callout ${faction === "BEAR" ? "callout-danger" : "callout-blue"}`}>
+                  <strong>{faction} Intel (Lighthouse Rogues):</strong>{" "}
+                  {faction === "BEAR"
+                    ? "Rogues are hostile to BEAR PMCs at long range (200m+). Active exclusive quest: Our Own Land (Prapor, Lv.30)."
+                    : "Rogues are more lenient to USEC PMCs unless you enter the compound or fire first. Active exclusive quest: Counteraction (Peacekeeper, Lv.30)."}
+                </div>
+              )}
 
               <div className="panel-title" style={{ marginTop: 4 }}>Key Extracts & Quest Spots</div>
               {activeMapObj.markers.map((mk, idx) => (

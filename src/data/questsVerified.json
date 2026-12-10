@@ -9301,7 +9301,7 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
+    "minLevel": 30,
     "experience": 22000,
     "isKappaRequired": false,
     "faction": "BEAR",
@@ -9465,7 +9465,7 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
+    "minLevel": 30,
     "experience": 22000,
     "isKappaRequired": false,
     "faction": "USEC",
