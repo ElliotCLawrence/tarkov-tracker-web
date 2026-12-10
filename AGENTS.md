@@ -5,50 +5,37 @@ This file gives any AI agent or developer full context to continue working clean
 ## 1. Product Goals & User Preferences
 
 - **User's core workflow:** Quickly decide *which quests to do first* to (1) unlock maps/story (*Tour* → *Falling Skies* → *The Ticket*), (2) unlock high-value vendor gear/ammo/cases (Ammo Case, Weapon Case, THICC Cases, SICC, Injector Case, meta ammo), (3) maximize XP gain for leveling, and (4) stack raids by map.
-- **Toggles required:** `PMC Level` (`1–79`), `PvP / PvE`, and `USEC / BEAR`.
-- **UI Aesthetic:** **Refined Tactical HUD** — dark slate/obsidian (`#0b0d11` / `#12151c` / `#181c25`), crisp typography, Tarkov gold (`#d4b270`) accents, high-contrast dark dropdowns, responsive across desktop (left sidebar + split panes) and mobile (`<= 960px` fixed bottom nav + slide-up `QuestDetailSheet`).
-- **Hosting:** Static Vite SPA hosted on Vercel via GitHub auto-deploy (`ElliotCLawrence/tarkov-tracker-web`, branch `main`). Live URL: `https://tarkov-tracker-web.vercel.app/`.
+- **Toggles & Modes:** `PMC Level` (`1–79`), `PvP / PvE / Seasonal` (each mode has **independent** progression), and `USEC / BEAR`. **Reset Wipe** must let the user reset **one** specific mode without wiping the others.
+- **UI Aesthetic:** **Refined Tactical HUD** — dark slate/obsidian (`#0b0d11` / `#12151c` / `#181c25`), crisp typography, Tarkov gold (`#d4b270`) accents, high-contrast dark dropdowns, responsive across desktop (left sidebar + split panes + `Escape`-dismissible centered modal) and mobile (`<= 960px` natural scroll flow, `minmax(0, 1fr)` anti-overflow grids, swipeable map strip, fixed 5-tab bottom nav, slide-up `QuestDetailSheet`).
+- **FiR Items UX:** Default sort must be static (`Category`, `Name`, `Total Needed`, `FiR First`) so items never jump around while clicking `+`/`-`.
+- **Hosting & Git:** Public GitHub repo `ElliotCLawrence/tarkov-tracker-web` (branch `main`), auto-deployed to Vercel (`https://tarkov-tracker-web.vercel.app/`). **Always ask the user before running `git push`** to avoid unnecessary Vercel Hobby deployments (100/day limit).
 
 ## 2. Tech Stack & Commands
 
-- **Stack:** React 19, TypeScript 5.7 (strict mode, `noUnusedLocals`, `noUnusedParameters`), Vite 6, plain CSS (`src/index.css`, zero CSS framework dependencies).
-- **Build check:** `npm run build` runs `tsc -b && vite build`. Always ensure `0` TS errors before pushing.
-- **Windows note:** On the owner's Windows machine, PowerShell script execution policy blocks `npm.ps1`; use `npm.cmd` in Windows PowerShell (`npm.cmd run build`, `npm.cmd run dev`).
+- **Web Stack:** React 19, TypeScript 5.7 (strict mode, `noUnusedLocals`, `noUnusedParameters`), Vite 6, plain CSS (`src/index.css`).
+- **Desktop Companion (`EftLogSync.exe`):** `.NET 10` WinForms (`net10.0-windows`, `UseWindowsForms=true`), published as a single-file self-contained `win-x64` `.exe` to GitHub Releases (`v1.0.0`).
+- **Build check:** `npm run build` runs `tsc -b && vite build`. Always ensure `0` TS errors before committing.
+- **Windows note:** PowerShell script execution policy blocks `npm.ps1`; use `npm.cmd` (`npm.cmd run build`, `npm.cmd run dev`).
 
-## 3. Data Architecture (Important!)
+## 3. Data Architecture
 
-- **Why static JSON instead of live browser sync:**
-  - `api.tarkov.dev/graphql` is frequently blocked by Cloudflare / returns 422 from scripts/browsers, and Fandom Wiki's `api.php` blocks browser CORS.
-  - Therefore, all quest data is **bundled statically** in `src/data/questsVerified.json` so the Vercel site loads instantaneously with zero external API failures.
+- **Static JSON instead of live API:** `api.tarkov.dev/graphql` is frequently unavailable/Cloudflare-blocked, and Fandom Wiki's `api.php` blocks browser CORS. All quest data is **bundled statically** in `src/data/questsVerified.json`.
 - **Data provenance of `src/data/questsVerified.json` (258 quests):**
-  - Base dataset generated from `https://raw.githubusercontent.com/TarkovTracker/tarkovdata/master/` (`quests.json`, `maps.json`, `traders.json`, `items.en.json`), resolving numeric trader IDs, map location IDs, item IDs, exact `minLevel`, exact `experience` (XP), `prerequisites`, `isKappaRequired`, and `vendorUnlocks`.
-  - Augmented with modern 1.0 quests: Ground Zero starters (*First in Line*, *Shooting Cans*, *Burning Rubber*, *Saving the Mole*, *Luxurious Life*) wired into early prerequisites, faction exclusives (*Our Own Land* for BEAR, *Counteraction* for USEC), *The Higher They Fly* (Ref / PvP Ammo Case), *Key Component* (Therapist Injector Case), and *Network Provider - Part 1* (Lightkeeper chain).
-- **Important warning:** Do NOT replace `questsVerified.json` with a raw Wiki `Category:Quests` dump — that category contains ~937 pages including removed event quests with placeholder `Lv.1` and `Map: Any`.
-- **Story chapters (`src/data/wikiSeedData.ts`):** Manually curated from Escape from Tarkov 1.0 Wiki (`Story_chapters`, `Tour`, `Falling_Skies`, `The_Ticket`, plus the 7 Side Story chapters).
+  - Derived from `TarkovTracker/tarkovdata` (`quests.json`, `maps.json`, `traders.json`, `items.en.json`) with resolved `minLevel`, `experience` (XP), 24-char EFT `gameId` (`250 / 258` quests), `prerequisites`, `isKappaRequired`, and `vendorUnlocks`.
+  - Augmented with Ground Zero starters (*First in Line*, *Shooting Cans*, *Burning Rubber*, *Saving the Mole*, *Luxurious Life*), faction exclusives (*Our Own Land* BEAR Lv.30, *Counteraction* USEC Lv.30), *The Higher They Fly* (Ref / PvP), *Key Component*, and *Network Provider - Part 1*.
+- **Warning:** Do NOT replace `questsVerified.json` with a raw Wiki `Category:Quests` dump (it includes removed event quests with placeholder `Lv.1` / `Map: Any`).
 
-## 4. Key Files & Responsibilities
+## 4. Local EFT Log Sync (`eft-log-sync/EftLogSyncTray`)
 
-| File | Responsibility |
-| --- | --- |
-| `src/types/tarkov.ts` | All domain types (`TraderQuest`, `StoryChapter`, `UnlockItem`, `SaveState`, `GameMode`, `Faction`). |
-| `src/services/questGraph.ts` | Cycle-safe topological `chainDepth`, recursive `impactCount` (`+N downstream`), `unlocksNextNames`, `buildUnlockQuestChain()`, and `buildHighXpPath()`. |
-| `src/services/storageService.ts` | `localStorage` persistence under `tarkov_tracker_save_v2` (with automatic migration from `tarkov_tracker_save_v1`). |
-| `src/data/questsVerified.json` | 258 verified quests with levels, XP, maps, prerequisites, vendor unlocks, faction/mode tags. |
-| `src/data/wikiSeedData.ts` | Exports `STORY_CHAPTERS`, enriched `SEED_TRADER_QUESTS`, `UNLOCK_ITEMS`, and `QUEST_ITEM_NEEDS`. |
-| `src/data/mapSeedData.ts` | Exports `MAP_SEED_DATA` (10 Tarkov maps with extracts, bosses, markers, Wiki & Tarkov.dev URLs). |
-| `src/components/GuidedPathsView.tsx` | 4 core guided paths (Unlock Maps & Story, High-XP Rush, Vendor & Case Unlocks, Kappa Path). |
-| `src/components/ByMapView.tsx` | Map-first raid planner with per-map `Ready` counts, ready XP totals, and map reference info. |
-| `src/components/QuestDetailSheet.tsx` | Reusable quest detail inspector with `Jump Ahead (Complete Prereqs)` and Wiki link. |
-| `src/App.tsx` | Top bar, sidebar/mobile bottom nav, state management, `All Quests`, `FiR Items`, JSON export/import. |
+- **Zero-CPU design:** Uses Windows `FileSystemWatcher` (kernel events, no polling loop) watching EFT's `Logs` folder (auto-detected across `%LocalAppData%`, `%LocalLow%`, and `C:`–`F:\Battlestate Games\...`, or configurable via tray menu -> **Set EFT Logs Folder...**).
+- **Local HTTP endpoint:** Serves `http://127.0.0.1:41337/progress` with `Access-Control-Allow-Origin: *` and `Access-Control-Allow-Private-Network: true` so the HTTPS Vercel app can fetch directly from each user's own PC (`127.0.0.1` is isolated per visitor).
+- **Web integration:** `Sync EFT` button + `Auto` 5s polling toggle in `src/App.tsx`, matching `completedGameIds` against `quest.gameId`.
+- **Publishing standalone `.exe`:**
+  ```powershell
+  dotnet publish eft-log-sync/EftLogSyncTray/EftLogSyncTray.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o eft-log-sync/publish
+  ```
 
-## 5. Persistence & Schema Compatibility
+## 5. Key Files & Persistence
 
-- Saved state key: `tarkov_tracker_save_v2`.
-- Completed quests are matched by both `quest.id` and `quest.name` so future quest ID updates do not wipe user progress.
-- If adding new fields to `SaveState`, always default them safely in `loadSaveState()` and `handleImportJson()`.
-
-## 6. Deployment Workflow
-
-1. Edit files in `C:\Users\ellio\git\tarkov-tracker-web`.
-2. Run `npm.cmd run build` and verify `tsc -b && vite build` succeeds cleanly.
-3. Commit and push to `origin main` — Vercel automatically builds and publishes to `https://tarkov-tracker-web.vercel.app/`.
+- **Persistence (`src/services/storageService.ts`):** `localStorage` key `tarkov_tracker_save_v3` storing `{ activeMode, profiles: { pvp, pve, seasonal } }`, with automatic migration from `v2`/`v1`. Completed quests match by both `quest.id` and `quest.name`.
+- **Views:** `GuidedPathsView.tsx` (3 paths), `ByMapView.tsx` (map-first raid planner + Lighthouse faction intel), `ByUnlockView.tsx` (dedicated Cases & Vendor unlocks tab with click-to-inspect + chain progress bar), `QuestDetailSheet.tsx` (reusable inspector).
