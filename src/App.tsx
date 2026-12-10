@@ -51,7 +51,7 @@ export default function App() {
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
 
   // Items view filters
-  const [itemSort, setItemSort] = useState("Most Remaining");
+  const [itemSort, setItemSort] = useState("Category");
   const [itemCategory, setItemCategory] = useState("All");
   const [hideCompletedItems, setHideCompletedItems] = useState(false);
   const [itemSearch, setItemSearch] = useState("");
@@ -320,10 +320,8 @@ export default function App() {
       return true;
     });
     list.sort((a, b) => {
-      if (itemSort === "Most Remaining") {
-        const ra = Math.max(0, a.totalNeeded - (save.itemCounts[a.id] ?? 0));
-        const rb = Math.max(0, b.totalNeeded - (save.itemCounts[b.id] ?? 0));
-        return rb - ra || a.name.localeCompare(b.name);
+      if (itemSort === "Total Needed") {
+        return b.totalNeeded - a.totalNeeded || a.name.localeCompare(b.name);
       }
       if (itemSort === "Name") return a.name.localeCompare(b.name);
       if (itemSort === "Category") return a.category.localeCompare(b.category) || a.name.localeCompare(b.name);
@@ -662,9 +660,9 @@ export default function App() {
             <>
               <div className="toolbar">
                 <select value={itemSort} onChange={(e) => setItemSort(e.target.value)} aria-label="Sort items">
-                  <option value="Most Remaining">Sort: Most Remaining</option>
-                  <option value="Name">Sort: Name</option>
                   <option value="Category">Sort: Category</option>
+                  <option value="Name">Sort: Name</option>
+                  <option value="Total Needed">Sort: Total Needed</option>
                   <option value="FiR First">Sort: FiR First</option>
                 </select>
                 <select value={itemCategory} onChange={(e) => setItemCategory(e.target.value)} aria-label="Category">
