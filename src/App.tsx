@@ -4,8 +4,8 @@ import { ByUnlockView } from "./components/ByUnlockView";
 import { GuidedPathsView } from "./components/GuidedPathsView";
 import { QuestDetailSheet } from "./components/QuestDetailSheet";
 import { QUEST_ITEM_NEEDS, SEED_TRADER_QUESTS, STORY_CHAPTERS, UNLOCK_ITEMS } from "./data/wikiSeedData";
-import { DEFAULT_SAVE_STATE, loadSaveState, persistSaveState } from "./services/storageService";
-import { SaveState, TraderQuest } from "./types/tarkov";
+import { createEmptyProfile, loadSaveState, normalizeGameMode, persistSaveState, sanitizeProfile } from "./services/storageService";
+import { GameMode, ModeProfile, SaveState, TraderQuest } from "./types/tarkov";
 
 type NavId = "paths" | "maps" | "unlocks" | "quests" | "items";
 
@@ -50,6 +50,7 @@ export default function App() {
   // Quest inspector selection (works across all tabs; on mobile opens slide-up sheet)
   const [selectedQuestId, setSelectedQuestId] = useState<string>("");
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
 
   // Items view filters
   const [itemSort, setItemSort] = useState("Category");
@@ -64,30 +65,47 @@ export default function App() {
   }, [save]);
 
   useEffect(() => {
-    if (!mobileDetailOpen) return;
+    if (!mobileDetailOpen && !resetModalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileDetailOpen(false);
+      if (e.key === "Escape") {
+        setMobileDetailOpen(false);
+        setResetModalOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileDetailOpen]);
+  }, [mobileDetailOpen, resetModalOpen]);
 
-  // Filter full verified database by PvP/PvE and USEC/BEAR toggles
+  const activeMode = save.activeMode;
+  const profile = save.profiles[activeMode];
+
+  const updateProfile = (updater: (p: ModeProfile) => ModeProfile) => {
+    setSave((prev) => ({
+      ...prev,
+      profiles: {
+        ...prev.profiles,
+        [prev.activeMode]: updater(prev.profiles[prev.activeMode])
+      }
+    }));
+  };
+
+  // Filter full verified database by PvP/PvE/Seasonal and USEC/BEAR toggles
   const activeQuests = useMemo(
     () =>
       SEED_TRADER_QUESTS.filter((q) => {
-        if (q.gameMode !== "both" && q.gameMode !== save.gameMode) return false;
-        if (q.faction !== "Any" && q.faction !== save.faction) return false;
+        const effectiveMode = activeMode === "seasonal" ? "pvp" : activeMode;
+        if (q.gameMode !== "both" && q.gameMode !== effectiveMode) return false;
+        if (q.faction !== "Any" && q.faction !== profile.faction) return false;
         return true;
       }),
-    [save.gameMode, save.faction]
+    [activeMode, profile.faction]
   );
 
-  const completedStageSet = useMemo(() => new Set(save.completedStoryStages), [save.completedStoryStages]);
-  const completedQuestSet = useMemo(() => new Set(save.completedQuests), [save.completedQuests]);
-  const acquiredUnlockSet = useMemo(() => new Set(save.acquiredUnlocks), [save.acquiredUnlocks]);
-  const pinnedUnlockSet = useMemo(() => new Set(save.pinnedUnlockGoals), [save.pinnedUnlockGoals]);
-  const pinnedVendorQuestSet = useMemo(() => new Set(save.pinnedVendorQuestIds), [save.pinnedVendorQuestIds]);
+  const completedStageSet = useMemo(() => new Set(profile.completedStoryStages), [profile.completedStoryStages]);
+  const completedQuestSet = useMemo(() => new Set(profile.completedQuests), [profile.completedQuests]);
+  const acquiredUnlockSet = useMemo(() => new Set(profile.acquiredUnlocks), [profile.acquiredUnlocks]);
+  const pinnedUnlockSet = useMemo(() => new Set(profile.pinnedUnlockGoals), [profile.pinnedUnlockGoals]);
+  const pinnedVendorQuestSet = useMemo(() => new Set(profile.pinnedVendorQuestIds), [profile.pinnedVendorQuestIds]);
 
   const completedQuestNameSet = useMemo(() => {
     const names = new Set<string>();
@@ -104,13 +122,13 @@ export default function App() {
 
   const isQuestAvailable = (q: TraderQuest) => {
     if (isQuestCompleted(q)) return false;
-    if (save.playerLevel < q.minLevel) return false;
+    if (profile.playerLevel < q.minLevel) return false;
     return q.prerequisites.every((pid) => completedQuestSet.has(pid));
   };
 
   // Actions
   const toggleStage = (stageId: string) => {
-    setSave((prev) => {
+    updateProfile((prev) => {
       const next = new Set(prev.completedStoryStages);
       if (next.has(stageId)) next.delete(stageId);
       else next.add(stageId);
@@ -119,7 +137,7 @@ export default function App() {
   };
 
   const toggleQuest = (q: TraderQuest) => {
-    setSave((prev) => {
+    updateProfile((prev) => {
       const next = new Set(prev.completedQuests);
       if (next.has(q.id) || next.has(q.name)) {
         next.delete(q.id);
@@ -146,7 +164,7 @@ export default function App() {
       }
     };
     visit(target.id);
-    setSave((prev) => ({
+    updateProfile((prev) => ({
       ...prev,
       playerLevel: Math.max(prev.playerLevel, target.minLevel),
       completedQuests: Array.from(new Set([...prev.completedQuests, ...toMark]))
@@ -154,7 +172,7 @@ export default function App() {
   };
 
   const toggleUnlockOwned = (id: string) => {
-    setSave((prev) => {
+    updateProfile((prev) => {
       const next = new Set(prev.acquiredUnlocks);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -163,7 +181,7 @@ export default function App() {
   };
 
   const toggleUnlockPinned = (id: string) => {
-    setSave((prev) => {
+    updateProfile((prev) => {
       const next = new Set(prev.pinnedUnlockGoals);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -172,7 +190,7 @@ export default function App() {
   };
 
   const toggleVendorQuestPinned = (questId: string) => {
-    setSave((prev) => {
+    updateProfile((prev) => {
       const next = new Set(prev.pinnedVendorQuestIds);
       if (next.has(questId)) next.delete(questId);
       else next.add(questId);
@@ -181,7 +199,7 @@ export default function App() {
   };
 
   const adjustItemCount = (id: string, delta: number) => {
-    setSave((prev) => {
+    updateProfile((prev) => {
       const curr = prev.itemCounts[id] ?? 0;
       return { ...prev, itemCounts: { ...prev.itemCounts, [id]: Math.max(0, curr + delta) } };
     });
@@ -192,10 +210,15 @@ export default function App() {
     setMobileDetailOpen(true);
   };
 
-  const handleResetWipe = () => {
-    if (window.confirm("Reset all story stages, quests, case unlocks, and item counts for a New Wipe?")) {
-      setSave(DEFAULT_SAVE_STATE);
-    }
+  const handleResetMode = (modeToReset: GameMode) => {
+    setSave((prev) => ({
+      ...prev,
+      profiles: {
+        ...prev.profiles,
+        [modeToReset]: createEmptyProfile(prev.profiles[modeToReset].faction)
+      }
+    }));
+    setResetModalOpen(false);
   };
 
   const handleExportJson = () => {
@@ -203,7 +226,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `tarkov-progress-${save.gameMode}-${save.faction.toLowerCase()}.json`;
+    a.download = `tarkov-progress-all-modes-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -214,18 +237,26 @@ export default function App() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result)) as Partial<SaveState>;
-        setSave({
-          playerLevel: typeof parsed.playerLevel === "number" ? Math.min(79, Math.max(1, parsed.playerLevel)) : 1,
-          gameMode: parsed.gameMode === "pve" ? "pve" : "pvp",
-          faction: parsed.faction === "BEAR" ? "BEAR" : "USEC",
-          completedStoryStages: Array.isArray(parsed.completedStoryStages) ? parsed.completedStoryStages : [],
-          completedQuests: Array.isArray(parsed.completedQuests) ? parsed.completedQuests : [],
-          acquiredUnlocks: Array.isArray(parsed.acquiredUnlocks) ? parsed.acquiredUnlocks : [],
-          pinnedUnlockGoals: Array.isArray(parsed.pinnedUnlockGoals) ? parsed.pinnedUnlockGoals : [],
-          pinnedVendorQuestIds: Array.isArray(parsed.pinnedVendorQuestIds) ? parsed.pinnedVendorQuestIds : [],
-          itemCounts: parsed.itemCounts && typeof parsed.itemCounts === "object" ? parsed.itemCounts : {}
-        });
+        const parsed = JSON.parse(String(reader.result)) as Partial<SaveState> & Partial<ModeProfile> & { gameMode?: unknown };
+        if (parsed.profiles) {
+          setSave({
+            activeMode: normalizeGameMode(parsed.activeMode),
+            profiles: {
+              pvp: sanitizeProfile(parsed.profiles.pvp),
+              pve: sanitizeProfile(parsed.profiles.pve),
+              seasonal: sanitizeProfile(parsed.profiles.seasonal)
+            }
+          });
+        } else {
+          // Support importing legacy v1/v2 single-profile JSON into active mode
+          const mode = parsed.gameMode ? normalizeGameMode(parsed.gameMode) : activeMode;
+          const importedProfile = sanitizeProfile(parsed);
+          setSave((prev) => ({
+            ...prev,
+            activeMode: mode,
+            profiles: { ...prev.profiles, [mode]: importedProfile }
+          }));
+        }
       } catch {
         window.alert("Invalid JSON progress file.");
       }
@@ -243,7 +274,7 @@ export default function App() {
   const doneQuestsCount = activeQuests.filter(isQuestCompleted).length;
   const readyQuestsCount = activeQuests.filter(isQuestAvailable).length;
   const doneUnlocksCount = UNLOCK_ITEMS.filter((u) => acquiredUnlockSet.has(u.id)).length;
-  const doneItemsCount = QUEST_ITEM_NEEDS.filter((i) => (save.itemCounts[i.id] ?? 0) >= i.totalNeeded).length;
+  const doneItemsCount = QUEST_ITEM_NEEDS.filter((i) => (profile.itemCounts[i.id] ?? 0) >= i.totalNeeded).length;
 
   // All Quests filtered list
   const traderOptions = useMemo(
@@ -258,7 +289,7 @@ export default function App() {
       if (questMap !== "All" && !q.maps.some((m) => m.toLowerCase() === questMap.toLowerCase())) return false;
       if (vendorUnlocksOnly && q.vendorUnlocks.length === 0) return false;
       if (kappaOnly && !q.isKappaRequired) return false;
-      if (factionExclusiveOnly && q.faction !== save.faction) return false;
+      if (factionExclusiveOnly && q.faction !== profile.faction) return false;
       const done = isQuestCompleted(q);
       const ready = isQuestAvailable(q);
       if (questStatus === "Ready Now" && !ready) return false;
@@ -323,7 +354,7 @@ export default function App() {
     const s = itemSearch.trim().toLowerCase();
     const list = QUEST_ITEM_NEEDS.filter((i) => {
       if (itemCategory !== "All" && i.category !== itemCategory) return false;
-      const owned = save.itemCounts[i.id] ?? 0;
+      const owned = profile.itemCounts[i.id] ?? 0;
       if (hideCompletedItems && owned >= i.totalNeeded) return false;
       if (s && !i.name.toLowerCase().includes(s) && !i.usedFor.some((u) => u.toLowerCase().includes(s))) {
         return false;
@@ -340,7 +371,7 @@ export default function App() {
       return 0;
     });
     return list;
-  }, [itemCategory, hideCompletedItems, itemSearch, itemSort, save.itemCounts]);
+  }, [itemCategory, hideCompletedItems, itemSearch, itemSort, profile.itemCounts]);
 
   return (
     <div className="app-layout">
@@ -359,46 +390,52 @@ export default function App() {
             <span className="level-stepper-label">LV</span>
             <button
               className="icon-btn"
-              onClick={() => setSave((p) => ({ ...p, playerLevel: Math.max(1, p.playerLevel - 1) }))}
+              onClick={() => updateProfile((p) => ({ ...p, playerLevel: Math.max(1, p.playerLevel - 1) }))}
             >
               -
             </button>
-            <span className="level-stepper-val">{save.playerLevel}</span>
+            <span className="level-stepper-val">{profile.playerLevel}</span>
             <button
               className="icon-btn"
-              onClick={() => setSave((p) => ({ ...p, playerLevel: Math.min(79, p.playerLevel + 1) }))}
+              onClick={() => updateProfile((p) => ({ ...p, playerLevel: Math.min(79, p.playerLevel + 1) }))}
             >
               +
             </button>
           </div>
 
-          {/* PvP / PvE Toggle */}
-          <div className="segmented" title="Toggle PvP vs PvE task set">
+          {/* PvP / PvE / Seasonal Toggle (separate progression per mode) */}
+          <div className="segmented" title="Each mode stores separate progression">
             <button
-              className={`seg-btn ${save.gameMode === "pvp" ? "active" : ""}`}
-              onClick={() => setSave((p) => ({ ...p, gameMode: "pvp" }))}
+              className={`seg-btn ${activeMode === "pvp" ? "active" : ""}`}
+              onClick={() => setSave((p) => ({ ...p, activeMode: "pvp" }))}
             >
               PvP
             </button>
             <button
-              className={`seg-btn ${save.gameMode === "pve" ? "active" : ""}`}
-              onClick={() => setSave((p) => ({ ...p, gameMode: "pve" }))}
+              className={`seg-btn ${activeMode === "pve" ? "active" : ""}`}
+              onClick={() => setSave((p) => ({ ...p, activeMode: "pve" }))}
             >
               PvE
+            </button>
+            <button
+              className={`seg-btn ${activeMode === "seasonal" ? "active" : ""}`}
+              onClick={() => setSave((p) => ({ ...p, activeMode: "seasonal" }))}
+            >
+              Seasonal
             </button>
           </div>
 
           {/* USEC / BEAR Toggle */}
           <div className="segmented" title="Toggle USEC vs BEAR faction-specific quests">
             <button
-              className={`seg-btn ${save.faction === "USEC" ? "active-blue" : ""}`}
-              onClick={() => setSave((p) => ({ ...p, faction: "USEC" }))}
+              className={`seg-btn ${profile.faction === "USEC" ? "active-blue" : ""}`}
+              onClick={() => updateProfile((p) => ({ ...p, faction: "USEC" }))}
             >
               USEC
             </button>
             <button
-              className={`seg-btn ${save.faction === "BEAR" ? "active-red" : ""}`}
-              onClick={() => setSave((p) => ({ ...p, faction: "BEAR" }))}
+              className={`seg-btn ${profile.faction === "BEAR" ? "active-red" : ""}`}
+              onClick={() => updateProfile((p) => ({ ...p, faction: "BEAR" }))}
             >
               BEAR
             </button>
@@ -410,7 +447,7 @@ export default function App() {
           <button className="btn btn-sm desktop-only" onClick={() => importInputRef.current?.click()}>
             Import
           </button>
-          <button className="btn btn-sm desktop-only" onClick={handleResetWipe}>
+          <button className="btn btn-sm" onClick={() => setResetModalOpen(true)}>
             Reset Wipe
           </button>
           <input
@@ -477,15 +514,15 @@ export default function App() {
           <div className="sidebar-footer">
             <div className="row-card" style={{ padding: "8px 10px", fontSize: 11 }}>
               <div style={{ color: "var(--text-muted)" }}>
-                Mode: <strong style={{ color: "var(--text)" }}>{save.gameMode.toUpperCase()}</strong> •{" "}
-                <strong style={{ color: save.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
-                  {save.faction}
+                Mode: <strong style={{ color: "var(--gold)" }}>{activeMode === "seasonal" ? "SEASONAL" : activeMode.toUpperCase()}</strong> •{" "}
+                <strong style={{ color: profile.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
+                  {profile.faction}
                 </strong>
               </div>
               <div style={{ color: "var(--text-dim)", marginTop: 3 }}>
                 Exclusive:{" "}
                 <strong style={{ color: "var(--gold)" }}>
-                  {save.faction === "BEAR" ? "Our Own Land (Lv.30)" : "Counteraction (Lv.30)"}
+                  {profile.faction === "BEAR" ? "Our Own Land (Lv.30)" : "Counteraction (Lv.30)"}
                 </strong>
               </div>
             </div>
@@ -512,7 +549,7 @@ export default function App() {
           {activeNav === "paths" && (
             <GuidedPathsView
               quests={activeQuests}
-              playerLevel={save.playerLevel}
+              playerLevel={profile.playerLevel}
               completedStageSet={completedStageSet}
               completedQuestSet={completedQuestSet}
               isQuestCompleted={isQuestCompleted}
@@ -526,7 +563,7 @@ export default function App() {
           {activeNav === "unlocks" && (
             <ByUnlockView
               quests={activeQuests}
-              playerLevel={save.playerLevel}
+              playerLevel={profile.playerLevel}
               completedQuestSet={completedQuestSet}
               completedQuestNameSet={completedQuestNameSet}
               acquiredUnlockSet={acquiredUnlockSet}
@@ -545,8 +582,8 @@ export default function App() {
           {activeNav === "maps" && (
             <ByMapView
               quests={activeQuests}
-              playerLevel={save.playerLevel}
-              faction={save.faction}
+              playerLevel={profile.playerLevel}
+              faction={profile.faction}
               isQuestCompleted={isQuestCompleted}
               isQuestAvailable={isQuestAvailable}
               onToggleQuest={toggleQuest}
@@ -602,13 +639,13 @@ export default function App() {
                   Kappa
                 </label>
 
-                <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, cursor: "pointer", color: save.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, cursor: "pointer", color: profile.faction === "BEAR" ? "var(--red)" : "var(--blue)" }}>
                   <input
                     type="checkbox"
                     checked={factionExclusiveOnly}
                     onChange={(e) => setFactionExclusiveOnly(e.target.checked)}
                   />
-                  {save.faction} Only
+                  {profile.faction} Only
                 </label>
 
                 <input
@@ -633,7 +670,7 @@ export default function App() {
                     {filteredQuests.map((q) => {
                       const done = isQuestCompleted(q);
                       const ready = isQuestAvailable(q);
-                      const levelShort = !done && save.playerLevel < q.minLevel;
+                      const levelShort = !done && profile.playerLevel < q.minLevel;
                       return (
                         <div
                           key={q.id}
@@ -686,7 +723,7 @@ export default function App() {
                 <section className="panel panel-accent desktop-only">
                   <QuestDetailSheet
                     quest={selectedQuest}
-                    playerLevel={save.playerLevel}
+                    playerLevel={profile.playerLevel}
                     isCompleted={selectedQuest ? isQuestCompleted(selectedQuest) : false}
                     isAvailable={selectedQuest ? isQuestAvailable(selectedQuest) : false}
                     onToggleComplete={toggleQuest}
@@ -739,7 +776,7 @@ export default function App() {
 
               <div className="items-grid">
                 {filteredItems.map((item) => {
-                  const owned = save.itemCounts[item.id] ?? 0;
+                  const owned = profile.itemCounts[item.id] ?? 0;
                   const complete = owned >= item.totalNeeded;
                   return (
                     <div
@@ -823,13 +860,69 @@ export default function App() {
           >
             <QuestDetailSheet
               quest={selectedQuest}
-              playerLevel={save.playerLevel}
+              playerLevel={profile.playerLevel}
               isCompleted={isQuestCompleted(selectedQuest)}
               isAvailable={isQuestAvailable(selectedQuest)}
               onToggleComplete={toggleQuest}
               onJumpAhead={completeAllPrereqs}
               onCloseMobile={() => setMobileDetailOpen(false)}
             />
+          </div>
+        </div>
+      )}
+
+      {/* RESET WIPE MODAL (choose ONE mode to reset) */}
+      {resetModalOpen && (
+        <div className="mobile-sheet-backdrop" onClick={() => setResetModalOpen(false)}>
+          <div className="mobile-sheet" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+              <strong style={{ fontSize: 16, color: "var(--gold)" }}>Reset Wipe — Choose One Mode</strong>
+              <button className="btn btn-sm" onClick={() => setResetModalOpen(false)}>
+                Close
+              </button>
+            </div>
+            <div style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 14 }}>
+              Each mode has its own separate progression. Pick the single mode you want to reset for a new wipe:
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {(
+                [
+                  { mode: "pvp", label: "PvP" },
+                  { mode: "pve", label: "PvE" },
+                  { mode: "seasonal", label: "Seasonal" }
+                ] as const
+              ).map(({ mode, label }) => {
+                const p = save.profiles[mode];
+                return (
+                  <div
+                    key={mode}
+                    className="row-card"
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 13.5 }}>
+                        {label} {activeMode === mode && <span className="badge badge-gold">ACTIVE</span>}
+                      </div>
+                      <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 2 }}>
+                        Lv.{p.playerLevel} • {p.faction} • {p.completedQuests.length} quests •{" "}
+                        {p.completedStoryStages.length} story stages
+                      </div>
+                    </div>
+                    <button
+                      className="btn btn-sm"
+                      style={{
+                        background: "var(--red-soft)",
+                        borderColor: "rgba(224, 108, 117, 0.45)",
+                        color: "var(--red)"
+                      }}
+                      onClick={() => handleResetMode(mode)}
+                    >
+                      Reset {label}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}

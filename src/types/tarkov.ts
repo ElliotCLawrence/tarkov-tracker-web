@@ -1,4 +1,4 @@
-export type GameMode = "pvp" | "pve";
+export type GameMode = "pvp" | "pve" | "seasonal";
 export type Faction = "USEC" | "BEAR";
 
 export interface StoryStage {
@@ -112,9 +112,8 @@ export interface TarkovMapInfo {
   markers: MapMarker[];
 }
 
-export interface SaveState {
+export interface ModeProfile {
   playerLevel: number;
-  gameMode: GameMode;
   faction: Faction;
   completedStoryStages: string[];
   completedQuests: string[];
@@ -122,4 +121,9 @@ export interface SaveState {
   pinnedUnlockGoals: string[];
   pinnedVendorQuestIds: string[];
   itemCounts: Record<string, number>;
+}
+
+export interface SaveState {
+  activeMode: GameMode;
+  profiles: Record<GameMode, ModeProfile>;
 }
