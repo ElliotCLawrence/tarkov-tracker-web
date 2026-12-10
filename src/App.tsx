@@ -1,12 +1,13 @@
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { ByMapView } from "./components/ByMapView";
+import { ByUnlockView } from "./components/ByUnlockView";
 import { GuidedPathsView } from "./components/GuidedPathsView";
 import { QuestDetailSheet } from "./components/QuestDetailSheet";
-import { QUEST_ITEM_NEEDS, SEED_TRADER_QUESTS, STORY_CHAPTERS } from "./data/wikiSeedData";
+import { QUEST_ITEM_NEEDS, SEED_TRADER_QUESTS, STORY_CHAPTERS, UNLOCK_ITEMS } from "./data/wikiSeedData";
 import { DEFAULT_SAVE_STATE, loadSaveState, persistSaveState } from "./services/storageService";
 import { SaveState, TraderQuest } from "./types/tarkov";
 
-type NavId = "paths" | "maps" | "quests" | "items";
+type NavId = "paths" | "maps" | "unlocks" | "quests" | "items";
 
 const QUEST_SORTS = [
   "Ready First",
@@ -232,6 +233,7 @@ export default function App() {
   );
   const doneQuestsCount = activeQuests.filter(isQuestCompleted).length;
   const readyQuestsCount = activeQuests.filter(isQuestAvailable).length;
+  const doneUnlocksCount = UNLOCK_ITEMS.filter((u) => acquiredUnlockSet.has(u.id)).length;
   const doneItemsCount = QUEST_ITEM_NEEDS.filter((i) => (save.itemCounts[i.id] ?? 0) >= i.totalNeeded).length;
 
   // All Quests filtered list
@@ -433,6 +435,16 @@ export default function App() {
             <div className="nav-item-sub">Stack raids per location</div>
           </button>
 
+          <button className={`nav-item ${activeNav === "unlocks" ? "active" : ""}`} onClick={() => setActiveNav("unlocks")}>
+            <div className="nav-item-top">
+              <span>By Unlock</span>
+              <span className="badge badge-gold">
+                {doneUnlocksCount}/{UNLOCK_ITEMS.length}
+              </span>
+            </div>
+            <div className="nav-item-sub">Cases, ammo & vendor gear</div>
+          </button>
+
           <button className={`nav-item ${activeNav === "quests" ? "active" : ""}`} onClick={() => setActiveNav("quests")}>
             <div className="nav-item-top">
               <span>All Quests</span>
@@ -486,13 +498,25 @@ export default function App() {
               playerLevel={save.playerLevel}
               completedStageSet={completedStageSet}
               completedQuestSet={completedQuestSet}
+              isQuestCompleted={isQuestCompleted}
+              isQuestAvailable={isQuestAvailable}
+              onToggleStage={toggleStage}
+              onToggleQuest={toggleQuest}
+              onSelectQuest={handleSelectQuest}
+            />
+          )}
+
+          {activeNav === "unlocks" && (
+            <ByUnlockView
+              quests={activeQuests}
+              playerLevel={save.playerLevel}
+              completedQuestSet={completedQuestSet}
               completedQuestNameSet={completedQuestNameSet}
               acquiredUnlockSet={acquiredUnlockSet}
               pinnedUnlockSet={pinnedUnlockSet}
               pinnedVendorQuestSet={pinnedVendorQuestSet}
               isQuestCompleted={isQuestCompleted}
               isQuestAvailable={isQuestAvailable}
-              onToggleStage={toggleStage}
               onToggleQuest={toggleQuest}
               onToggleUnlockOwned={toggleUnlockOwned}
               onToggleUnlockPinned={toggleUnlockPinned}
@@ -745,6 +769,10 @@ export default function App() {
         <button className={`mobile-nav-btn ${activeNav === "maps" ? "active" : ""}`} onClick={() => setActiveNav("maps")}>
           <span>By Map</span>
           <span style={{ fontSize: 10, opacity: 0.75 }}>{readyQuestsCount} Ready</span>
+        </button>
+        <button className={`mobile-nav-btn ${activeNav === "unlocks" ? "active" : ""}`} onClick={() => setActiveNav("unlocks")}>
+          <span>Unlocks</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{doneUnlocksCount}/{UNLOCK_ITEMS.length}</span>
         </button>
         <button className={`mobile-nav-btn ${activeNav === "quests" ? "active" : ""}`} onClick={() => setActiveNav("quests")}>
           <span>Quests</span>
