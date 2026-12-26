@@ -11,8 +11,8 @@
       "Any"
     ],
     "minLevel": 1,
-    "experience": 1700,
-    "isKappaRequired": true,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -54,9 +54,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 2,
-    "experience": 1800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -91,9 +91,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 3,
-    "experience": 2000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -126,9 +126,9 @@
       "Customs",
       "Factory"
     ],
-    "minLevel": 5,
-    "experience": 4000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -171,9 +171,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 5,
-    "experience": 2800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -209,9 +209,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 6,
-    "experience": 4100,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -253,9 +253,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 9,
-    "experience": 5200,
-    "isKappaRequired": true,
+    "minLevel": 6,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -296,9 +296,9 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 10,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -330,9 +330,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 10,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -382,8 +382,8 @@
       "Any"
     ],
     "minLevel": 35,
-    "experience": 20900,
-    "isKappaRequired": true,
+    "experience": 12000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -420,9 +420,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 30,
-    "experience": 18000,
-    "isKappaRequired": true,
+    "minLevel": 6,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -466,9 +466,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 30,
-    "experience": 18200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -500,9 +500,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 30,
-    "experience": 18200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -541,9 +541,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 17,
-    "experience": 10200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -582,9 +582,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 18,
-    "experience": 13100,
-    "isKappaRequired": true,
+    "minLevel": 21,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -619,9 +619,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 19,
-    "experience": 11700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -662,9 +662,9 @@
       "Woods",
       "Shoreline"
     ],
-    "minLevel": 20,
-    "experience": 18000,
-    "isKappaRequired": true,
+    "minLevel": 36,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -708,9 +708,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 20,
-    "experience": 18200,
-    "isKappaRequired": true,
+    "minLevel": 36,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -756,9 +756,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 21,
-    "experience": 20600,
-    "isKappaRequired": true,
+    "minLevel": 36,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -798,8 +798,8 @@
       "Any"
     ],
     "minLevel": 1,
-    "experience": 2000,
-    "isKappaRequired": true,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -833,9 +833,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 4,
-    "experience": 2200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -878,7 +878,7 @@
     ],
     "minLevel": 8,
     "experience": 4500,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -912,9 +912,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 8,
-    "experience": 4500,
-    "isKappaRequired": true,
+    "minLevel": 18,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -948,9 +948,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 10,
-    "experience": 5700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -992,9 +992,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 13,
-    "experience": 7700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1026,9 +1026,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 13,
+    "minLevel": 1,
     "experience": 4500,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1060,9 +1060,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 10,
-    "experience": 4800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1096,9 +1096,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 10,
-    "experience": 6900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1134,9 +1134,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 20,
-    "experience": 4800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1177,9 +1177,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 10,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 5,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1214,9 +1214,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 10,
-    "experience": 6000,
-    "isKappaRequired": true,
+    "minLevel": 5,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1255,9 +1255,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 10,
-    "experience": 10200,
-    "isKappaRequired": true,
+    "minLevel": 18,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1289,9 +1289,9 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 10,
-    "experience": 7300,
-    "isKappaRequired": true,
+    "minLevel": 18,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1323,9 +1323,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 30,
-    "experience": 7400,
-    "isKappaRequired": true,
+    "minLevel": 37,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1360,7 +1360,7 @@
     ],
     "minLevel": 35,
     "experience": 30600,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1404,8 +1404,8 @@
       "Any"
     ],
     "minLevel": 30,
-    "experience": 19600,
-    "isKappaRequired": true,
+    "experience": 3500,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1444,9 +1444,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 5,
-    "experience": 3300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1489,9 +1489,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 7,
-    "experience": 3200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1526,9 +1526,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 8,
-    "experience": 4500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1563,9 +1563,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 8,
-    "experience": 4500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1610,8 +1610,8 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 10,
-    "experience": 4800,
+    "minLevel": 1,
+    "experience": 3000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -1647,8 +1647,8 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 10,
-    "experience": 4800,
+    "minLevel": 1,
+    "experience": 3000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -1692,8 +1692,8 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 11,
-    "experience": 5400,
+    "minLevel": 9,
+    "experience": 10000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -1727,9 +1727,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 11,
-    "experience": 6500,
-    "isKappaRequired": true,
+    "minLevel": 9,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1770,9 +1770,9 @@
       "Shoreline",
       "Interchange"
     ],
-    "minLevel": 22,
-    "experience": 13000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1812,9 +1812,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 22,
-    "experience": 15800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1857,9 +1857,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 9,
-    "experience": 7400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1895,8 +1895,8 @@
       "Any"
     ],
     "minLevel": 9,
-    "experience": 9200,
-    "isKappaRequired": true,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1931,9 +1931,9 @@
       "Shoreline",
       "Woods"
     ],
-    "minLevel": 25,
-    "experience": 17500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -1982,9 +1982,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 30,
-    "experience": 21000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2030,9 +2030,9 @@
       "Shoreline",
       "Woods"
     ],
-    "minLevel": 30,
-    "experience": 25500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2076,9 +2076,9 @@
       "Woods",
       "Customs"
     ],
-    "minLevel": 24,
-    "experience": 14000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2121,9 +2121,9 @@
       "Woods",
       "Customs"
     ],
-    "minLevel": 27,
-    "experience": 19100,
-    "isKappaRequired": true,
+    "minLevel": 7,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2158,9 +2158,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 27,
-    "experience": 18000,
-    "isKappaRequired": true,
+    "minLevel": 38,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2195,7 +2195,7 @@
     ],
     "minLevel": 35,
     "experience": 25100,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2234,9 +2234,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 27,
-    "experience": 29900,
-    "isKappaRequired": true,
+    "minLevel": 38,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2279,9 +2279,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 27,
-    "experience": 21900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2320,9 +2320,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 10,
-    "experience": 4800,
-    "isKappaRequired": true,
+    "minLevel": 8,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2362,9 +2362,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 10,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2399,9 +2399,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 10,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2443,9 +2443,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 11,
-    "experience": 6600,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2478,9 +2478,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 11,
-    "experience": 6700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2524,9 +2524,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
-    "experience": 6200,
-    "isKappaRequired": true,
+    "minLevel": 8,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2567,9 +2567,9 @@
       "Shoreline",
       "Woods"
     ],
-    "minLevel": 12,
-    "experience": 7500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2607,9 +2607,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
-    "experience": 7400,
-    "isKappaRequired": true,
+    "minLevel": 8,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2643,7 +2643,7 @@
     ],
     "minLevel": 12,
     "experience": 6300,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2683,9 +2683,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 12,
-    "experience": 7600,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2725,9 +2725,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
-    "experience": 7700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2764,9 +2764,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
-    "experience": 6500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2800,7 +2800,7 @@
     ],
     "minLevel": 12,
     "experience": 9500,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2841,9 +2841,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 12,
-    "experience": 9700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2884,9 +2884,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
-    "experience": 8200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2922,9 +2922,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
-    "experience": 8300,
-    "isKappaRequired": true,
+    "minLevel": 19,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2963,9 +2963,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
+    "minLevel": 19,
     "experience": 8400,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -2997,9 +2997,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 14,
-    "experience": 11400,
-    "isKappaRequired": true,
+    "minLevel": 8,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3032,9 +3032,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 14,
-    "experience": 9700,
-    "isKappaRequired": true,
+    "minLevel": 8,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3073,9 +3073,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 14,
-    "experience": 8200,
-    "isKappaRequired": true,
+    "minLevel": 19,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3114,9 +3114,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 14,
-    "experience": 8300,
-    "isKappaRequired": true,
+    "minLevel": 19,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3155,9 +3155,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 14,
-    "experience": 8400,
-    "isKappaRequired": true,
+    "minLevel": 37,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3206,9 +3206,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 14,
-    "experience": 10400,
-    "isKappaRequired": true,
+    "minLevel": 37,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3255,8 +3255,8 @@
       "Any"
     ],
     "minLevel": 40,
-    "experience": 32400,
-    "isKappaRequired": true,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3287,9 +3287,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 40,
-    "experience": 35100,
-    "isKappaRequired": true,
+    "minLevel": 32,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3340,9 +3340,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 5400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3374,9 +3374,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 11,
-    "experience": 6000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3408,9 +3408,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 12,
-    "experience": 7900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3442,9 +3442,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 15,
-    "experience": 10000,
-    "isKappaRequired": true,
+    "minLevel": 26,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3476,9 +3476,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 17,
-    "experience": 13700,
-    "isKappaRequired": true,
+    "minLevel": 40,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3510,9 +3510,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 18,
-    "experience": 14700,
-    "isKappaRequired": true,
+    "minLevel": 40,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3544,9 +3544,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 19,
-    "experience": 16000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3578,9 +3578,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 19,
-    "experience": 16000,
-    "isKappaRequired": true,
+    "minLevel": 26,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3612,9 +3612,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 20,
-    "experience": 17000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3646,9 +3646,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 20,
-    "experience": 17300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3693,9 +3693,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 20,
-    "experience": 18400,
-    "isKappaRequired": true,
+    "minLevel": 29,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3727,9 +3727,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 23,
-    "experience": 14200,
-    "isKappaRequired": true,
+    "minLevel": 40,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3774,9 +3774,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 18700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3815,9 +3815,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 27,
-    "experience": 20500,
-    "isKappaRequired": true,
+    "minLevel": 40,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3856,9 +3856,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 29,
-    "experience": 22300,
-    "isKappaRequired": true,
+    "minLevel": 40,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3890,9 +3890,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 35,
-    "experience": 32800,
-    "isKappaRequired": true,
+    "minLevel": 40,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3931,9 +3931,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 12,
-    "experience": 6700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -3967,8 +3967,8 @@
       "Any"
     ],
     "minLevel": 12,
-    "experience": 6700,
-    "isKappaRequired": true,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4010,7 +4010,7 @@
     ],
     "minLevel": 15,
     "experience": 8500,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4053,7 +4053,7 @@
     ],
     "minLevel": 15,
     "experience": 8600,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4085,9 +4085,9 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 12,
-    "experience": 6800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4122,8 +4122,8 @@
       "Any"
     ],
     "minLevel": 12,
-    "experience": 9300,
-    "isKappaRequired": true,
+    "experience": 6700,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4156,9 +4156,9 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 12,
-    "experience": 6600,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4193,7 +4193,7 @@
     ],
     "minLevel": 12,
     "experience": 5500,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4231,9 +4231,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 14,
-    "experience": 6500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4268,9 +4268,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 14,
-    "experience": 8000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4306,9 +4306,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 35,
-    "experience": 29000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4352,9 +4352,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 30,
-    "experience": 17200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4394,8 +4394,8 @@
       "Customs",
       "Lighthouse"
     ],
-    "minLevel": 14,
-    "experience": 11600,
+    "minLevel": 1,
+    "experience": 65000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -4446,7 +4446,7 @@
     ],
     "minLevel": 15,
     "experience": 6700,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [],
@@ -4476,9 +4476,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 15,
-    "experience": 8200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4514,9 +4514,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 15,
-    "experience": 7500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4550,9 +4550,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 15,
-    "experience": 8400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4588,9 +4588,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 15,
-    "experience": 8400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4624,9 +4624,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 15,
-    "experience": 8500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4661,9 +4661,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 15,
-    "experience": 14400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4699,9 +4699,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 30,
-    "experience": 17500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4740,9 +4740,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 40,
-    "experience": 24100,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4783,9 +4783,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 29,
-    "experience": 20300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4826,9 +4826,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 29,
-    "experience": 17700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4867,9 +4867,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 15,
-    "experience": 9800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4901,9 +4901,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 24,
-    "experience": 13800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -4937,8 +4937,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 12300,
+    "minLevel": 1,
+    "experience": 10000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -4975,9 +4975,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 17500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5012,9 +5012,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 18200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5049,8 +5049,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 18500,
+    "minLevel": 1,
+    "experience": 10000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -5087,9 +5087,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
+    "minLevel": 1,
     "experience": 15600,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5121,9 +5121,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
+    "minLevel": 1,
     "experience": 15800,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5164,7 +5164,7 @@
     ],
     "minLevel": 23,
     "experience": 14600,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5198,9 +5198,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 30,
-    "experience": 21300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5241,9 +5241,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 27,
-    "experience": 19900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5285,9 +5285,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 27,
-    "experience": 25900,
-    "isKappaRequired": true,
+    "minLevel": 42,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5335,9 +5335,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 2,
+    "minLevel": 1,
     "experience": 4500,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [],
@@ -5367,9 +5367,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 3900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5407,9 +5407,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 2,
-    "experience": 5600,
-    "isKappaRequired": true,
+    "minLevel": 9,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5441,9 +5441,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 2,
-    "experience": 4700,
-    "isKappaRequired": true,
+    "minLevel": 9,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5479,8 +5479,8 @@
       "Any"
     ],
     "minLevel": 9,
-    "experience": 5700,
-    "isKappaRequired": true,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5512,9 +5512,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 10,
-    "experience": 5800,
-    "isKappaRequired": true,
+    "minLevel": 9,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5546,9 +5546,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 10,
-    "experience": 7000,
-    "isKappaRequired": true,
+    "minLevel": 9,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5580,9 +5580,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 20,
-    "experience": 11800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5616,9 +5616,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 28,
-    "experience": 16800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5650,8 +5650,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 12300,
+    "minLevel": 1,
+    "experience": 3000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -5684,8 +5684,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 12400,
+    "minLevel": 9,
+    "experience": 10000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -5726,8 +5726,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 10500,
+    "minLevel": 9,
+    "experience": 10000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -5773,8 +5773,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 11800,
+    "minLevel": 17,
+    "experience": 28000,
     "isKappaRequired": true,
     "faction": "Any",
     "gameMode": "both",
@@ -5820,9 +5820,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 2,
+    "minLevel": 17,
     "experience": 13000,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5861,9 +5861,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 13100,
-    "isKappaRequired": true,
+    "minLevel": 17,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5902,9 +5902,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 13300,
-    "isKappaRequired": true,
+    "minLevel": 33,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5943,9 +5943,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 2,
-    "experience": 25200,
-    "isKappaRequired": true,
+    "minLevel": 33,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -5990,9 +5990,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 2,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 17,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6024,9 +6024,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 21,
-    "experience": 12300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6062,9 +6062,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 21,
-    "experience": 15800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6110,7 +6110,7 @@
     ],
     "minLevel": 17,
     "experience": 5900,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6142,9 +6142,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 14800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6187,9 +6187,9 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 15,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6221,9 +6221,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 20,
-    "experience": 11800,
-    "isKappaRequired": true,
+    "minLevel": 17,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6255,9 +6255,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 17,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6290,8 +6290,8 @@
       "Any"
     ],
     "minLevel": 17,
-    "experience": 7200,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6323,9 +6323,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 17,
-    "experience": 6000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6357,9 +6357,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 18000,
-    "isKappaRequired": true,
+    "minLevel": 17,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6393,9 +6393,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 17,
-    "experience": 7100,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6430,9 +6430,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 17,
-    "experience": 7200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6464,9 +6464,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 17,
-    "experience": 7200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6502,9 +6502,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 17,
-    "experience": 7300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6539,9 +6539,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 17,
-    "experience": 8900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6574,9 +6574,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 17,
-    "experience": 17000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6608,9 +6608,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 17,
-    "experience": 22200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6667,9 +6667,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 6,
-    "experience": 3300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6705,9 +6705,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 6,
-    "experience": 3400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6747,9 +6747,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 10,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6781,9 +6781,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 25,
-    "experience": 14800,
-    "isKappaRequired": true,
+    "minLevel": 36,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6826,9 +6826,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 8,
-    "experience": 5300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6869,9 +6869,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 14,
-    "experience": 4700,
-    "isKappaRequired": true,
+    "minLevel": 37,
+    "experience": 0,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6904,9 +6904,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 12,
-    "experience": 6700,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6944,9 +6944,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 26,
-    "experience": 15600,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -6988,7 +6988,7 @@
     ],
     "minLevel": 20,
     "experience": 11400,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7022,9 +7022,9 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 10,
-    "experience": 3500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7063,9 +7063,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 11,
-    "experience": 7700,
-    "isKappaRequired": true,
+    "minLevel": 9,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7097,9 +7097,9 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 11,
-    "experience": 8100,
-    "isKappaRequired": true,
+    "minLevel": 9,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7132,9 +7132,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 1,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 33,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7167,7 +7167,7 @@
       "Any"
     ],
     "minLevel": 42,
-    "experience": 0,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -7206,7 +7206,7 @@
       "Any"
     ],
     "minLevel": 42,
-    "experience": 0,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -7244,9 +7244,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 21,
-    "experience": 18100,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7280,9 +7280,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 21,
-    "experience": 12300,
-    "isKappaRequired": true,
+    "minLevel": 18,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7316,9 +7316,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 21,
-    "experience": 12900,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7352,9 +7352,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 21,
-    "experience": 13400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7397,9 +7397,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 21,
-    "experience": 15300,
-    "isKappaRequired": true,
+    "minLevel": 37,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7458,9 +7458,9 @@
     "maps": [
       "The Lab"
     ],
-    "minLevel": 21,
-    "experience": 17000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7510,9 +7510,9 @@
     "maps": [
       "Shoreline"
     ],
-    "minLevel": 21,
-    "experience": 16300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7547,9 +7547,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 10,
-    "experience": 5700,
-    "isKappaRequired": true,
+    "minLevel": 21,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7582,9 +7582,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 10,
+    "minLevel": 21,
     "experience": 9200,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7620,9 +7620,9 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 5,
-    "experience": 2800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7688,9 +7688,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 1,
-    "experience": 5900,
-    "isKappaRequired": true,
+    "minLevel": 17,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7722,7 +7722,7 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 40,
+    "minLevel": 42,
     "experience": 0,
     "isKappaRequired": true,
     "faction": "Any",
@@ -7909,9 +7909,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 1,
+    "minLevel": 18,
     "experience": 0,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -7944,8 +7944,8 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 33,
-    "experience": 0,
+    "minLevel": 1,
+    "experience": 3000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -7983,8 +7983,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 11,
-    "experience": 0,
+    "minLevel": 1,
+    "experience": 28000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8018,8 +8018,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 11,
-    "experience": 0,
+    "minLevel": 5,
+    "experience": 10000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8059,7 +8059,7 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 11,
+    "minLevel": 9,
     "experience": 0,
     "isKappaRequired": false,
     "faction": "Any",
@@ -8131,9 +8131,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 10,
-    "experience": 7200,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8171,9 +8171,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 15,
-    "experience": 8200,
-    "isKappaRequired": true,
+    "minLevel": 27,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8206,9 +8206,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 12,
-    "experience": 7500,
-    "isKappaRequired": true,
+    "minLevel": 26,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8243,9 +8243,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 12,
-    "experience": 8200,
-    "isKappaRequired": true,
+    "minLevel": 26,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8277,9 +8277,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 11,
-    "experience": 7300,
-    "isKappaRequired": true,
+    "minLevel": 19,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8320,9 +8320,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 11,
-    "experience": 7200,
-    "isKappaRequired": true,
+    "minLevel": 22,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8354,9 +8354,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 15,
-    "experience": 10000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8401,9 +8401,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 12,
-    "experience": 8500,
-    "isKappaRequired": true,
+    "minLevel": 21,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8436,9 +8436,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 10,
-    "experience": 7800,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8472,9 +8472,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 11,
-    "experience": 9000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8506,9 +8506,9 @@
     "maps": [
       "Factory"
     ],
-    "minLevel": 17,
-    "experience": 8500,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8544,9 +8544,9 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 17,
-    "experience": 7400,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8580,9 +8580,9 @@
       "Woods",
       "Shoreline"
     ],
-    "minLevel": 42,
-    "experience": 84000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8615,9 +8615,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 45,
-    "experience": 84000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 65000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8648,8 +8648,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 47,
-    "experience": 93000,
+    "minLevel": 40,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8679,8 +8679,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 50,
-    "experience": 107000,
+    "minLevel": 1,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8712,8 +8712,8 @@
     "maps": [
       "Woods"
     ],
-    "minLevel": 50,
-    "experience": 107000,
+    "minLevel": 1,
+    "experience": 3000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8745,8 +8745,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 48,
-    "experience": 137000,
+    "minLevel": 38,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8792,8 +8792,8 @@
       "Reserve",
       "Factory"
     ],
-    "minLevel": 60,
-    "experience": 760000,
+    "minLevel": 46,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8832,8 +8832,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 60,
-    "experience": 777777,
+    "minLevel": 50,
+    "experience": 433333,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8868,8 +8868,8 @@
     "maps": [
       "Reserve"
     ],
-    "minLevel": 45,
-    "experience": 84000,
+    "minLevel": 1,
+    "experience": 28000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8901,9 +8901,9 @@
     "maps": [
       "Interchange"
     ],
-    "minLevel": 45,
-    "experience": 84000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -8939,8 +8939,8 @@
       "Reserve",
       "Factory"
     ],
-    "minLevel": 65,
-    "experience": 0,
+    "minLevel": 55,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -8976,9 +8976,9 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 50,
-    "experience": 107000,
-    "isKappaRequired": true,
+    "minLevel": 27,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9017,8 +9017,8 @@
     "maps": [
       "Customs"
     ],
-    "minLevel": 55,
-    "experience": 137000,
+    "minLevel": 1,
+    "experience": 3000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -9051,8 +9051,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 60,
-    "experience": 177000,
+    "minLevel": 1,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
@@ -9092,9 +9092,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 20,
-    "experience": 8300,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9133,9 +9133,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 17,
-    "experience": 8000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9168,9 +9168,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 17,
-    "experience": 8000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9209,9 +9209,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
-    "experience": 1500,
-    "isKappaRequired": true,
+    "minLevel": 21,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9243,9 +9243,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
-    "experience": 1800,
-    "isKappaRequired": true,
+    "minLevel": 21,
+    "experience": 18000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9285,8 +9285,8 @@
       "Lighthouse"
     ],
     "minLevel": 1,
-    "experience": 8600,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9325,9 +9325,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
-    "experience": 12000,
-    "isKappaRequired": true,
+    "minLevel": 17,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9369,7 +9369,7 @@
     ],
     "minLevel": 1,
     "experience": 9000,
-    "isKappaRequired": true,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9408,9 +9408,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
-    "experience": 14000,
-    "isKappaRequired": true,
+    "minLevel": 22,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9457,8 +9457,8 @@
       "Lighthouse"
     ],
     "minLevel": 1,
-    "experience": 9000,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9497,9 +9497,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
-    "experience": 7800,
-    "isKappaRequired": true,
+    "minLevel": 19,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9541,8 +9541,8 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 30,
-    "experience": 22000,
+    "minLevel": 1,
+    "experience": 28000,
     "isKappaRequired": false,
     "faction": "BEAR",
     "gameMode": "both",
@@ -9586,8 +9586,8 @@
       "Lighthouse"
     ],
     "minLevel": 1,
-    "experience": 7000,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9626,9 +9626,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 25,
-    "experience": 13000,
-    "isKappaRequired": true,
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [],
@@ -9669,8 +9669,8 @@
       "Lighthouse"
     ],
     "minLevel": 1,
-    "experience": 8500,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9709,8 +9709,8 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 30,
-    "experience": 22000,
+    "minLevel": 1,
+    "experience": 65000,
     "isKappaRequired": false,
     "faction": "USEC",
     "gameMode": "both",
@@ -9746,9 +9746,9 @@
     "maps": [
       "Lighthouse"
     ],
-    "minLevel": 1,
-    "experience": 6700,
-    "isKappaRequired": true,
+    "minLevel": 12,
+    "experience": 10000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9785,8 +9785,8 @@
       "Lighthouse"
     ],
     "minLevel": 1,
-    "experience": 11700,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9823,8 +9823,8 @@
       "Any"
     ],
     "minLevel": 1,
-    "experience": 12000,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9859,8 +9859,8 @@
       "Lighthouse"
     ],
     "minLevel": 1,
-    "experience": 7500,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9894,8 +9894,8 @@
       "Lighthouse"
     ],
     "minLevel": 1,
-    "experience": 18000,
-    "isKappaRequired": true,
+    "experience": 28000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -9926,8 +9926,8 @@
       "Ground Zero"
     ],
     "minLevel": 1,
-    "experience": 1200,
-    "isKappaRequired": true,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [],
@@ -9962,8 +9962,8 @@
       "Ground Zero"
     ],
     "minLevel": 1,
-    "experience": 1600,
-    "isKappaRequired": true,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [],
@@ -9997,8 +9997,8 @@
       "Ground Zero"
     ],
     "minLevel": 1,
-    "experience": 1900,
-    "isKappaRequired": true,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [],
@@ -10032,8 +10032,8 @@
       "Ground Zero"
     ],
     "minLevel": 1,
-    "experience": 2400,
-    "isKappaRequired": true,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [],
@@ -10069,8 +10069,8 @@
       "Ground Zero"
     ],
     "minLevel": 1,
-    "experience": 1700,
-    "isKappaRequired": true,
+    "experience": 3000,
+    "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "both",
     "prerequisites": [
@@ -10104,8 +10104,8 @@
     "maps": [
       "Any"
     ],
-    "minLevel": 12,
-    "experience": 12500,
+    "minLevel": 1,
+    "experience": 10000,
     "isKappaRequired": false,
     "faction": "Any",
     "gameMode": "pvp",
@@ -10218,5 +10218,1174 @@
     "unlocksNextNames": "",
     "impactCount": 0,
     "gameId": "625d6ff5ddc94657c21a1625"
+  },
+  {
+    "id": "war_never_changes",
+    "gameId": "69ce204c8702b378f9091e4b",
+    "orderHint": 259,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "War Never Changes",
+    "trader": "Therapist",
+    "map": "Icebreaker",
+    "maps": [
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 27000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Find the item in raid: Nooby Shield potassium iodide tablets",
+      "Hand over the items"
+    ],
+    "rewards": [
+      "+27,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/War_Never_Changes"
+  },
+  {
+    "id": "biochemistry",
+    "gameId": "69ce213a298a6529b30d7134",
+    "orderHint": 260,
+    "chainDepth": 1,
+    "section": "Early (Lv.1-14)",
+    "name": "Biochemistry",
+    "trader": "Therapist",
+    "map": "Icebreaker",
+    "maps": [
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 32000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "war_never_changes"
+    ],
+    "prerequisiteNames": "war_never_changes",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Find the item in raid: Aceso Xpress semi-automatic biochemical analyzer"
+    ],
+    "rewards": [
+      "+32,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Biochemistry"
+  },
+  {
+    "id": "oil_change",
+    "gameId": "69ce1de03e15cd80bd06f6c9",
+    "orderHint": 261,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Oil Change",
+    "trader": "Prapor",
+    "map": "Icebreaker",
+    "maps": [
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 32000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Find the item in raid: AMG-10 hydraulic fluid",
+      "Hand over the items"
+    ],
+    "rewards": [
+      "+32,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Oil_Change"
+  },
+  {
+    "id": "peaceful_atom",
+    "gameId": "69ce1f84ebbdbf36a200627c",
+    "orderHint": 262,
+    "chainDepth": 1,
+    "section": "Early (Lv.1-14)",
+    "name": "Peaceful Atom",
+    "trader": "Peacekeeper",
+    "map": "Icebreaker",
+    "maps": [
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 24000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "oil_change"
+    ],
+    "prerequisiteNames": "oil_change",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Locate and obtain the nuclear power unit control log on Icebreaker",
+      "Hand over the found item"
+    ],
+    "rewards": [
+      "+24,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Peaceful_Atom"
+  },
+  {
+    "id": "wiring_the_vessel",
+    "gameId": "69e5583240c3e6c8ba0edbd5",
+    "orderHint": 263,
+    "chainDepth": 1,
+    "section": "Early (Lv.1-14)",
+    "name": "Wiring the Vessel",
+    "trader": "Peacekeeper",
+    "map": "Icebreaker",
+    "maps": [
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 30000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "peaceful_atom"
+    ],
+    "prerequisiteNames": "peaceful_atom",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Repair the equipment in the automation room leading to the engine room on Icebreaker",
+      "Repair the equipment in the automation room under the engine room on Icebreaker",
+      "Repair the equipment in the automation room near the storage room on Icebreaker",
+      "Install the hacking device in the central control station room on Icebreaker"
+    ],
+    "rewards": [
+      "+30,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Wiring_the_Vessel"
+  },
+  {
+    "id": "fresh_stock",
+    "gameId": "69ce21e990144e437802b1e0",
+    "orderHint": 264,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Fresh Stock",
+    "trader": "Ragman",
+    "map": "Icebreaker",
+    "maps": [
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 25000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Find the item in raid: Black Division plate carrier",
+      "Hand over the items"
+    ],
+    "rewards": [
+      "+25,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fresh_Stock"
+  },
+  {
+    "id": "a_wedge_between_us",
+    "gameId": "69ce1cfb298a6529b30d712b",
+    "orderHint": 265,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "A Wedge Between Us",
+    "trader": "Jaeger",
+    "map": "Icebreaker",
+    "maps": [
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 52000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Locate and neutralize The Wedge's squad",
+      "Claim a trophy from The Wedge",
+      "Hand over the found item"
+    ],
+    "rewards": [
+      "+52,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/A_Wedge_Between_Us"
+  },
+  {
+    "id": "stick_to_it",
+    "gameId": "69c26c07683c9831020018c7",
+    "orderHint": 266,
+    "chainDepth": 0,
+    "section": "Lightkeeper & BTR",
+    "name": "Stick to It",
+    "trader": "BTR Driver",
+    "map": "Lighthouse / Shoreline / Woods / Customs / Icebreaker",
+    "maps": [
+      "Lighthouse",
+      "Shoreline",
+      "Woods",
+      "Customs",
+      "Icebreaker"
+    ],
+    "minLevel": 1,
+    "experience": 25000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Eliminate Rogues"
+    ],
+    "rewards": [
+      "+25,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Stick_to_It"
+  },
+  {
+    "id": "saving_private_roman",
+    "gameId": "69c27158e350f01390049e77",
+    "orderHint": 267,
+    "chainDepth": 1,
+    "section": "Lightkeeper & BTR",
+    "name": "Saving Private Roman",
+    "trader": "BTR Driver",
+    "map": "Woods / Lighthouse",
+    "maps": [
+      "Woods",
+      "Lighthouse"
+    ],
+    "minLevel": 1,
+    "experience": 42000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "stick_to_it"
+    ],
+    "prerequisiteNames": "stick_to_it",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Mark the transit to Lighthouse with an MS2000 Marker on Woods",
+      "Use the transit from Woods to Lighthouse",
+      "Mark the transit to Woods with an MS2000 Marker on Lighthouse"
+    ],
+    "rewards": [
+      "+42,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Saving_Private_Roman"
+  },
+  {
+    "id": "a_bitter_victory",
+    "gameId": "69c277f3ea6da9c23e07f8d2",
+    "orderHint": 268,
+    "chainDepth": 1,
+    "section": "Lightkeeper & BTR",
+    "name": "A Bitter Victory",
+    "trader": "BTR Driver",
+    "map": "Any",
+    "maps": [
+      "Any"
+    ],
+    "minLevel": 1,
+    "experience": 30000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "saving_private_roman"
+    ],
+    "prerequisiteNames": "saving_private_roman",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Hand over the item: Bottle of Fierce Hatchling moonshine",
+      "Obtain the item: Bottle of Fierce Hatchling moonshine",
+      "Hand over the item: Salty Dog beef sausage",
+      "Obtain the item: Salty Dog beef sausage",
+      "Talk to the BTR Driver",
+      "Obtain the item: Rye croutons",
+      "Obtain the item: Bottle of Tarkovskaya vodka",
+      "Hand over the item: Rye croutons",
+      "Hand over the item: Bottle of Tarkovskaya vodka",
+      "Survive and extract from the location"
+    ],
+    "rewards": [
+      "+30,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/A_Bitter_Victory"
+  },
+  {
+    "id": "hangover",
+    "gameId": "69c2a2d004de49c8f0055a3d",
+    "orderHint": 269,
+    "chainDepth": 1,
+    "section": "Lightkeeper & BTR",
+    "name": "Hangover",
+    "trader": "BTR Driver",
+    "map": "Any",
+    "maps": [
+      "Any"
+    ],
+    "minLevel": 1,
+    "experience": 60000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "a_bitter_victory"
+    ],
+    "prerequisiteNames": "a_bitter_victory",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Return to the BTR Driver and ask about the negotiations with the smugglers"
+    ],
+    "rewards": [
+      "+60,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hangover"
+  },
+  {
+    "id": "a_familiar_face",
+    "gameId": "6a763df2161e4b45b1015663",
+    "orderHint": 270,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "A Familiar Face...",
+    "trader": "Skier",
+    "map": "Lighthouse",
+    "maps": [
+      "Lighthouse"
+    ],
+    "minLevel": 7,
+    "experience": 15000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Extract from Lighthouse through the Armored Train while wearing a Kirasa-N or NFM THOR CRV body armor"
+    ],
+    "rewards": [
+      "+15,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/A_Familiar_Face..."
+  },
+  {
+    "id": "scope_the_clearing",
+    "gameId": "6a763f35ce9a947b4d0918b6",
+    "orderHint": 271,
+    "chainDepth": 1,
+    "section": "Early (Lv.1-14)",
+    "name": "Scope the Clearing",
+    "trader": "Skier",
+    "map": "Lighthouse",
+    "maps": [
+      "Lighthouse"
+    ],
+    "minLevel": 7,
+    "experience": 15000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "a_familiar_face"
+    ],
+    "prerequisiteNames": "a_familiar_face",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
+      "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
+      "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse"
+    ],
+    "rewards": [
+      "+15,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Scope_the_Clearing"
+  },
+  {
+    "id": "ease_the_move",
+    "gameId": "6a764462e432ba0a190a7fe9",
+    "orderHint": 272,
+    "chainDepth": 1,
+    "section": "Early (Lv.1-14)",
+    "name": "Ease the Move",
+    "trader": "Peacekeeper",
+    "map": "Lighthouse",
+    "maps": [
+      "Lighthouse"
+    ],
+    "minLevel": 7,
+    "experience": 20000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "scope_the_clearing"
+    ],
+    "prerequisiteNames": "scope_the_clearing",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+      "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
+      "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse"
+    ],
+    "rewards": [
+      "+20,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Ease_the_Move"
+  },
+  {
+    "id": "the_huntsman_path_administrator",
+    "gameId": "6a45208043b8d7604d00b8d5",
+    "orderHint": 273,
+    "chainDepth": 0,
+    "section": "Mid / Late (Lv.15+)",
+    "name": "The Huntsman Path - Administrator",
+    "trader": "Jaeger",
+    "map": "Lighthouse",
+    "maps": [
+      "Lighthouse"
+    ],
+    "minLevel": 17,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "USEC",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Launch a yellow signal flare at the train station on Lighthouse",
+      "Eliminate any target at the train station territory on Lighthouse"
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Jaeger Rep +0.75"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Administrator"
+  },
+  {
+    "id": "the_huntsman_path_control",
+    "gameId": "6a4532e48e82d8ffea0c3eae",
+    "orderHint": 274,
+    "chainDepth": 0,
+    "section": "Mid / Late (Lv.15+)",
+    "name": "The Huntsman Path - Control",
+    "trader": "Jaeger",
+    "map": "The Lab",
+    "maps": [
+      "The Lab"
+    ],
+    "minLevel": 33,
+    "experience": 65000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Eliminate any target in The Lab (in one raid)"
+    ],
+    "rewards": [
+      "+65,000 XP",
+      "Jaeger Rep +1.5"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Control"
+  },
+  {
+    "id": "demonstration_model",
+    "gameId": "6a5cd2178fd7c2b201032f3f",
+    "orderHint": 275,
+    "chainDepth": 0,
+    "section": "Mid / Late (Lv.15+)",
+    "name": "Demonstration Model",
+    "trader": "Peacekeeper",
+    "map": "Reserve",
+    "maps": [
+      "Reserve"
+    ],
+    "minLevel": 19,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Eliminate any target with headshots with 7.62x51 assault rifles or DMRs on Reserve"
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Peacekeeper Rep +0.75"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Demonstration_Model"
+  },
+  {
+    "id": "secret_message",
+    "gameId": "6a5ccda873f06065630d61b0",
+    "orderHint": 276,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Secret Message",
+    "trader": "Peacekeeper",
+    "map": "Streets of Tarkov",
+    "maps": [
+      "Streets of Tarkov"
+    ],
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Eliminate any target with headshots using a 12ga shotgun on Streets of Tarkov"
+    ],
+    "rewards": [
+      "+10,000 XP",
+      "Peacekeeper Rep +0.25"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Secret_Message"
+  },
+  {
+    "id": "hiking",
+    "gameId": "6a5c1578f2689567c30eb0f3",
+    "orderHint": 277,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Hiking",
+    "trader": "Peacekeeper",
+    "map": "Woods",
+    "maps": [
+      "Woods"
+    ],
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Eliminate Scavs at USEC camp, Scav camp, sawmill, or abandoned village on Woods"
+    ],
+    "rewards": [
+      "+3,000 XP",
+      "Peacekeeper Rep +0.1"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Hiking"
+  },
+  {
+    "id": "fall_ailment",
+    "gameId": "6a5424ae135497b9df0c68be",
+    "orderHint": 278,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Fall Ailment",
+    "trader": "Therapist",
+    "map": "Any",
+    "maps": [
+      "Any"
+    ],
+    "minLevel": 1,
+    "experience": 3000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Find the item in raid: Disposable syringe",
+      "Hand over the items"
+    ],
+    "rewards": [
+      "+3,000 XP",
+      "Therapist Rep +0.1"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Fall_Ailment"
+  },
+  {
+    "id": "invasive_therapy",
+    "gameId": "6a7ae35b2dbf91eb050af95a",
+    "orderHint": 279,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Invasive Therapy",
+    "trader": "Therapist",
+    "map": "Lighthouse",
+    "maps": [
+      "Lighthouse"
+    ],
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Hand over the found in raid item: P22 (Product 22) stimulant injector",
+      "Find the item in raid: P22 (Product 22) stimulant injector",
+      "Hand over the found in raid item: xTG-12 antidote injector",
+      "Find the item in raid: xTG-12 antidote injector",
+      "Stash any Obdolbos cocktail injector in the med bay at the upper Rogue chalet on Lighthouse",
+      "Stash any Obdolbos cocktail injector in the guest hall supplies at the upper Rogue chalet on Lighthouse",
+      "Stash any Obdolbos cocktail injector in the ammo stockpile at the lower Rogue chalet on Lighthouse"
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Therapist Rep +0.75"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Invasive_Therapy"
+  },
+  {
+    "id": "akimbo",
+    "gameId": "6a7af2e48fddc3979d0510b8",
+    "orderHint": 280,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Akimbo",
+    "trader": "Ragman",
+    "map": "Lighthouse",
+    "maps": [
+      "Lighthouse"
+    ],
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Eliminate any target with Thorax or Stomach shots using 7.62x39 caliber weapons on Lighthouse (In one raid)",
+      "Eliminate any target with Thorax or Stomach shots using 7.62x51 caliber weapons on Lighthouse (In one raid)"
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Ragman Rep +0.75"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Akimbo"
+  },
+  {
+    "id": "stimulating_demand",
+    "gameId": "6a7aef2360157cb5e3029a5f",
+    "orderHint": 281,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Stimulating Demand",
+    "trader": "Skier",
+    "map": "Lighthouse",
+    "maps": [
+      "Lighthouse"
+    ],
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Eliminate Rogues or The Goons with 7.62x54R caliber weapons on Lighthouse",
+      "Locate and obtain the cargo package at the Rogue chalets on Lighthouse",
+      "Hand over the package"
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Skier Rep +0.75"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Stimulating_Demand"
+  },
+  {
+    "id": "sisyphus",
+    "gameId": "6a7b0df31ea00c9a980e2742",
+    "orderHint": 282,
+    "chainDepth": 0,
+    "section": "Early (Lv.1-14)",
+    "name": "Sisyphus",
+    "trader": "Ragman",
+    "map": "Reserve / Lighthouse / Woods",
+    "maps": [
+      "Reserve",
+      "Lighthouse",
+      "Woods"
+    ],
+    "minLevel": 1,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Stash the first case in the guard booth near the Woods transit on Reserve",
+      "Stash the second case in the railcar with the Ural truck at the train platform on Lighthouse",
+      "Locate and obtain the first smuggler case in the ZB-014 bunker on Woods",
+      "Locate and obtain the second smuggler case behind the shack at the USEC checkpoint on Woods",
+      "Extract from Lighthouse or Reserve through the Armored Train"
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Ragman Rep +0.75"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Sisyphus"
+  },
+  {
+    "id": "can_t_drink_away_skill",
+    "gameId": "6a959d33b9b22567ed0d0a4e",
+    "orderHint": 283,
+    "chainDepth": 0,
+    "section": "Mid / Late (Lv.15+)",
+    "name": "Can't Drink Away Skill",
+    "trader": "Ragman",
+    "map": "Any",
+    "maps": [
+      "Any"
+    ],
+    "minLevel": 25,
+    "experience": 30000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Find the item in raid: Golden neck chain",
+      "Hand over the items",
+      "Find the item in raid: Golden rooster figurine",
+      "Hand over the items",
+      "Find the item in raid: Golden 1GPhone smartphone",
+      "Hand over the items",
+      "Find the item in raid: Simple wallet",
+      "Hand over the items",
+      "Find the item in raid: WZ Wallet",
+      "Hand over the items"
+    ],
+    "rewards": [
+      "+30,000 XP"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Can't_Drink_Away_Skill"
+  },
+  {
+    "id": "guiding_hand_failed_retreat",
+    "orderHint": 900,
+    "chainDepth": 0,
+    "section": "Season 2 / 1.4.0",
+    "name": "The Guiding Hand - Failed Retreat",
+    "trader": "Jaeger",
+    "map": "Reserve",
+    "maps": [
+      "Reserve"
+    ],
+    "minLevel": 9,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Unlock requirement: Reach Jaeger LL2 and contact the port garrison via the intercom during the Tour story chapter on Shoreline.",
+      "Investigate the Woods transit area on Reserve.",
+      "Investigate the first guard barracks on Reserve.",
+      "Investigate the second guard barracks on Reserve."
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "275,000 Roubles",
+      "2x CMS surgical kit",
+      "Progresses access to End of the Line"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Failed_Retreat"
+  },
+  {
+    "id": "guiding_hand_trails",
+    "orderHint": 901,
+    "chainDepth": 1,
+    "section": "Season 2 / 1.4.0",
+    "name": "The Guiding Hand - Trails",
+    "trader": "Jaeger",
+    "map": "Lighthouse / Woods / Customs",
+    "maps": [
+      "Lighthouse",
+      "Woods",
+      "Customs"
+    ],
+    "minLevel": 9,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "guiding_hand_failed_retreat"
+    ],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Find Note about a mark at the Lighthouse ↔ Shoreline transit area.",
+      "Find Note about the blind ones at the Lighthouse ↔ Woods transit area.",
+      "Find Note about a path in the night at the Customs ↔ Reserve transit area."
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "275,000 Roubles",
+      "3x Aquamari water bottle with filter",
+      "2x Water filter"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Trails"
+  },
+  {
+    "id": "guiding_hand_the_mark",
+    "orderHint": 902,
+    "chainDepth": 2,
+    "section": "Season 2 / 1.4.0",
+    "name": "The Guiding Hand - The Mark",
+    "trader": "Jaeger",
+    "map": "Lighthouse / Reserve / Shoreline",
+    "maps": [
+      "Lighthouse",
+      "Reserve",
+      "Shoreline"
+    ],
+    "minLevel": 9,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "guiding_hand_trails"
+    ],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Stash Killer's knife (6Kh5 bayonet) at Mountain Pass on Lighthouse (sandbags/rocks above blue chalet near tipped bench).",
+      "Stash Killer's knife (6Kh5 bayonet) at Cliff Descent on Reserve (red sandbox on steps behind radar building).",
+      "Stash Killer's knife (6Kh5 bayonet) at Climber's Trail on Shoreline (near the spruce tree)."
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Advances The Guiding Hand / End of the Line access"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [
+      "3x 6Kh5 Bayonet (Killer's knife)"
+    ],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_The_Mark"
+  },
+  {
+    "id": "guiding_hand_in_beasts_skin",
+    "orderHint": 903,
+    "chainDepth": 2,
+    "section": "Season 2 / 1.4.0",
+    "name": "The Guiding Hand - In Beast's Skin",
+    "trader": "Jaeger",
+    "map": "End of the Line",
+    "maps": [
+      "End of the Line"
+    ],
+    "minLevel": 9,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "guiding_hand_trails"
+    ],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Branching The Guiding Hand task leading deeper into the End of the Line bunker (wiki page being updated for 1.4.0.0)."
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Progresses End of the Line questline"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_In_Beast%27s_Skin"
+  },
+  {
+    "id": "guiding_hand_blind_ones",
+    "orderHint": 904,
+    "chainDepth": 2,
+    "section": "Season 2 / 1.4.0",
+    "name": "The Guiding Hand - Blind Ones",
+    "trader": "Jaeger",
+    "map": "End of the Line",
+    "maps": [
+      "End of the Line"
+    ],
+    "minLevel": 9,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "guiding_hand_trails"
+    ],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Branching The Guiding Hand task leading deeper into the End of the Line bunker (wiki page being updated for 1.4.0.0)."
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Progresses End of the Line questline"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Blind_Ones"
+  },
+  {
+    "id": "guiding_hand_master_of_the_dark",
+    "orderHint": 905,
+    "chainDepth": 2,
+    "section": "Season 2 / 1.4.0",
+    "name": "The Guiding Hand - Master of The Dark",
+    "trader": "Jaeger",
+    "map": "End of the Line",
+    "maps": [
+      "End of the Line"
+    ],
+    "minLevel": 9,
+    "experience": 28000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "both",
+    "prerequisites": [
+      "guiding_hand_trails"
+    ],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Branching The Guiding Hand task confronting Povodyr and the Followers inside the End of the Line bunker (wiki page being updated for 1.4.0.0)."
+    ],
+    "rewards": [
+      "+28,000 XP",
+      "Progresses End of the Line questline"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Master_of_The_Dark"
+  },
+  {
+    "id": "s2_peace_begins_with_me",
+    "orderHint": 910,
+    "chainDepth": 0,
+    "section": "Season 2 / 1.4.0",
+    "name": "Peace Begins with Me",
+    "trader": "Peacekeeper",
+    "map": "Any",
+    "maps": [
+      "Any"
+    ],
+    "minLevel": 1,
+    "experience": 10000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "seasonal",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Complete Peacekeeper's introductory Season 2: UNTAR Control task to obtain the UNTAR Radio and begin the civilian evacuation task line.",
+      "Without the UNTAR Radio equipped, any kill in raid flags you as an enemy of UNTAR immediately."
+    ],
+    "rewards": [
+      "UNTAR Radio (enables UNTAR kill investigations)",
+      "Season 2 Battle Pass TerraGroup Documentation",
+      "Peacekeeper Rep"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Season_2:_UNTAR_Control"
+  },
+  {
+    "id": "s2_lay_the_cable",
+    "orderHint": 911,
+    "chainDepth": 1,
+    "section": "Season 2 / 1.4.0",
+    "name": "Lay the Cable",
+    "trader": "Peacekeeper",
+    "map": "Any",
+    "maps": [
+      "Any"
+    ],
+    "minLevel": 1,
+    "experience": 15000,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "seasonal",
+    "prerequisites": [
+      "s2_peace_begins_with_me"
+    ],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Progress the Season 2: UNTAR Control seasonal task line for Peacekeeper (check wiki for latest objectives)."
+    ],
+    "rewards": [
+      "Season 2 Battle Pass TerraGroup Documentation",
+      "Euros"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Season_2:_UNTAR_Control"
+  },
+  {
+    "id": "s2_peace_market_fuel",
+    "orderHint": 912,
+    "chainDepth": 0,
+    "section": "Season 2 / 1.4.0",
+    "name": "Peace Market (Global Fuel Task)",
+    "trader": "Peacekeeper",
+    "map": "Any",
+    "maps": [
+      "Any"
+    ],
+    "minLevel": 1,
+    "experience": 0,
+    "isKappaRequired": false,
+    "faction": "Any",
+    "gameMode": "seasonal",
+    "prerequisites": [],
+    "prerequisiteNames": "",
+    "unlocksNextNames": "",
+    "impactCount": 0,
+    "objectives": [
+      "Contribute Expeditionary fuel tanks and Metal fuel tanks to Peacekeeper's community-wide Season 2 task.",
+      "Unlocks the Euro-only Seasonal Flea Market globally once the community milestone is met."
+    ],
+    "rewards": [
+      "Global Seasonal Flea Market Unlock (Euros only, minimal listing restrictions)"
+    ],
+    "vendorUnlocks": [],
+    "keyItems": [
+      "Expeditionary fuel tank",
+      "Metal fuel tank"
+    ],
+    "wikiUrl": "https://escapefromtarkov.fandom.com/wiki/Season_2:_UNTAR_Control"
   }
 ]

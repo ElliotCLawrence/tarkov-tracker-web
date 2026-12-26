@@ -135,10 +135,11 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     order: 7,
     title: "Boreas (Side Story)",
     isMainStory: false,
-    triggerCondition: "Narrative expansion story chapter.",
-    summary: "Post-release side story chapter with multi-map investigative stages.",
+    triggerCondition: "Narrative expansion story chapter (Icebreaker). In Seasonal mode (Patch 1.4.0.0), the low-level poster shortcut is disabled.",
+    summary: "Post-release side story chapter set on Icebreaker with multi-map investigative stages.",
+    keyDecisionNote: "Patch 1.4.0.0: In Season 2 (Seasonal PvP), you cannot start Boreas via the low-level poster—only the two progression-based options work.",
     requiredItems: [],
-    wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Story_chapters",
+    wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Boreas",
     stages: [
       { id: "bor_1", order: 1, title: "Initiate Boreas Chapter", map: "Various", description: "Unlock and begin the Boreas investigative chain." },
       { id: "bor_2", order: 2, title: "Complete Boreas Objectives", map: "Various", description: "Finish all Boreas stages." }
@@ -365,13 +366,35 @@ export const UNLOCK_ITEMS: UnlockItem[] = [
     name: "Secure Container Kappa",
     category: "Secure & Key Cases",
     trader: "Fence",
-    loyaltyLevel: "Lv.42 + All LL4 Traders",
+    loyaltyLevel: "Lv.40/42 + All LL4 Traders",
     unlockType: "Final Quest Reward",
     requiredQuestId: "collector",
     requiredQuestName: "Collector (Fence)",
-    barterOrCost: "Level 42, LL4 all 7 main traders, Fence +3.0 rep, 44 FiR Streamer Items",
-    whyGood: "12-slot (3x4) ultimate secure container.",
+    barterOrCost: "PMC Lv.40/42, LL4 all 7 main traders, Fence +3.0 rep, Chemical Pt.3, Sew it Good Pt.2, Shooter Born in Heaven, Tarkov Shooter Pt.4 + FiR Streamer Items",
+    whyGood: "12-slot (3x4) ultimate secure container. Streamlined post-1.0 requirement!",
     wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Secure_container_Kappa"
+  },
+  {
+    id: "unlock_epsilon_x",
+    name: "Secure Container Epsilon X",
+    category: "Secure & Key Cases",
+    trader: "Seasonal Perk",
+    loyaltyLevel: "Season 2 (1.4.0)",
+    unlockType: "Personal Modifier",
+    barterOrCost: "Granted by picking the 'Enhanced secure container' personal modifier in Season 2: UNTAR Control.",
+    whyGood: "4x2 (8 slots) — items inside retain Found in Raid (FiR) status even after death!",
+    wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Secure_container_Epsilon_X"
+  },
+  {
+    id: "unlock_streamer_case",
+    name: "Streamer Item Case (Buffed 8×16)",
+    category: "Storage Cases",
+    trader: "Ragman / Battle Pass",
+    loyaltyLevel: "Patch 1.4.0.0 Buff",
+    unlockType: "Case Buff / Quest Reward",
+    barterOrCost: "Expanded from 8x11 to 8x16 slots in Patch 1.4.0.0.",
+    whyGood: "Now holds every single item required for Collector (Kappa) in one case!",
+    wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Streamer_item_case"
   }
 ];
 
@@ -398,5 +421,9 @@ export const QUEST_ITEM_NEEDS: QuestItemNeed[] = [
   { id: "item_ducttape", name: "Duct Tape", category: "Tools / Case Barters", totalNeeded: 15, mustBeFir: false, usedFor: ["S I C C Pouch Barter (Jaeger LL4 - 15x)"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Duct_tape" },
   { id: "item_instape", name: "Insulating Tape", category: "Tools / Case Barters", totalNeeded: 15, mustBeFir: false, usedFor: ["S I C C Pouch Barter (Jaeger LL4 - 15x)"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Insulating_tape" },
   { id: "item_nails", name: "Pack of Nails", category: "Tools / Case Barters", totalNeeded: 15, mustBeFir: false, usedFor: ["S I C C Pouch Barter (Jaeger LL4 - 15x)"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Pack_of_nails" },
-  { id: "item_fcond", name: "Fuel Conditioner", category: "Tools / Case Barters", totalNeeded: 4, mustBeFir: true, usedFor: ["The Blood of War Pt.2 (Ragman)"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Fuel_conditioner" }
+  { id: "item_fcond", name: "Fuel Conditioner", category: "Tools / Case Barters", totalNeeded: 4, mustBeFir: true, usedFor: ["The Blood of War Pt.2 (Ragman)"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Fuel_conditioner" },
+  { id: "item_fuel_tank", name: "Expeditionary / Metal Fuel Tank", category: "Season 2 / Hideout", totalNeeded: 4, mustBeFir: false, usedFor: ["Peace Market Global Fuel Task (Season 2)", "Generator & Magazine Case Craft"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Expeditionary_fuel_tank" },
+  { id: "item_s2_docs", name: "TerraGroup Documentation (Season 2)", category: "Season 2 / Battle Pass", totalNeeded: 40, mustBeFir: false, usedFor: ["UNTAR Control Battle Pass (11 pages: FAMAS G2, HK G3, crates)", "Daily cap: 40 Seasonal / 25 PvP / 15 PvE"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/BattlePass" },
+  { id: "item_6kh5_bayonet", name: "6Kh5 Bayonet (Killer's Knife)", category: "Gear / Weapons", totalNeeded: 3, mustBeFir: false, usedFor: ["The Guiding Hand - The Mark (3x stashes: Lighthouse, Reserve, Shoreline)"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/6Kh5_bayonet" },
+  { id: "item_wedge_fig", name: "Wedge Figurine", category: "Season 2 / Prestige", totalNeeded: 1, mustBeFir: true, usedFor: ["New Beginning (Prestige 1-4 — added in Patch 1.4.0.0)"], wikiUrl: "https://escapefromtarkov.fandom.com/wiki/Wedge_figurine" }
 ];

@@ -202,5 +202,59 @@ export const MAP_SEED_DATA: TarkovMapInfo[] = [
       { title: "Parking Gate / Cargo Elevator", details: "Button-Activated Extracts (Spawns Raiders)", kind: "Extract" },
       { title: "Main Elevator / Sewage Conduit", details: "Basement Extracts", kind: "Extract" }
     ]
+  },
+  {
+    id: "end_of_the_line",
+    shortCode: "EL",
+    accentHex: "#E06C75",
+    name: "End of the Line",
+    players: "4-8 PMCs",
+    duration: "40 min",
+    description:
+      "NEW in Patch 1.4.0.0! Massive Soviet multilevel bunker connected to Reserve's warehouse complex and D-2. Unlocked via Jaeger's The Guiding Hand questline.",
+    extractsSummary: "Bunker extracts unlocked via The Guiding Hand (wiki updates in progress)",
+    bossSummary: "Povodyr & the Followers (Cultist PMC veterans)",
+    wikiMapUrl: "https://escapefromtarkov.fandom.com/wiki/End_of_the_Line",
+    tarkovDevMapUrl: "https://tarkov.dev/map/end-of-the-line",
+    markers: [
+      { title: "Upper Bunker Living Quarters", details: "Boss Povodyr & the Followers patrol", kind: "Boss" },
+      { title: "Experimental Nuclear Reactor", details: "Core bunker landmark (currently sealed)", kind: "Quest" },
+      { title: "The Guiding Hand Entry", details: "Requires Failed Retreat + Trails questline", kind: "Quest" }
+    ]
+  },
+  {
+    id: "icebreaker",
+    shortCode: "IB",
+    accentHex: "#5B9BD5",
+    name: "Icebreaker",
+    players: "1-3 PMCs",
+    duration: "50 min",
+    description:
+      "Boreas story chapter location featuring 7 trader quests (War Never Changes, Oil Change, Peaceful Atom, Wiring the Vessel, etc.). Note: Season 2 disables the low-level poster trigger.",
+    extractsSummary: "Vessel & transit extracts tied to Boreas progression",
+    bossSummary: "Specialized forces / Boreas threats",
+    wikiMapUrl: "https://escapefromtarkov.fandom.com/wiki/Icebreaker",
+    tarkovDevMapUrl: "https://tarkov.dev/map/icebreaker",
+    markers: [
+      { title: "Boreas Story Trigger", details: "Seasonal mode requires progression (no poster shortcut)", kind: "Quest" },
+      { title: "Reactor & Engineering Deck", details: "Peaceful Atom & Wiring the Vessel", kind: "Quest" }
+    ]
+  },
+  {
+    id: "labyrinth",
+    shortCode: "LY",
+    accentHex: "#9C6ADE",
+    name: "The Labyrinth",
+    players: "5 PMCs",
+    duration: "30 min",
+    description:
+      "Close-quarters underground complex tied to The Labyrinth story chapter and mid-late trader quests (Lv.26+).",
+    extractsSummary: "Sealed subterranean exits",
+    bossSummary: "Labyrinth threats",
+    wikiMapUrl: "https://escapefromtarkov.fandom.com/wiki/The_Labyrinth",
+    tarkovDevMapUrl: "https://tarkov.dev/map/the-labyrinth",
+    markers: [
+      { title: "Labyrinth Story Chain", details: "Vacate the Premises, Keeper's Word & more", kind: "Quest" }
+    ]
   }
 ];

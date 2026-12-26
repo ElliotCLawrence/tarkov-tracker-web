@@ -46,7 +46,11 @@ internal sealed class TrayAppContext : ApplicationContext
         ["lighthouse"] = "Lighthouse",
         ["tarkovstreets"] = "Streets of Tarkov",
         ["sandbox"] = "Ground Zero",
-        ["sandbox_high"] = "Ground Zero"
+        ["sandbox_high"] = "Ground Zero",
+        ["end_of_line"] = "End of the Line",
+        ["icebreaker"] = "Icebreaker",
+        ["labyrinth"] = "The Labyrinth",
+        ["terminal"] = "Terminal"
     };
 
     private static readonly Regex LocationRegex = new(@"""location""\s*:\s*""([a-z0-9_]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase);

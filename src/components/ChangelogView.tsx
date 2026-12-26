@@ -8,9 +8,21 @@ interface ChangelogEntry {
 
 const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: "v1.1.0",
+    date: "2026-12-26",
+    tag: "Latest",
+    title: "Season 2: UNTAR Control & Patch 1.4.0.0",
+    changes: [
+      "Added Season 2 & 1.4.0 Guided Path with all 6 Global Modifiers, UNTAR Radio rules, Peace Market global fuel task, Battle Pass doc map table, and Patch 1.4.0.0 highlights.",
+      "Added new End of the Line map (Boss Povodyr) & Jaeger's 6-quest The Guiding Hand chain (available across all modes), plus Icebreaker and The Labyrinth maps.",
+      "Added Peacekeeper's Season 2: UNTAR Control tasks (Peace Begins with Me, Lay the Cable, Peace Market Global Fuel Task) scoped exclusively to Seasonal mode.",
+      "Synced 253 existing quests against json.tarkov.dev (levels, XP, streamlined 11-quest post-1.0 Kappa Path) and imported 25 additional 2026 quests with real gameIds (292 quests total).",
+      "Added Secure Container Epsilon X, buffed 8×16 Streamer Item Case, Season 2 FiR/priority items (Fuel Tanks, Battle Pass Docs, 6Kh5 Bayonets, Wedge Figurine), and Boreas Seasonal trigger note."
+    ]
+  },
+  {
     version: "v1.0.2",
     date: "2026-12-10",
-    tag: "Latest",
     title: "Level Auto-Sync & In-App Changelog",
     changes: [
       "EftLogSync.exe now detects your PMC level from groupMatch push-notification logs, matched to your active ProfileId from application logs so squadmates' levels are ignored.",

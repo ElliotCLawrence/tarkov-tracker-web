@@ -31,6 +31,9 @@ const MAP_OPTIONS = [
   "Reserve",
   "Streets of Tarkov",
   "The Lab",
+  "End of the Line",
+  "Icebreaker",
+  "The Labyrinth",
   "Any"
 ];
 
@@ -96,6 +99,7 @@ export default function App() {
   const activeQuests = useMemo(
     () =>
       SEED_TRADER_QUESTS.filter((q) => {
+        if (q.gameMode === "seasonal") return activeMode === "seasonal";
         const effectiveMode = activeMode === "seasonal" ? "pvp" : activeMode;
         if (q.gameMode !== "both" && q.gameMode !== effectiveMode) return false;
         if (q.faction !== "Any" && q.faction !== profile.faction) return false;
@@ -541,7 +545,7 @@ export default function App() {
             onClick={() => setActiveNav("changelog")}
             title="View Changelog & Release Notes"
           >
-            v1.0.2
+            v1.1.0
           </button>
           <input
             ref={importInputRef}
@@ -607,7 +611,7 @@ export default function App() {
           <button className={`nav-item ${activeNav === "changelog" ? "active" : ""}`} onClick={() => setActiveNav("changelog")}>
             <div className="nav-item-top">
               <span>Changelog</span>
-              <span className="badge badge-muted">v1.0.2</span>
+              <span className="badge badge-muted">v1.1.0</span>
             </div>
             <div className="nav-item-sub">Release notes & updates</div>
           </button>
@@ -678,6 +682,7 @@ export default function App() {
           )}
           {activeNav === "paths" && (
             <GuidedPathsView
+              activeMode={activeMode}
               quests={activeQuests}
               playerLevel={profile.playerLevel}
               completedStageSet={completedStageSet}

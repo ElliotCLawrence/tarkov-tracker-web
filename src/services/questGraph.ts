@@ -15,6 +15,9 @@ const TRADER_PRIORITY: Record<string, number> = {
 };
 
 function classifySection(q: TraderQuest): QuestSection {
+  if (q.gameMode === "seasonal" || q.id.startsWith("guiding_hand_") || q.id.startsWith("s2_")) {
+    return "Season 2 / 1.4.0";
+  }
   if (q.trader.toLowerCase() === "ref") return "Ref / Arena";
   if (q.trader.toLowerCase() === "lightkeeper" || q.trader.toLowerCase() === "btr driver") {
     return "Lightkeeper & BTR";

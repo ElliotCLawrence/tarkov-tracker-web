@@ -29,6 +29,7 @@ export interface VendorUnlock {
 }
 
 export type QuestSection =
+  | "Season 2 / 1.4.0"
   | "Early (Lv.1-14)"
   | "Kappa Path"
   | "Mid / Late (Lv.15+)"
@@ -49,7 +50,7 @@ export interface TraderQuest {
   experience: number;
   isKappaRequired: boolean;
   faction: "Any" | "BEAR" | "USEC";
-  gameMode: "both" | "pvp" | "pve";
+  gameMode: "both" | "pvp" | "pve" | "seasonal";
   prerequisites: string[];
   prerequisiteNames: string;
   unlocksNextNames: string;

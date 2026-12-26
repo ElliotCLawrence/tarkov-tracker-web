@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
+import { BATTLE_PASS_DOCS, SEASON_2_GLOBAL_MODIFIERS, SEASON_2_INFO } from "../data/season2Data";
 import { STORY_CHAPTERS } from "../data/wikiSeedData";
 import { buildHighXpPath } from "../services/questGraph";
-import { TraderQuest } from "../types/tarkov";
+import { GameMode, TraderQuest } from "../types/tarkov";
 
-type PathKey = "maps_story" | "xp_rush" | "kappa";
+type PathKey = "season2" | "maps_story" | "xp_rush" | "kappa";
 
 interface Props {
+  activeMode: GameMode;
   quests: TraderQuest[];
   playerLevel: number;
   completedStageSet: Set<string>;
@@ -18,6 +20,7 @@ interface Props {
 }
 
 export function GuidedPathsView({
+  activeMode,
   quests,
   playerLevel,
   completedStageSet,
@@ -32,6 +35,23 @@ export function GuidedPathsView({
   const [storyFilter, setStoryFilter] = useState<"All" | "Main Story" | "Side Story">("All");
   const [selectedChapterId, setSelectedChapterId] = useState<string>(STORY_CHAPTERS[0].id);
   const [kappaFilter, setKappaFilter] = useState<"Ready Now" | "Remaining" | "All">("Remaining");
+
+  const guidingHandQuests = useMemo(
+    () =>
+      quests
+        .filter((q) => q.id.startsWith("guiding_hand_"))
+        .sort((a, b) => a.chainDepth - b.chainDepth || a.orderHint - b.orderHint),
+    [quests]
+  );
+  const seasonalTasks = useMemo(
+    () => quests.filter((q) => q.gameMode === "seasonal" || q.id.startsWith("s2_")),
+    [quests]
+  );
+  const s2AllQuests = useMemo(
+    () => [...guidingHandQuests, ...seasonalTasks],
+    [guidingHandQuests, seasonalTasks]
+  );
+  const s2DoneCount = s2AllQuests.filter(isQuestCompleted).length;
 
   const totalStoryStages = STORY_CHAPTERS.reduce((s, c) => s + c.stages.length, 0);
   const doneStoryStages = STORY_CHAPTERS.reduce(
@@ -82,8 +102,27 @@ export function GuidedPathsView({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
-      {/* 3 Core Guided Path Cards */}
+      {/* 4 Core Guided Path Cards */}
       <div className="path-grid">
+        <button
+          className={`path-card ${activePath === "season2" ? "active" : ""}`}
+          onClick={() => setActivePath("season2")}
+        >
+          <div className="path-card-title">
+            <span>Season 2 &amp; 1.4.0</span>
+            <span className="badge badge-green">
+              {s2DoneCount}/{s2AllQuests.length} NEW
+            </span>
+          </div>
+          <div className="path-card-desc">UNTAR Control, End of the Line &amp; Battle Pass</div>
+          <div className="progress-track">
+            <div
+              className="progress-fill progress-fill-green"
+              style={{ width: `${Math.round((s2DoneCount / Math.max(1, s2AllQuests.length)) * 100)}%` }}
+            />
+          </div>
+        </button>
+
         <button
           className={`path-card ${activePath === "maps_story" ? "active" : ""}`}
           onClick={() => setActivePath("maps_story")}
@@ -141,6 +180,207 @@ export function GuidedPathsView({
           </div>
         </button>
       </div>
+
+      {/* PATH 0: SEASON 2: UNTAR CONTROL & PATCH 1.4.0.0 */}
+      {activePath === "season2" && (
+        <div className="split-view">
+          <section className="panel">
+            <div className="panel-header" style={{ flexWrap: "wrap" }}>
+              <div>
+                <span className="panel-title">The Guiding Hand → End of the Line (All Modes)</span>
+                <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 2 }}>
+                  Requires Jaeger LL2 + port garrison intercom during <em>Tour</em> (Shoreline). Unlocks Boss <strong>Povodyr</strong>.
+                </div>
+              </div>
+              <a
+                className="btn btn-gold btn-sm"
+                href="https://escapefromtarkov.fandom.com/wiki/End_of_the_Line"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Wiki ↗
+              </a>
+            </div>
+            <div className="scroll-stack">
+              {guidingHandQuests.map((q, idx) => {
+                const done = isQuestCompleted(q);
+                const ready = isQuestAvailable(q);
+                return (
+                  <div
+                    key={q.id}
+                    className={`row-card clickable ${done ? "completed" : ""}`}
+                    onClick={() => onSelectQuest(q)}
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+                      <span className="step-circle">{idx + 1}</span>
+                      <input
+                        type="checkbox"
+                        checked={done}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          onToggleQuest(q);
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                      />
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                          <strong>{q.name}</strong>
+                          <span className="badge badge-blue">Lv.{q.minLevel}</span>
+                          {q.experience > 0 && (
+                            <span className="badge badge-green">+{q.experience.toLocaleString()} XP</span>
+                          )}
+                          <span className="badge badge-muted">{q.map}</span>
+                        </div>
+                        <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 2 }}>
+                          {q.objectives[0]}
+                        </div>
+                      </div>
+                    </div>
+                    <span className={`badge ${done ? "badge-green" : ready ? "badge-gold" : "badge-muted"}`}>
+                      {done ? "DONE" : ready ? "READY" : "LOCKED"}
+                    </span>
+                  </div>
+                );
+              })}
+
+              <div style={{ marginTop: 8, paddingTop: 10, borderTop: "1px solid var(--border)" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+                  <strong style={{ fontSize: 13, color: "var(--gold)" }}>
+                    Season 2: UNTAR Control Tasks (Seasonal PvP Only)
+                  </strong>
+                  <span className="badge badge-gold">{activeMode === "seasonal" ? "ACTIVE MODE" : "SWITCH TO SEASONAL"}</span>
+                </div>
+                {activeMode !== "seasonal" ? (
+                  <div className="callout callout-blue" style={{ fontSize: 12 }}>
+                    Switch to <strong>Seasonal</strong> mode in the top header to track Peacekeeper&apos;s UNTAR Control tasks
+                    (<em>Peace Begins with Me</em>, <em>Lay the Cable</em>, and the <em>Peace Market</em> global fuel task).
+                  </div>
+                ) : (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    {seasonalTasks.map((q) => {
+                      const done = isQuestCompleted(q);
+                      const ready = isQuestAvailable(q);
+                      return (
+                        <div
+                          key={q.id}
+                          className={`row-card clickable ${done ? "completed" : ""}`}
+                          onClick={() => onSelectQuest(q)}
+                          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}
+                        >
+                          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+                            <input
+                              type="checkbox"
+                              checked={done}
+                              onChange={(e) => {
+                                e.stopPropagation();
+                                onToggleQuest(q);
+                              }}
+                              onClick={(e) => e.stopPropagation()}
+                            />
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                                <strong>{q.name}</strong>
+                                {q.experience > 0 && (
+                                  <span className="badge badge-green">+{q.experience.toLocaleString()} XP</span>
+                                )}
+                                <span className="badge badge-gold">{q.trader}</span>
+                              </div>
+                              <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 2 }}>
+                                {q.objectives[0]}
+                              </div>
+                            </div>
+                          </div>
+                          <span className={`badge ${done ? "badge-green" : ready ? "badge-gold" : "badge-muted"}`}>
+                            {done ? "DONE" : ready ? "READY" : "LOCKED"}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+
+          <section className="panel">
+            <div className="panel-header" style={{ flexWrap: "wrap" }}>
+              <div>
+                <span className="panel-title">{SEASON_2_INFO.title} — Patch {SEASON_2_INFO.patch}</span>
+                <div style={{ fontSize: 11.5, color: "var(--text-dim)", marginTop: 2 }}>{SEASON_2_INFO.dates}</div>
+              </div>
+              <a
+                className="btn btn-sm"
+                href="https://escapefromtarkov.fandom.com/wiki/Season_2:_UNTAR_Control"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Season Wiki ↗
+              </a>
+            </div>
+            <div className="scroll-stack">
+              <div className="callout callout-danger" style={{ fontSize: 12 }}>
+                <strong>UNTAR Radio Rule:</strong> {SEASON_2_INFO.radioRule}
+              </div>
+              <div className="callout callout-gold" style={{ fontSize: 12 }}>
+                <strong>All Modes Currency Change:</strong> {SEASON_2_INFO.peacekeeperRule}
+              </div>
+
+              <div style={{ fontWeight: 700, fontSize: 12.5, color: "var(--text)", marginTop: 4 }}>
+                6 Global Seasonal Modifiers
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8 }}>
+                {SEASON_2_GLOBAL_MODIFIERS.map((m) => (
+                  <div key={m.name} className="row-card" style={{ padding: "8px 10px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
+                      <span
+                        className={`badge ${
+                          m.tone === "green"
+                            ? "badge-green"
+                            : m.tone === "red"
+                            ? "badge-red"
+                            : m.tone === "blue"
+                            ? "badge-blue"
+                            : "badge-gold"
+                        }`}
+                      >
+                        {m.name}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: 11.5, color: "var(--text-dim)", lineHeight: 1.4 }}>{m.effect}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ fontWeight: 700, fontSize: 12.5, color: "var(--text)", marginTop: 8 }}>
+                Battle Pass Documentation Spawn Maps
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-dim)" }}>{SEASON_2_INFO.dailyLimits}</div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                {BATTLE_PASS_DOCS.map((d) => (
+                  <div
+                    key={d.docName}
+                    className="row-card"
+                    style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 11.5 }}
+                  >
+                    <strong>{d.docName}</strong>
+                    <span style={{ color: "var(--gold)", textAlign: "right" }}>{d.maps}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ fontWeight: 700, fontSize: 12.5, color: "var(--text)", marginTop: 8 }}>
+                Key Patch 1.4.0.0 Highlights
+              </div>
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: "var(--text-muted)", lineHeight: 1.45 }}>
+                {SEASON_2_INFO.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* PATH 1: UNLOCK MAPS & STORY */}
       {activePath === "maps_story" && (
